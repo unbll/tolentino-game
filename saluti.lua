@@ -1,0 +1,21 @@
+return {
+ 'Guarda un po’ chi c’è. Voltateve piano, sennò capisce che parlavamo de lui.',
+ 'Aspetta un secondo che devo augurare buongiorno a ottantaquattro persone.',
+ 'Se devi chiede l’ora sbrigate, che fra poco cambia.',
+ 'Il solito? Lo so che è la prima volta. Qua si comincia subito col solito.',
+ 'Vieni da quella parte lì? Allora avrai visto anche tu.',
+ 'Spostate mezzo passo che mi copri la targa.',
+ 'Siediti pure. Però se te vede Gino qua a chiacchierà con me, io so’ un altro.',
+ 'Dimme da lì. L’ultimo che è entrato adesso lo tengo in conto vendita.',
+ 'Piano col pozzo, figliolo. Quello ripete tutto.',
+ 'Prego, sono qui per ascoltare. Purché non sia una domanda.',
+ 'È strano. Di notte dal ponte la città sembra già perfetta.',
+ 'Sei venuto a chiedere qualcosa o a leggere finalmente quello che hai firmato?',
+ 'Fruscio. Un colpo sul microfono. «Antò? Questa la registro apposta per te.»',
+ 'Nella custodia c’è un altro nastro. Sul dorso, a penna, c’è scritto «Prima di cena».',
+ 'Pronto? Qui è la Rancia. Non sento bene. Si avvicini al castello.',
+ 'Din don. Attenzione. Per effetto di un guasto, seguiranno informazioni sincere.',
+ 'Ehi, giovanotto! Qua sopra! Te ne intendi di manifesti elettorali?',
+ 'Se cerchi il rumore dell’acqua, per carità, mettiti le cuffie.',
+ 'Il Bravo si sente prima ancora di vederlo.'
+}
