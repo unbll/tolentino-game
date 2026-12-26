@@ -21,6 +21,10 @@ La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli 
 
 [02 · La notte in cui Ada se ne andò due volte](narrativa/Ben_Detto_02_Inchiesta_1994.md) — Prima stesura per gli autori. Personaggi, cronologia, false piste, fonti sonore e sei enigmi. Le aggiunte sono proposte da confrontare con la bibbia 01.
 
+## Personaggi e dialoghi
+
+[03 · Voci di famiglia](narrativa/Ben_Detto_03_Voci_di_famiglia.md) — Ben, Vittorio, Ada e la madre. Quattro scene di prova, scelte di conversazione e reazioni agli oggetti.
+
 ## Prossimo lavoro
 
 Verificare le dipendenze fra gli enigmi, il passaggio di custodia e la ratifica finale prima di aggiornare la mappa interattiva.
