@@ -129,6 +129,7 @@ function screenPoint(u,v){return [(panX+u*scale)*canvas.clientWidth,(panY+v*scal
 function place(el,a,b){let w=el.offsetWidth/2+6;el.style.left=clamp(a,w,canvas.clientWidth-w)+'px';el.style.top=max(el.offsetHeight+6,b)+'px'}
 let nextLine=null
 function say(h,str,dur=4){
+ if(showTargets)setTargets(false)
  spoken=t
  if(who)who.stop=t
  who=h
@@ -191,9 +192,9 @@ function photo(){
 function reflection(){choices([['Guarda il riflesso',inspect,true]])}
 function inspect(){say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6)}
 const platform=[
- {v:[1247,625,61,73],n:'Parla con il pensionato',x:7.50,fn:converse},
- {v:[1236,731,54,30],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
- {v:[1046,344,172,49],n:'Leggi il cartello',x:7.29,fn:()=>say(ben,'Tolentino. Bene. Per ora coincide tutto col biglietto.')}
+ {v:[1247,625,61,73],n:'Pensionato',x:7.50,fn:converse},
+ {v:[1236,731,54,30],n:'Cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
+ {v:[1046,344,172,49],n:'Cartello',x:7.29,fn:()=>say(ben,'Tolentino. Bene. Per ora coincide tutto col biglietto.')}
 ]
 let hall=false
 const passage=new Image
@@ -283,7 +284,7 @@ function tapeTick(){
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(avenue&&i===0){location.href='./?v=27'+carry;return}
+ if(avenue&&i===0){location.href='./?v=28'+carry;return}
  if(!i||avenue&&i===1){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -299,7 +300,7 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===1?'Vai in viale Benadduci →':'Prosegui nel capitolo narrativo →'
  go.onclick=()=>{
-  if(i===1){location.href='./?v=27&luogo=viale'+carry;return}
+  if(i===1){location.href='./?v=28&luogo=viale'+carry;return}
   location.href='../../narrativa/Ben_Detto_12_Forestiero.html?da=banchina&tappa='+[0,3,1,2][i]+carry
  }
  info.append(go)
@@ -320,7 +321,7 @@ function hit(px,py){
  }return best
 }
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it?.direct||avenue&&it?it.n:'';place($('#hover'),a,b-11)}
+canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it&&wheel.hidden&&!showTargets&&!nextLine&&$('#deck').hidden?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
 function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=avenue?clamp(q,128/143,2080/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
@@ -328,7 +329,8 @@ canvas.onpointerdown=e=>{
  const [a,b]=coords(e),it=hit(a,b)
  if(!$('#deck').hidden){endTape();return}
  if(nextLine){advance();return}
- if(it){if(it.direct)cross(it.fn);else openWheel(it);return}
+ if(showTargets)setTargets(false)
+ if(it){selectTarget(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
  if(avenue){move(streetX(a)/143);return}
  const u=(a/canvas.clientWidth-panX)/scale
@@ -369,12 +371,13 @@ function soundIcon(){
 }
 soundIcon()
 $('#sound').onclick=()=>{soundOn=!soundOn;if(avenue&&drone&&!soundOn)drone.disconnect();soundIcon()}
-$('#options').onclick=()=>{$('#wheel').hidden=true;$('#opts').hidden=!$('#opts').hidden}
+$('#options').onclick=()=>{if(showTargets)setTargets(false);$('#wheel').hidden=true;$('#opts').hidden=!$('#opts').hidden}
 $('#large').onchange=e=>$('main').classList.toggle('larger',e.target.checked)
 $('#ambient').onchange=()=>ctx.clearRect(0,0,1672,941)
 document.addEventListener('click',e=>{if(crossing&&e.target.closest('button'))e.stopPropagation()},true)
 document.addEventListener('click',e=>{if(e.target.closest('button'))cue()})
 function bagOpen(on){
+ if(showTargets)setTargets(false)
  if(on&&!$("#deck").hidden)endTape()
  $('#wheel').hidden=$('#opts').hidden=true
  $('#pouch').classList.toggle('open',on)
@@ -393,7 +396,68 @@ $('#world aside').onclick=()=>mapOpen(false)
 $('#bag').onclick=()=>bagOpen(!$('#pouch').classList.contains('open'))
 $('#photo').onclick=()=>hall?move(x,()=>say(ben,'Ada sotto una tenda. Nonno aveva il talento di tagliare tutte le insegne.')):move(7.5,photo)
 $('#tape').onclick=()=>evidence.spot?startTape(true):move(x,()=>say(ben,'Per ora ho registrato il treno che riparte. Il mio primo addio in stereo.'))
-const wheel=$('#wheel')
+const wheel=$('#wheel'),eye=$('#eye'),labels=$('#targets')
+let showTargets=false,lastLayout=''
+eye.innerHTML=glyph('see')
+eye.onclick=()=>setTargets(!showTargets)
+function setTargets(on){
+ if(on&&(!$('#world').hidden||crossing||!$('#deck').hidden||nextLine||($('#finder')&&!$('#finder').hidden)))return
+ if(on)bagOpen(false)
+ showTargets=on;$('main').classList.toggle('scanning',on)
+ eye.setAttribute('aria-pressed',String(on))
+ eye.ariaLabel=on?'Nascondi punti interattivi':'Mostra punti interattivi'
+ eye.title=eye.ariaLabel+' (H)'
+ $('#hover').textContent=''
+ labels.hidden=!on
+ lastLayout=''
+ if(on)layoutTargets()
+}
+function selectTarget(item){
+ if(item.direct)cross(item.fn)
+ else openWheel(item)
+}
+function layoutTargets(){
+ if(!showTargets)return
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ const key=[w,h,avenue?Math.round(scrollXbar*2):scale.toFixed(3),hall].join('/')
+ if(key===lastLayout)return
+ lastLayout=key
+ if(labels.childElementCount!==items.length){
+  labels.replaceChildren()
+  for(const item of items){
+   const b=document.createElement('button')
+   b.textContent=item.n
+   b.onclick=()=>{setTargets(false);selectTarget(item)}
+   labels.append(b)
+  }
+ }
+ const boxes=[]
+ items.forEach((it,i)=>{
+  let [u,v,rx,ry]=it.v
+  // Anchor the shop window on the free pane, away from the screen and sign.
+  if(avenue&&it.n==='Vetrina'){u=838;v=452;ry=34}
+  if(avenue&&it.n==='Vicolo'){v=423;ry=42}
+  if(it===doorway){u=1410;v=490;ry=40}
+  if(it===platform[1]){u=1236;v=718;ry=14}
+  if(hall&&it.direct)ry=190
+  if(hall&&it.n==='Convalidatrice')ry=20
+  const project=(x,y)=>avenue?streetPoint(x,y):screenPoint(x/1672,y/941)
+  const [a,mid]=project(u,v),bottom=project(u,v+ry)[1]
+  const tag=labels.children[i]
+  tag.hidden=a<0||a>w||mid>h||bottom<0
+  if(tag.hidden)return
+  let half=tag.offsetWidth/2,ht=tag.offsetHeight
+  let x=clamp(a,half+5,w-half-5),y=clamp(project(u,v-ry)[1]-7,ht+6,h-8)
+  for(let tries=0;tries<8;tries++){
+   const clash=boxes.find(r=>x-half<r.right+4&&x+half>r.left-4&&y>r.top-7&&y-ht<r.bottom+7)
+   if(!clash)break
+   y=clash.top-9>=ht+4?clash.top-9:clash.bottom+ht+10
+  }
+  boxes.push({left:x-half,right:x+half,top:y-ht,bottom:y})
+  tag.style.left=x+'px';tag.style.top=y+'px'
+  tag.style.setProperty('--pointer',clamp(half+a-x,7,half*2-7)+'px')
+ })
+}
 function openWheel(item){
  if(avenue){target=x;speed=0;action=null}
  choices();talkUntil=0;if(who)who.stop=t;
@@ -406,12 +470,17 @@ function openWheel(item){
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
  [['see','Leggi',item.fn],['map','Mappa',()=>mapOpen(true)]]
  ][index]
+ wheel.classList.toggle('three',list.length===3)
+ wheel.setAttribute('aria-label',item.n)
+ const title=document.createElement('strong')
+ title.textContent=item.n
+ wheel.append(title)
  wheel.hidden=false;positionWheel()
  list.forEach(([icon,name,fn],i)=>{
   let b=document.createElement('button'),a=list.length===3?[-90,155,25][i]:[180,0][i]
   b.style.left=(50+50*cos(a*pi/180))+'%';b.style.top=(50+50*sin(a*pi/180))+'%'
   b.ariaLabel=name;b.innerHTML=glyph(icon)
-  if($('#names').checked)b.dataset.label=name
+  if($('#names').checked)b.dataset.label=icon==='speak'?'Parla':name
   b.onclick=()=>{wheel.hidden=true;if(icon==='map')fn();else move(item.x,avenue?()=>faceItem(item,fn):fn)}
   wheel.append(b)
  })
@@ -420,9 +489,10 @@ function openWheel(item){
 function positionWheel(){
  const j=+wheel.dataset.index,[u,v]=items[j].v,[a,b]=avenue?streetPoint(u,v):screenPoint(u/1672,v/941)
  const d=avenue?max(98,canvas.clientWidth*.137):max(74,canvas.clientWidth*(j===2?.174:j===0?.139:j===3?.24:.099)*scale)
+ wheel.classList.toggle('nearRight',a>canvas.clientWidth*.68)
  wheel.style.setProperty('--d',d+'px')
- wheel.style.left=clamp(a,d/2+18,canvas.clientWidth-d/2-18)+'px'
- wheel.style.top=clamp(b,d/2+18,canvas.clientHeight-d/2-18)+'px'
+ wheel.style.left=clamp(a,d/2+24,canvas.clientWidth-d/2-24)+'px'
+ wheel.style.top=clamp(b,d/2+max(58,canvas.clientWidth*.055),canvas.clientHeight-d/2-20)+'px'
 }
 window.onkeydown=e=>{
  if(avenue&&$('#finder')&&!$('#finder').hidden){if(e.key==='Escape')$('#finder').hidden=true;return}
@@ -431,6 +501,7 @@ window.onkeydown=e=>{
   if(e.code==='Space'&&nextLine){e.preventDefault();advance();return}
   if(/^[1-9]$/.test(e.key))$('#choices').children[Number(e.key)-1]?.click()
  }
+ if(e.key.toLowerCase()==='h'){eye.click();return}
  if(e.key==='Escape'){if(!$('#deck').hidden)endTape();mapOpen(false)}
  if(e.key.toLowerCase()==='m')$('#mapKey').click()
  if(e.key.toLowerCase()==='i'&&$('#world').hidden)$('#bag').click()
@@ -587,8 +658,8 @@ function tick(ms){
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
- if(avenue){streetFrame(dt);requestAnimationFrame(tick);return}
- camera(dt);animate(dt);actors();tapeTick()
+ if(avenue){streetFrame(dt);layoutTargets();requestAnimationFrame(tick);return}
+ camera(dt);animate(dt);actors();tapeTick();layoutTargets()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
