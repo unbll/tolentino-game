@@ -10,16 +10,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #say,#hover{transform:translate(-50%,-100%);max-width:44%;font:bold clamp(15px,1.95cqw,38px)/1.16 Georgia;text-wrap:balance}
 #hover,#tip{color:#fff2c3;font:700 clamp(12px,1.1cqw,20px)/1.2 system-ui}
 #tip{bottom:4%;left:3%;animation:fade 1s 5s both}
-#choices,#panel{position:absolute;left:2.4%;width:max-content;max-width:46%;bottom:4%;background:linear-gradient(110deg,#301e29fa,#231929f5);border:1px solid #391a16;box-shadow:inset 0 0 0 2px #47302e,inset 0 0 0 3px #bc8959,0 6px 20px #16091855;border-radius:6px;padding:clamp(7px,1cqw,18px);animation:open .24s ease-out}
 #choices:empty,#hover:empty,[hidden]{display:none!important}
-#choices button{font:600 clamp(14px,1.47cqw,28px)/1.18 Georgia;display:flex;align-items:center;gap:.78em;width:100%;text-align:left;padding:.54em .72em}
-#choices button+button{border-top:1px solid #e0b67740}
-#choices button:before{content:'';flex:none;width:.34em;height:.34em;border:1px solid #e7b666;transform:rotate(45deg)}
-#choices button:hover,#choices button:focus-visible{color:#ffcb6b;transform:translateX(3px)}
-#choices button:hover:before{background:#ffcb6b}
 #rotate{display:none}
-#choices{max-width:53%;left:1%;bottom:1%}#choices button{font-size:12px;padding:.43em .28em}
-#say{font-size:13px;max-width:49%}#tip{font-size:10px}
 button{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer;touch-action:manipulation;transition:filter .2s,transform .2s}
 button:hover{filter:brightness(1.2)}
 button:focus-visible{outline:2px solid #ffc45a}
@@ -31,17 +23,14 @@ svg{width:60%;height:60%;display:block}
 #opts{right:1.6%;top:13%;font:600 clamp(12px,1.05cqw,22px) system-ui;line-height:2;background:#172534f7;border-radius:.65cqw;padding:.85em 1.15em;border:1px solid #ffdb9a99}
 #opts label{display:block}
 #opts input{accent-color:#ffc155}
-#choices{left:10%;max-width:44%}
 #pouch{bottom:2.5%;left:1.65%;--size:clamp(38px,4.35cqw,90px);--slot:calc(var(--size)*.91);width:var(--size);height:var(--size)}
 #bag{position:absolute;inset:0;z-index:3;transition:transform .32s ease}
-#pouch.open #bag{transform:translateX(calc(2 * var(--slot) + .55cqw)) rotate(5deg)}
 #mapKey{left:1.95%;bottom:calc(3.55% + clamp(38px,4.35cqw,90px));width:clamp(31px,3.55cqw,74px);transform:rotate(-6deg)}
 #mapKey:hover{transform:scale(1.09)}
 #tray{display:flex;position:absolute;bottom:0;left:0;padding:.24cqw;gap:.22cqw;background:#162334f5;border:1px solid #fbdca499;border-radius:.5cqw;transform:translateX(66%);opacity:0;visibility:hidden;transition:opacity .15s,transform .26s,visibility .26s}
 .open #tray{opacity:1;visibility:visible;transform:none;transition-delay:.12s}
 #tray button{width:var(--slot);padding:.26cqw;position:relative}
 #tray button:hover{background:#ffbd4933}
-#pouch.open+#mapKey{opacity:0;visibility:hidden}
 [data-label]:hover:before,[data-label]:focus-visible:before{content:attr(data-label);position:absolute;bottom:115%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d5;background:#162334f7;font:600 clamp(11px,1cqw,20px) system-ui;border-radius:.3em;padding:.35em .6em}
 #tray button:first-child:before{left:74%}
 #wheel{z-index:4;width:var(--d);height:var(--d);pointer-events:none;border:1.5px solid #fff4bfaa;box-shadow:0 0 0 1px #25192a66,inset 0 0 1cqw #32192c44;border-radius:50%;transform:translate(-50%,-50%);animation:ring .17s ease-out}
@@ -67,9 +56,25 @@ svg{width:60%;height:60%;display:block}
 .map #pouch,.map #choices,.map #say,.map #tools button:nth-child(2){display:none}
 .larger #say{font-size:max(16px,2.25cqw)}
 @media(orientation:portrait){#opts{top:20%}#world h1 small{font-size:6px}.pin span{font-size:1.65cqw}#world aside{left:12%}#choices{left:15%}}
+#say,#choices button{font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:750;line-height:1.23;letter-spacing:-.018em;paint-order:stroke fill;-webkit-text-stroke:.19em #191423;text-shadow:0 .085em .03em #191423,0 .12em .26em #15101f}
+#say{font-size:clamp(15px,1.67cqw,38px);max-width:39%;text-wrap:balance}
+#choices{position:absolute;isolation:isolate;left:max(8%,58px);bottom:3.5%;display:grid;max-width:43%;width:max-content;animation:answers .2s ease-out}
+#choices:before{content:"";position:absolute;inset:-55% -38% -55% -54%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 42% 60%,#170e24c7 0%,#1a122390 36%,transparent 71%)}
+#choices button{display:flex;align-items:center;text-align:left;gap:.64em;min-height:max(33px,2.52cqw);font-size:clamp(14px,1.36cqw,29px);color:#fff7e2;padding:.22em .4em .22em 0;transition:color .12s,transform .15s}
+#choices button:before{content:attr(data-key);flex:none;font:750 .73em/1 system-ui;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#172331ee;box-shadow:0 0 0 1px #fff3d4a3;color:#ffdf9a;-webkit-text-stroke:0;text-shadow:none}
+#choices button:is(:hover,:focus-visible,:active){color:#ffda69;transform:translateX(.32em);outline:none;filter:none}
+#choices button:is(:hover,:focus-visible,:active):before{content:"➤";background:#ffcf61;color:#311b20;box-shadow:0 0 0 2px #321e24}
+#choices button[data-action]{color:#a7f1e7}
+@keyframes answers{from{opacity:0;translate:-.6em 0}}
+.larger #choices button{font-size:clamp(16px,1.65cqw,34px)}
+#pouch #bag{transition:filter .15s}
+#pouch.open #bag{filter:drop-shadow(0 0 3px #ffd987)}
+#tray{left:86%;padding-left:calc(.17 * var(--size));transform:translateX(-84%);clip-path:inset(0 0 0 98%);transition:transform .28s ease,clip-path .28s ease,opacity .22s,visibility .28s}
+.open #tray{transform:none;clip-path:inset(-150% -80% -20% -5%);transition-delay:0s}
+@media(max-width:600px){#choices{left:14%;max-width:45%;bottom:2%}#choices button{font-size:11px;min-height:27px;gap:.45em}#say{font-size:12px;max-width:46%}.larger #say,.larger #choices button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><main><div id=stage><canvas aria-label="Banchina di Tolentino"></canvas><canvas id=air width=1672 height=941></canvas></div>
-<div id=say role=status></div><div id=hover></div><div id=choices></div><div id=tip hidden></div>
+<div id=say role=status></div><div id=hover></div><div id=choices role=group aria-label="Risposte"></div><div id=tip hidden></div>
 <div id=wheel hidden></div>
 <section id=world hidden><canvas id=town width=864 height=486></canvas><h1>Tolentino<small>Centro storico</small></h1><div id=places></div><aside>Chiudi la mappa</aside><div id=info hidden></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel=noopener>© OpenStreetMap · OpenFreeMap</a></section>
 <div id=pouch><button id=bag aria-label="Zaino" title="Zaino" aria-expanded=false><canvas width=120 height=120 data-id=8></canvas></button><div id=tray><button id=photo data-label="Foto di Ada" aria-label="Mostra la foto"><canvas width=120 height=120 data-id=10></canvas></button><button id=tape data-label=Registratore aria-label=Registratore><canvas width=120 height=120 data-id=11></canvas></button></div></div>
@@ -77,4 +82,4 @@ svg{width:60%;height:60%;display:block}
 <div id=tools><button id=sound class=round></button><button id=closeup class=round title=Dettaglio aria-label=Dettaglio></button><button class=round id=fs title="Schermo intero" aria-label="Schermo intero"></button><button class=round id=options title=Opzioni aria-label=Opzioni></button></div>
 <div id=opts hidden><label><input id=large type=checkbox> Testi grandi</label><label><input id=ambient type=checkbox checked> Animazioni ambientali</label><label><input type=checkbox checked id=names> Nomi delle azioni</label></div>
 </main><div id=rotate>Ruota il telefono per giocare in orizzontale</div>
-<script src="town.js"></script><script src="play.js"></script></html>
+<script src="town.js"></script><script src="play.js?v=21"></script></html>

@@ -99,14 +99,65 @@ function camera(dt){
 }
 function screenPoint(u,v){return [(panX+u*scale)*canvas.clientWidth,(panY+v*scale)*canvas.clientHeight]}
 function place(el,a,b){let w=el.offsetWidth/2+6;el.style.left=clamp(a,w,canvas.clientWidth-w)+'px';el.style.top=max(el.offsetHeight+6,b)+'px'}
-function say(h,str,dur=4){spoken=t;if(who&&who!==h)who.stop=t;who=h;h.stop=t+min(dur,.55+str.length*.065);talkUntil=t+dur;$('#say').textContent=str;$('#say').style.color=h===ben?'#ffdc90':'#fff9e2'}
-function choices(arr=[]){$('#choices').replaceChildren();for(let [n,fn] of arr){let b=document.createElement('button');b.textContent=n;b.onclick=()=>{choices();fn()};$('#choices').append(b)}}
+let nextLine=null
+function say(h,str,dur=4){
+ spoken=t
+ if(who)who.stop=t
+ who=h
+ h.stop=t+min(dur,.55+str.length*.065)
+ talkUntil=t+dur
+ const el=$('#say')
+ el.textContent=str
+ el.style.color=h===ben?'#ffdc7a':'#fff6dc'
+ el.getAnimations().forEach(a=>a.cancel())
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  el.animate([{opacity:.25,translate:'0 .22em'},{opacity:1,translate:'0 0'}],{duration:140})
+}
+function choices(arr=[]){
+ const box=$('#choices')
+ box.replaceChildren()
+ arr.forEach(([n,fn,action],i)=>{
+  let b=document.createElement('button')
+  b.dataset.key=i+1
+  if(action)b.dataset.action=''
+  b.textContent=n
+  b.onclick=()=>{choices();nextLine=null;fn()}
+  box.append(b)
+ })
+}
+function advance(){
+ const fn=nextLine
+ nextLine=null
+ if(fn)fn()
+}
+function answer(line,reply,again){
+ say(ben,line,clamp(.65+line.length*.046,1.55,3.8))
+ nextLine=()=>{say(man,reply,6);again?.()}
+}
 let got=false
 function converse(){
  say(man,'Tu de chi si’ fio?',12)
- choices([['Sono canadese.',()=>say(man,'Ho chiesto de chi si’ fio. Mica dove t’hanno parcheggiato.')],['Vittorio Detto era mio nonno.',()=>say(man,'E allora perché parli come il navigatore?')],['Mostra la foto',photo]])
+ replies()
 }
-function photo(){awake=t;greet=t+4;got=true;say(man,'Quella è la vetrina del Chinatown. Guarda dietro.',6);choices([['Gira la foto',()=>{greet=0;say(ben,'«Dove tutti parlano e nessuno ascolta.»',5);choices([['Guarda il riflesso',()=>say(man,'Dietro a lei, dentro la foto. Per carità, famme guidà a me.')]])}]])}
+function replies(used=''){
+ let a='Sono canadese.',b='Vittorio Detto era mio nonno.'
+ choices([
+  [a,()=>answer(a,'T’ho chiesto de chi si’ fio. Mica dove t’hanno parcheggiato.',()=>replies(a))],
+  [b,()=>answer(b,'Vittorio! Mi deve ancora un caffè. Tu quanto ti fermi?',()=>replies(b))],
+  ['Mostra la foto di Ada',photo,true]
+ ].filter(([n])=>n!==used))
+}
+function photo(){
+ awake=t;greet=t+4;got=true
+ say(man,'È la vetrina del Chinatown. Guarda dietro.',6)
+ choices([['Gira la foto',()=>{
+  greet=0
+  say(ben,'«Dove tutti parlano e nessuno ascolta.»',5)
+  choices([['Il Consiglio comunale?',()=>answer('Il Consiglio comunale?','Dietro a lei, dentro la foto. Guarda il riflesso.',reflection)],['Guarda il riflesso',inspect,true]])
+ },true]])
+}
+function reflection(){choices([['Guarda il riflesso',inspect,true]])}
+function inspect(){say(ben,'La scritta è al contrario. Chinatown, viale Benadduci.',6)}
 const items=[
  {v:[1247,625,61,73],n:'Parla con il pensionato',x:7.50,fn:converse},
  {v:[1262,715,51,25],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
@@ -124,9 +175,10 @@ function hit(px,py){
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent='';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){entering=false;target=clamp(q,lo,hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){nextLine=null;entering=false;target=clamp(q,lo,hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  const [a,b]=coords(e),it=hit(a,b)
+ if(nextLine){advance();return}
  if(it){openWheel(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
  const u=(a/canvas.clientWidth-panX)/scale
@@ -187,6 +239,7 @@ $('#photo').onclick=()=>move(7.5,photo)
 $('#tape').onclick=()=>move(items[2].x,items[2].fn)
 const wheel=$('#wheel')
 function openWheel(item){
+ choices();talkUntil=0;if(who)who.stop=t;
  let index=items.indexOf(item)
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
  bagOpen(false);$('#hover').textContent=''
@@ -216,6 +269,11 @@ function positionWheel(){
  wheel.style.top=clamp(b,d/2+18,canvas.clientHeight-d/2-18)+'px'
 }
 window.onkeydown=e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+ if($('#world').hidden&&$('#opts').hidden&&!$('#choices').hidden){
+  if(e.code==='Space'&&nextLine){e.preventDefault();advance();return}
+  if(/^[1-9]$/.test(e.key))$('#choices').children[Number(e.key)-1]?.click()
+ }
  if(e.key==='Escape')mapOpen(false)
  if(e.key.toLowerCase()==='m')$('#mapKey').click()
  if(e.key.toLowerCase()==='i'&&$('#world').hidden)$('#bag').click()
@@ -337,9 +395,10 @@ function air(time){
 function tick(ms){
  let dt=last?min(.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
+ if(t>=talkUntil&&nextLine)advance()
  camera(dt);animate(dt);actors()
- if(t>talkUntil)$('#say').textContent=''
- else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,514/941):screenPoint(1248/1672,546/941);place($('#say'),a,b)}
+ if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
+ else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,514/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
 const ready=Promise.all([gesti.decode(),passi.decode()]).then(()=>requestAnimationFrame(tick)).catch(()=>{
