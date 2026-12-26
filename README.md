@@ -5,6 +5,12 @@ Avventura investigativa ambientata a Tolentino. Ben restaura una registrazione d
 
 > Materiale per gli autori. I documenti rivelano il mistero e i possibili finali.
 
+## Prova giocabile 3D
+
+[Binario uno · Stazione di Tolentino](https://unbll.github.io/tolentino-game/stazione/) · [Note tecniche](stazione/README.md)
+
+Scena WebGL 2 indipendente. Tocca a destra e a sinistra di Ben per invertire la marcia. Usa Dettaglio per vedere la rotazione.
+
 ## Da dove iniziare
 
 | Documento | Uso |
