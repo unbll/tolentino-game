@@ -28,9 +28,9 @@ function animate(dt){
   return
  }
  if(dist>.0001){
-  speed=min(speed+dt*9,1.81,Math.sqrt(12*dist))
+  speed=min(speed+dt*10,hall?2.85:1.81,Math.sqrt(12*dist))
   let step=min(dist,speed*dt)
-  phase+=step*143/236
+  phase+=step*143/(hall?366:236)
   x+=step*dir
   if(step>=dist){x=target;arrived=t}
  }else{
@@ -58,9 +58,9 @@ function lip(x,y,side,age,k=1){
 function actors(){
  g.clearRect(0,0,1672,941)
  let u=x*143,y=785,age=t-spoken
- {
- shadow(1402,751,88,14,.7)
- if(stand.naturalWidth)g.drawImage(stand,1348,482,124,274)
+ if(!hall){
+ shadow(1437,772,88,14,.7)
+ if(stand.naturalWidth)g.drawImage(stand,1379,502,124,274)
  shadow(1239,718,82,16,.68);shadow(1267,731,54,10,.64)
  shadow(1265,668,46,9,.54)
  let reaction=0
@@ -78,6 +78,7 @@ function actors(){
  if(t-clickTime<.55&&abs(target-x)>.12){
   g.strokeStyle='rgba(255,244,197,'+max(0,1-(t-clickTime)*2)+')';g.lineWidth=2;g.beginPath();g.ellipse(target*143,y,12+16*(t-clickTime),4,0,0,pi*2);g.stroke()
  }
+ g.save();if(hall){g.translate(u,y);g.scale(1.55,1.55);g.translate(-u,-y)}
  shadow(u-62,y-6,99,8,.35,.056);shadow(u,y,56,6,.49)
  let i=5,side=dir,sheet=gesti
  if(turn){
@@ -93,6 +94,7 @@ function actors(){
  else if(t-arrived<.14||t%6>4.95)i=4
  sprite(sheet,i,u,y,side)
  if(sheet===gesti&&i===7&&ben.stop>t)lip(u+side*22.4,y-210,side,age)
+ g.restore()
 }
 function camera(dt){
  zoom+=((closer?1:0)-zoom)*(1-Math.exp(-dt*5))
@@ -161,13 +163,47 @@ function photo(){
  },true]])
 }
 function reflection(){choices([['Guarda il riflesso',inspect,true]])}
-function inspect(){say(ben,'Un’altra insegna, al contrario. E quella voce alla TV… è Ada.',6);choices([['Guarda la TV',()=>move(9.08,television),true],['Apri la mappa',()=>mapOpen(true),true]])}
+function inspect(){say(ben,'Un’altra insegna, al contrario. E quella voce alla TV… è Ada.',6);choices([['Guarda la TV',()=>move(9.08,television),true],['Entra in stazione',enter,true]])}
 const platform=[
  {v:[1247,625,61,73],n:'Parla con il pensionato',x:7.50,fn:converse},
  {v:[1262,715,51,25],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
- {v:[1408,610,65,155],n:'Radio 1994',x:9.08,fn:television},
+ {v:[1440,636,67,156],n:'Radio 1994',x:9.08,fn:television},
  {v:[1046,344,172,49],n:'Leggi il cartello',x:7.29,fn:()=>say(ben,'Tolentino. Bene. Per ora coincide tutto col biglietto.')}
 ]
+let hall=false
+const passage=new Image
+passage.src='passaggio.webp'
+const doorway={v:[1340,574,34,205],n:'Entra in stazione',x:9.27,fn:()=>changeSide(true),direct:true}
+platform.push(doorway)
+const hallItems=[
+ {v:[153,484,150,355],n:'Torna ai binari',x:.98,fn:()=>changeSide(false),direct:true},
+ {v:[1519,484,150,355],n:'Esci verso Tolentino',x:10.65,fn:depart,direct:true},
+ {v:[839,354,56,56],n:'Orologio',x:5,fn:()=>say(ben,'Le quattro e dieci. In Canada è ancora stamattina. Ho tempo per sbagliare due volte.')},
+ {v:[839,519,48,57],n:'Convalidatrice',x:5.1,fn:()=>say(ben,'Il biglietto è valido. Per il cognome devo ancora chiedere in giro.')},
+ ...[612,1065].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. A me ne interessa una del 1994.')})),
+ ...[598,1066].map(u=>({v:[u,613,180,69],n:'Sedili',x:u/143,fn:()=>say(ben,'Otto ore seduto. Se mi piego ancora, mi imbarcano come bagaglio a mano.')}))
+]
+function changeSide(on){
+ hall=on;items=hall?hallItems:platform
+ bagOpen(false);choices();talkUntil=0;nextLine=null;greet=0;entering=false
+ action=null;turn=null;speed=phase=0;x=on?.98:9.24;target=on?2.16:8.61;dir=on?1:-1;zoom=0;closer=false
+ $('#closeup').hidden=on;$('#closeup').classList.remove('on');$('#closeup').setAttribute('aria-pressed','false');$('#closeup').title=$('#closeup').ariaLabel='Dettaglio'
+ stage.style.backgroundImage=on?'url(passaggio.webp)':''
+ ctx.clearRect(0,0,1672,941);g.clearRect(0,0,1672,941)
+ stage.animate([{opacity:.15},{opacity:1}],{duration:270})
+ camera(0)
+ if(on&&!evidence.bar&&!rightWay())say(ben,'A destra c’è la città. A sinistra, l’unico che sa dove è stata scattata la foto.',6)
+}
+function depart(){
+ mapOpen(true)
+ if(!rightWay()&&!evidence.bar){
+  $('#info').hidden=false
+  $('#info').innerHTML='<b>Da dove comincio?</b><br>Il pensionato può riconoscere la foto. Sulla banchina c’è anche la mostra della radio.<button id="backPlatform">Torna ai binari ←</button>'
+  $('#backPlatform').onclick=()=>{mapOpen(false);move(.98,()=>changeSide(false))}
+ }
+}
+function enter(){move(doorway.x,doorway.fn)}
+
 let items=platform
 let recording=null
 const landing='ben.banchina.22'
@@ -186,9 +222,10 @@ function poster(){
  choices([['Prendi un volantino',()=>{evidence.poster=true;saveStation();pocketNote()},true],['Leggi la nota a margine',()=>{say(ben,'«Ingresso libero fino a esaurimento posti.» C’è una panca. Sono già in ansia.');choices([['Torna al manifesto',poster,true]])}]])
 }
 function pocketNote(){
+ if(hall){bagOpen(false);say(ben,'San Catervo e Piazza della Libertà. L’uscita è a destra.');return}
  bagOpen(false)
  say(ben,rightWay()?'Ho la registrazione e le due tappe. Vediamo la mappa.':'San Catervo e la piazza. Prima voglio sentire quella voce alla TV.',6)
- choices(rightWay()?[['Apri la mappa',()=>mapOpen(true),true]]:[['Ascolta la TV',()=>move(9.08,television),true]])
+ choices(rightWay()?[['Entra in stazione',enter,true]]:[['Ascolta la TV',()=>move(9.08,television),true]])
 }
 function television(){
  say(ben,'Tre programmi e nessun telecomando. È proprio il 1994.')
@@ -218,10 +255,10 @@ function tapeTick(){
  if(elapsed>=2.76&&!recording.heard){recording.heard=true;clink()}
  if(elapsed<6)return
  let replay=recording.replay;recording=null
- if(replay){endTape();if(rightWay())choices([['Apri la mappa',()=>mapOpen(true),true]]);return}
+ if(replay){endTape();if(rightWay()&&!hall)choices([['Entra in stazione',enter,true]]);return}
  $('#deckHead').textContent='FIN DOVE REGISTRI?'
  $('#quote').textContent='«Non mi venire a cercare.»'
- choices([['Solo la frase di Ada',()=>{endTape();say(ben,'Le parole le conosco. Che cos’è quel rumore prima della corriera?',6);choices([['Registra di nuovo',()=>startTape(false),true]])}],['Includi la doppia tacca',()=>{endTape();evidence.spot=true;saveStation();say(ben,'Una tazzina sul piattino. Nonno riavvolgeva il nastro proprio qui.',7);choices([[rightWay()?'Apri la mappa':'Cerca le tappe sul manifesto',()=>rightWay()?mapOpen(true):move(9.08,poster),true],['Riascolta',()=>startTape(true),true]])}],['Riascolta',()=>startTape(false),true]])
+ choices([['Solo la frase di Ada',()=>{endTape();say(ben,'Le parole le conosco. Che cos’è quel rumore prima della corriera?',6);choices([['Registra di nuovo',()=>startTape(false),true]])}],['Includi la doppia tacca',()=>{endTape();evidence.spot=true;saveStation();say(ben,'Una tazzina sul piattino. Nonno riavvolgeva il nastro proprio qui.',7);choices([[rightWay()?'Entra in stazione':'Cerca le tappe sul manifesto',()=>rightWay()?enter():move(9.08,poster),true],['Riascolta',()=>startTape(true),true]])}],['Riascolta',()=>startTape(false),true]])
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
@@ -231,6 +268,14 @@ function route(i,n,desc){
  let help=i===1?'Mostra la foto al pensionato.':i===4?'Questa tappa si aprirà più avanti.':!evidence.poster?'Cerca il manifesto sulla banchina.':'Registra lo spot delle autolinee.'
  info.innerHTML='<b>'+n+'</b><br>'+(unlocked?desc:help)
  if(!unlocked)return
+ if(!hall){
+  let walk=document.createElement('button');walk.textContent='Entra in stazione →'
+  walk.onclick=()=>{mapOpen(false);enter()};info.append(walk);return
+ }
+ if(x<10.64){
+  let walk=document.createElement('button');walk.textContent='Vai all’uscita →'
+  walk.onclick=()=>{mapOpen(false);move(10.65,depart)};info.append(walk);return
+ }
  let go=document.createElement('button')
  go.textContent='Prosegui nel capitolo narrativo →'
  go.onclick=()=>{
@@ -244,6 +289,9 @@ $('#flyer').onclick=()=>{move(x,pocketNote)}
 $('#stop').onclick=endTape
 
 function hit(px,py){
+ const U=(px/canvas.clientWidth-panX)/scale*1672,V=(py/canvas.clientHeight-panY)/scale*941
+ if(!hall&&U>=1304&&U<=1387&&V>=312&&V<=777)return doorway
+ if(hall&&V>=141&&V<=836){if(U<334)return hallItems[0];if(U>1340)return hallItems[1]}
  let best,score=1
  for(const it of items){
  let [u,v,w,h]=it.v,[a,b]=screenPoint(u/1672,v/941),unit=canvas.clientWidth*scale/1672
@@ -252,18 +300,18 @@ function hit(px,py){
  }return best
 }
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent='';place($('#hover'),a,b-11)}
+canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it?.direct?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=clamp(q,lo,hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  const [a,b]=coords(e),it=hit(a,b)
  if(!$('#deck').hidden){endTape();return}
  if(nextLine){advance();return}
- if(it){openWheel(it);return}
+ if(it){if(it.direct)move(it.x,it.fn);else openWheel(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
  const u=(a/canvas.clientWidth-panX)/scale
  move(u*1672/143)
- if(u<.5&&x===lo) say(ben,'Ho appena fatto otto ore di volo. Fammi almeno uscire dalla stazione.',3)
+ if(!hall&&u<.5&&x===lo) say(ben,'Ho appena fatto otto ore di volo. Fammi almeno uscire dalla stazione.',3)
 }
 $('#closeup').onclick=()=>{closer=!closer;$('#closeup').classList.toggle('on',closer);$('#closeup').setAttribute('aria-pressed',closer);$('#closeup').ariaLabel=$('#closeup').title=closer?'Campo largo':'Dettaglio';$('#tip').hidden=true}
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
@@ -318,8 +366,8 @@ function mapOpen(on){
 $('#mapKey').onclick=()=>mapOpen($('#world').hidden)
 $('#world aside').onclick=()=>mapOpen(false)
 $('#bag').onclick=()=>bagOpen(!$('#pouch').classList.contains('open'))
-$('#photo').onclick=()=>move(7.5,photo)
-$('#tape').onclick=()=>evidence.spot?startTape(true):move(9.08,()=>startTape(false))
+$('#photo').onclick=()=>hall?move(x,()=>say(ben,'Sul vetro si legge una sigla al contrario. Il 24, invece, è dritto.')):move(7.5,photo)
+$('#tape').onclick=()=>evidence.spot?startTape(true):hall?move(x,()=>say(ben,'Il televisore è dall’altra parte. Torno al binario.')):move(9.08,()=>startTape(false))
 const wheel=$('#wheel')
 function openWheel(item){
  choices();talkUntil=0;if(who)who.stop=t;
@@ -327,7 +375,7 @@ function openWheel(item){
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
  bagOpen(false);$('#hover').textContent=''
  wheel.replaceChildren();wheel.dataset.index=index
- let list=[
+ let list=hall?[['see',item.n,item.fn]]:[
  [['speak','Parla',converse],['see','Guarda',()=>say(ben,'Scommetto che sa già di chi sono figlio.')],['picture','Mostra foto',photo]],
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
  [['volume','Programmi',television],['picture','Volantino',poster],['record','Registra',()=>startTape(false)]],
@@ -453,8 +501,9 @@ function air(time){
  lastAir=time
  let g=ctx
  g.clearRect(0,0,1672,941)
- g.fillStyle='rgba(125,255,255,'+(.085+.045*sin(t*12))+')';g.fillRect(1380,594,38,33)
- g.fillStyle='#beffff4b';g.fillRect(1380,594+(time*16)%33,38,1.3)
+ if(hall)return
+ g.fillStyle='rgba(125,255,255,'+(.085+.045*sin(t*12))+')';g.fillRect(1411,614,38,33)
+ g.fillStyle='#beffff4b';g.fillRect(1411,614+(time*16)%33,38,1.3)
  for(let [a,b,r] of [[1083,283,66],[1033,431,34],[1023,472,18],[892,512,13],[820,510,12]]){
   let h=g.createRadialGradient(a,b,0,a,b,r)
   h.addColorStop(0,'rgba(255,195,94,'+(.31+.055*sin(time*3+a))+')');h.addColorStop(1,'#ffb34100');g.fillStyle=h;g.fillRect(a-r,b-r,r*2,r*2)
@@ -483,7 +532,7 @@ function tick(ms){
  if(t>=talkUntil&&nextLine)advance()
  camera(dt);animate(dt);actors();tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
- else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,514/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
+ else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
 const ready=Promise.all([gesti.decode(),passi.decode(),stand.decode()]).then(()=>requestAnimationFrame(tick)).catch(()=>{

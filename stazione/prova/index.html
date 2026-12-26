@@ -88,6 +88,7 @@ svg{width:60%;height:60%;display:block}
 #tray .saved:after{content:"";position:absolute;background:#ffbf40;width:7px;height:7px;border-radius:50%;right:5%;top:5%}
 #flyer img{width:100%;height:100%;object-fit:contain;display:block}
 @media(max-width:720px){#deck{width:43%}#info{font-size:11px;max-width:39%}#info b{font-size:12px}}
+#hover{z-index:3;font-size:clamp(12px,1.12cqw,25px)}
 </style><main><div id=stage><canvas aria-label="Banchina di Tolentino"></canvas><canvas id=air width=1672 height=941></canvas></div>
 <section id=deck hidden><div id=deckHead></div><button id=stop aria-label="Chiudi registratore">×</button><div id=meter><div id=wave></div><div id=needle></div></div><div id=quote role=status></div></section><div id=say role=status></div><div id=hover></div><div id=choices role=group aria-label="Risposte"></div><div id=tip hidden></div>
 <div id=wheel hidden></div>
@@ -97,4 +98,4 @@ svg{width:60%;height:60%;display:block}
 <div id=tools><button id=sound class=round></button><button id=closeup class=round title=Dettaglio aria-label=Dettaglio></button><button class=round id=fs title="Schermo intero" aria-label="Schermo intero"></button><button class=round id=options title=Opzioni aria-label=Opzioni></button></div>
 <div id=opts hidden><label><input id=large type=checkbox> Testi grandi</label><label><input id=ambient type=checkbox checked> Animazioni ambientali</label><label><input type=checkbox checked id=names> Nomi delle azioni</label></div>
 </main><div id=rotate>Ruota il telefono per giocare in orizzontale</div>
-<script src="town.js"></script><script src="play.js?v=22"></script></html>
+<script src="town.js"></script><script src="play.js?v=23"></script></html>
