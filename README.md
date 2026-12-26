@@ -1,1 +1,30 @@
-# tolentino-game
+# Ben Detto · Il Diavolo nei dettagli
+
+**Preproduzione narrativa · 26 dicembre 2026**  
+Avventura investigativa ambientata a Tolentino. Ben restaura una registrazione di suo nonno e segue la voce di Ada fino a una città che sta perdendo la memoria.
+
+> Materiale per gli autori. I documenti rivelano il mistero e i possibili finali.
+
+## Da dove iniziare
+
+| Documento | Uso |
+| --- | --- |
+| [Bibbia narrativa 01](narrativa/Ben_Detto_Bibbia_Narrativa_01.md) | Cronologia, patti, regole, rivelazioni e finali. Include la nota sul cane che segue il riflesso di Ben. |
+| [Mappa narrativa modificabile](narrativa/Ben_Detto_Trama.html) | Aprire nel browser, selezionare un capitolo e salvare una copia dopo le modifiche. |
+| [Schema visivo](narrativa/Ben_Detto_Trama.png) | Vista sintetica del prologo, dei sei capitoli e dell’epilogo. |
+
+[Apri la mappa interattiva su GitHub Pages](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_Trama.html)
+
+La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli successivi sui patti e sui finali fa fede la bibbia narrativa. La mappa salva le modifiche in locale. Per condividerle occorre aggiornare il file HTML e la relativa immagine nel repository.
+
+## Prossimo lavoro
+
+Ricostruire la notte della diretta del 1994 minuto per minuto, distinguendo quanto accadde, quanto ricorda ciascun testimone e quanto Ben può dimostrare. Le ipotesi narrative restano in revisione.
+
+## Prototipo precedente
+
+La [demo 0.9](https://unbll.github.io/tolentino-game/) continua a usare i file di [archivio/tolentino-0.9](archivio/tolentino-0.9/). I due documenti HTML alla radice conservano gli indirizzi di gioco esistenti. La [copia originale](https://github.com/unbll/tolentino-game/tree/ba760935a7063d9750f0ed73ffee39188502cdd7) è conservata anche sul ramo `archivio/tolentino-0.9`.
+
+## Mappa della storia
+
+![Trama e azioni del giocatore](narrativa/Ben_Detto_Trama.png)
