@@ -27,6 +27,12 @@ La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli 
 
 [04 · Gli abitanti di Tolentino](narrativa/Ben_Detto_04_Abitanti.md) — Promessamesi e Ferretti, la scena della panchina, i testimoni del viale e i personaggi del 1994.
 
+## Lavagna investigativa
+
+[05 · Apri la lavagna](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_05_Lavagna.html) · [File HTML](narrativa/Ben_Detto_05_Lavagna.html)
+
+Seleziona un personaggio, segui i legami e confronta gli indizi disponibili entro ciascun capitolo. La vista Autori contiene spoiler. La distribuzione temporale è una proposta di lavoro. I sei nodi da risolvere restano separati dalla cronologia.
+
 ## Prossimo lavoro
 
 Verificare le dipendenze fra gli enigmi, il passaggio di custodia e la ratifica finale prima di aggiornare la mappa interattiva.
