@@ -1,15 +1,15 @@
-# Binario uno · prova 3D 0.2
+# Binario uno · prova 2.5D 0.3
 
 [Apri la scena su GitHub Pages](https://unbll.github.io/tolentino-game/stazione/)
 
-Tocca un punto della banchina per camminare. Cambia lato anche a metà passo. La profondità del clic non imposta la direzione. «Dettaglio» avvicina la camera. Il pensionato, il cane, l’insegna e la sala d’attesa rispondono al tocco. Dalla bisaccia puoi mostrare la foto oppure raggiungere la radio. La mostra prosegue nel prototipo narrativo 12, con il suo salvataggio separato.
+Tocca la banchina per camminare. Cambia lato anche a metà passo. Ben si gira passando di fronte e resta sul lato sicuro della linea gialla. «Dettaglio» ingrandisce l’intera composizione. «Campo largo» ripristina il taglio originale.
 
-## Obiettivi e limiti
+Puoi parlare al pensionato, osservare il cane, leggere il cartello e ascoltare la radio vicino alla porta. Dalla bisaccia puoi mostrare la foto oppure raggiungere la radio. La mostra prosegue nel prototipo narrativo 12 con il suo salvataggio separato.
 
-Personaggi articolati e scenario costruiti da geometrie 3D in Three.js. La scena usa WebGL 2 e la copia locale della libreria con licenza MIT. Nessuna immagine di sfondo o sprite del protagonista. La camera parte dal binario, poi il primo clic porta al campo laterale. La guida è una curva parametrica sul piano del marciapiede. I clic sono risolti sulla proiezione orizzontale della curva. La telecamera ruota progressivamente per passare dall’ingresso al campo laterale. La rotazione del corpo passa dal fronte. Le gambe usano una soluzione geometrica a due segmenti. La camminata e il perno sono approssimati, senza blocco del piede tramite motion capture. L’animazione del parlato è procedurale e muta.
+## Regia e implementazione
 
-Modelli, misure e dettagli architettonici provvisori. Restano da verificare facciata, finestre, arredi e dimensioni su rilievi della stazione attuale. Non usare questa scena come riferimento per la planimetria. Non contiene il resto del capitolo in 3D. La demo 0.9 resta separata.
+La vista lungo i binari resta fissa anche dopo il primo clic. Il fondale banchina.webp deriva dal concept della stazione ripulito delle figure. Le animazioni ambientali sono sovrapposte in canvas. Ben, il pensionato e il cane sono modelli articolati renderizzati su fondo trasparente con Three.js e WebGL 2. Un piano invisibile riceve le ombre. Il movimento è orizzontale a quota costante. Le zone interattive usano le coordinate della composizione 1672 × 941, corrette per lo zoom.
 
-## Prova locale
+## Limiti della prova
 
-Da questa cartella eseguire `python3 -m http.server 8000` e aprire http://localhost:8000/ in un browser con WebGL 2 attivo. Su telefono è preferibile l’orientamento orizzontale.
+I modelli e le animazioni procedurali sono provvisori. I dialoghi sono muti. La scena riprende la prospettiva del riferimento artistico e non costituisce un rilievo della stazione. Il resto del capitolo e la demo 0.9 rimangono separati. Three.js è distribuito localmente con licenza MIT in LICENSE.txt.
