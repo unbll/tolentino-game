@@ -63,6 +63,12 @@ Prototipi narrativi autonomi per telefono e desktop. Il 09 e il 10 contengono sp
 
 Prova narrativa delle quattro tappe A1–A4. Il copione di regia è in fondo alla pagina e contiene le soluzioni. Salvataggio locale del solo capitolo I.
 
+## Direzione artistica
+
+[13 · Atlante visivo](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_13_Regia.html) · [File HTML](narrativa/Ben_Detto_13_Regia.html)
+
+Due studi della stazione e sei tavole precedenti. I riferimenti architettonici e le libertà scenografiche sono indicati per ciascuna vista.
+
 ## Prototipo precedente
 
 La [demo 0.9](https://unbll.github.io/tolentino-game/) continua a usare i file di [archivio/tolentino-0.9](archivio/tolentino-0.9/). I due documenti HTML alla radice conservano gli indirizzi di gioco esistenti. La [copia originale](https://github.com/unbll/tolentino-game/tree/ba760935a7063d9750f0ed73ffee39188502cdd7) è conservata anche sul ramo `archivio/tolentino-0.9`.
