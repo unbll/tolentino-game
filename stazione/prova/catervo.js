@@ -98,12 +98,15 @@ function catFrame(dt){
  else if(who)place($('#say'),...streetPoint(who===ben?u:1270,who===ben?415:402))
  if(!wheel.hidden)positionWheel()
 }
-async function loadCat(){
+function restoreExhibit(place){
  folio={x:-2,y:1,pos:-2,strip:false,frame:false,bag:[],done:[],hint:0}
  try{Object.assign(folio,JSON.parse(localStorage.getItem(chapterKey)))}catch{}
  for(const k of ['Foto','Registratore','Locandina','Spot'])if(!folio.bag.includes(k))folio.bag.push(k)
  if(!folio.done.includes(1))folio.done.push(1)
- keepCat({bar:true,l:1,page:'home'})
+ keepCat({bar:true,l:place,page:'home'})
+}
+async function loadCat(){
+ restoreExhibit(1)
  avenue=true;entering=false;x=target=745/143;scrollXbar=140;items=catItems()
  $('#closeup').hidden=true;$('#noteBook').hidden=false
  $('#noteBook').onclick=()=>catNotes()
