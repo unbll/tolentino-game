@@ -1,4 +1,4 @@
-# Binario uno · prova 2.5D 0.3
+# Binario uno · prova 2.5D 0.4
 
 [Apri la scena su GitHub Pages](https://unbll.github.io/tolentino-game/stazione/)
 
@@ -13,3 +13,7 @@ La vista lungo i binari resta fissa anche dopo il primo clic. Il fondale banchin
 ## Limiti della prova
 
 I modelli e le animazioni procedurali sono provvisori. I dialoghi sono muti. La scena riprende la prospettiva del riferimento artistico e non costituisce un rilievo della stazione. Il resto del capitolo e la demo 0.9 rimangono separati. Three.js è distribuito localmente con licenza MIT in LICENSE.txt.
+
+## Aggiornamento 0.4
+
+Ben e il pensionato hanno volti distinti, sopracciglia e sguardo animati. Le parti rigide sono raggruppate per articolazione. I passi seguono la distanza percorsa, con un perno durante il cambio di direzione. La durata del parlato è indipendente dal tempo di lettura. La lente ingrandisce, la bisaccia apre gli oggetti illustrati. Si può chiudere con la croce, con Esc o toccando di nuovo la borsa.

@@ -1,8 +1,68 @@
 <!doctype html><html lang="it"><meta charset=utf-8><title>Ben Detto • Binario uno</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-*{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;background:#11252a;font:600 clamp(13px,1.3vw,20px) system-ui;color:#fff4d6}main{position:absolute;inset:0;margin:auto;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}header,footer{position:absolute;display:flex;align-items:center;gap:7px;left:2%;right:2%;pointer-events:none}header{top:3%;justify-content:end}footer{bottom:4%;justify-content:center}button,a,#tip{font:inherit;font-size:.86em;text-decoration:none;background:#142b30ed;color:#fff3d4;border:1px solid #ffffff50;border-radius:20px;padding:8px 14px;cursor:pointer;pointer-events:auto;box-shadow:0 3px 12px #29182f22}button:hover,a:hover,button.on{color:#222e2b;background:#ffdea4}#tip{pointer-events:none}#say,#hover{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;max-width:45%;width:max-content;font:bold clamp(16px,1.85vw,33px)/1.15 Georgia;text-shadow:1px 2px 3px #24100a,0 0 6px #24100a;paint-order:stroke fill;-webkit-text-stroke:4px #281925}#hover{font:600 .85em system-ui;background:#16252ce6;padding:6px 12px;border-radius:13px;-webkit-text-stroke:0}#hover:empty{display:none}#choices{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:95%}#panel{position:absolute;right:2%;top:16%;max-width:min(360px,92%);background:#fff1d8;color:#2e342b;padding:15px;border-radius:12px;font-size:.9em}#panel p{margin:4px 0 12px}#rotate{display:none}@media(orientation:portrait){#rotate{display:block;position:absolute;bottom:8%;text-align:center;width:100%}button,a{padding:7px 10px}#say{max-width:65%;font-size:15px}#choices{bottom:1%}}
-#stage{position:absolute;inset:0;background:url(banchina.webp) center/100% 100% no-repeat;transform-origin:0 0}#air{position:absolute;inset:0;pointer-events:none}footer{justify-content:flex-start;left:2%;bottom:3%}#tip{font-size:.77em}#choices{left:2%;width:48%;justify-content:flex-start;transform:none}#choices button{text-align:left}header button{font-size:.8em}#panel{z-index:5}
-@media(orientation:portrait){#choices{width:53%;bottom:2%}#choices button,header button,#tip{font-size:11px;padding:4px 7px}#say{font-size:13px;max-width:48%}#panel{top:19%;font-size:11px}#tip{max-width:52%}}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;overflow:hidden;background:#151721;font:600 clamp(13px,1.3vw,20px) system-ui;color:#fff4d6}
+main{position:absolute;inset:0;margin:auto;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);overflow:hidden;container-type:inline-size}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#stage{position:absolute;inset:0;background:url(banchina.webp) center/100% 100% no-repeat;transform-origin:0 0}
+#air{position:absolute;inset:0;pointer-events:none}
+button{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0;touch-action:manipulation;transition:transform .18s,color .2s,filter .2s}
+button:focus-visible{outline:3px solid #ffc765;outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+header{position:absolute;top:2%;right:1.55%;display:flex;align-items:center;gap:clamp(5px,.72cqw,14px)}
+header button{width:clamp(34px,3.2cqw,64px);position:relative;filter:drop-shadow(0 3px 4px #31132160);color:#ffe7b0}
+header button:not(#bag),#closebag{aspect-ratio:1;border-radius:50%;border:2px solid #391e23;background:linear-gradient(145deg,#604035,#221b28 78%);box-shadow:inset 0 0 0 1px #e6af6b,inset 0 0 0 3px #422227;padding:6%}
+header button:not(#bag){padding:0;display:grid;place-items:center}
+header button:not(#bag) svg{width:62%}
+header button:is(:hover,.on),#bag[aria-expanded=true]{filter:brightness(1.23) drop-shadow(0 3px 4px #31132160);transform:translateY(-2px)}
+#bag{width:clamp(50px,5.75cqw,102px);transform:rotate(5deg)}
+#bag:hover,#bag[aria-expanded=true]{transform:rotate(-5deg) scale(1.06)}
+#closeup.on .plus{display:none}
+#say,#hover,#tip{position:absolute;pointer-events:none;text-align:center;width:max-content;text-shadow:1px 2px 3px #24100a,0 0 6px #24100a;paint-order:stroke fill;-webkit-text-stroke:.18em #291829}
+#say,#hover{transform:translate(-50%,-100%);max-width:44%;font:bold clamp(15px,1.95cqw,38px)/1.16 Georgia;text-wrap:balance}
+#hover,#tip{color:#fff2c3;font:700 clamp(12px,1.1cqw,20px)/1.2 system-ui}
+#tip{bottom:4%;left:3%;animation:fade 1s 5s both}
+@keyframes fade{to{opacity:0}}
+#choices,#panel{position:absolute;left:2.4%;width:max-content;max-width:46%;bottom:4%;background:linear-gradient(110deg,#301e29fa,#231929f5);border:1px solid #391a16;box-shadow:inset 0 0 0 2px #47302e,inset 0 0 0 3px #bc8959,0 6px 20px #16091855;border-radius:6px;padding:clamp(7px,1cqw,18px);animation:open .24s ease-out}
+#choices:empty,#hover:empty,[hidden]{display:none!important}
+#choices button{font:600 clamp(14px,1.47cqw,28px)/1.18 Georgia;display:flex;align-items:center;gap:.78em;width:100%;text-align:left;padding:.54em .72em}
+#choices button+button{border-top:1px solid #e0b67740}
+#choices button:before{content:'';flex:none;width:.34em;height:.34em;border:1px solid #e7b666;transform:rotate(45deg)}
+#choices button:hover,#choices button:focus-visible{color:#ffcb6b;transform:translateX(3px)}
+#choices button:hover:before{background:#ffcb6b}
+#panel{bottom:auto;top:4%;width:clamp(270px,29cqw,480px);padding:clamp(14px,1.55cqw,28px);font-size:clamp(13px,1.19cqw,24px)}
+#panel h2{color:#f6cb84;font:700 1.33em Georgia;margin:0 0 .76em}
+#closebag{position:absolute;right:4%;top:5%;padding:0;width:30px}
+#panel p{font:italic 1.05em/1.26 Georgia;margin:.75em 0 0}
+#pockets{display:flex;gap:.7em}
+#pockets button{flex:1;display:grid;justify-items:center;align-content:center;gap:.48em;padding:.6em 0;background:#160f2080;border:1px solid #e3b87845;border-radius:4px;font-size:.95em}
+#pockets button:hover{background:#593337;color:#ffd082}
+#pockets svg{width:68%;filter:drop-shadow(0 3px 2px #120f21)}
+@keyframes open{from{opacity:0;transform:translateY(8px)}}
+#rotate{display:none}
+@media(orientation:portrait){
+#rotate{display:block;position:absolute;bottom:8%;text-align:center;width:100%;font-size:12px}
+#choices{max-width:53%;left:1%;bottom:1%}#choices button{font-size:12px;padding:.43em .28em}
+#say{font-size:13px;max-width:49%}#tip{font-size:10px}
+#panel{max-width:62%;font-size:11px;padding:11px}#panel h2{margin-bottom:6px}#closebag{width:24px}#pockets svg{width:55%}
+}
 </style>
-<main><div id=stage><canvas aria-label="Banchina di Tolentino"></canvas><canvas id=air width=1672 height=941></canvas></div><header><button id=closeup>Dettaglio</button><button id=bag>Bisaccia</button><button id=fs aria-label="Schermo intero">⛶</button></header><footer><div id=tip>Tocca la banchina per camminare</div></footer><div id=say role=status></div><div id=hover></div><div id=choices></div><div id=panel hidden></div></main><div id=rotate>Ruota il telefono per vedere tutta la banchina</div>
-<script src="three.js"></script><script src="game.js?v=16"></script></html>
+<main><div id=stage><canvas aria-label="Banchina di Tolentino"></canvas><canvas id=air width=1672 height=941></canvas></div>
+<header>
+<button id=fs aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+<button id=closeup aria-label="Dettaglio" title="Dettaglio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5M7 10h6"/><path class=plus d="M10 7v6"/></svg></button>
+<button id=bag aria-label="Bisaccia" title="Bisaccia" aria-expanded="false"><svg viewBox="0 0 88 78" stroke="#351722" stroke-linejoin="round" stroke-width="3">
+<defs><linearGradient id=l x2="0" y2="1"><stop stop-color="#f6af5b"/><stop offset=".23" stop-color="#b65829"/><stop offset="1" stop-color="#6b2819"/></linearGradient><linearGradient id=g x2="0" y2="1"><stop stop-color="#fff5ac"/><stop offset=".4" stop-color="#ffbf48"/><stop offset="1" stop-color="#ac5415"/></linearGradient></defs>
+<path fill="url(#l)" d="M27 21V9Q27 2 34 2h20q8 0 8 8v9h-8v-9H35v11Z"/>
+<path fill="#59231e" d="M8 27 3 65q3 7 11 7h60l10-6-4-43Z"/>
+<rect fill="url(#l)" x="11" y="21" width="64" height="52" rx="6"/>
+<path fill="#59221c" d="M16 28v38h9V28m34 0v38h9V28"/>
+<path fill="url(#l)" d="M7 19q1-5 9-5h55q8 0 8 7l-4 23q-2 4-9 4H15q-7 0-7-7Z"/>
+<path d="M12 20h60l-3 23H14Z" fill="none" stroke="#f8b565" stroke-width="1" stroke-dasharray="3 2"/>
+<path fill="#91361a" d="M34 33h16v29l-8 6-8-6Z"/><rect x="31" y="39" width="22" height="17" rx="3" fill="url(#g)"/><path d="M36 47h12m-6-5v7" stroke-width="4"/><path d="M16 17h42" stroke="#ffd785" stroke-width="2"/></svg></button></header>
+<div id=tip>Tocca la banchina per camminare</div><div id=say role=status></div><div id=hover></div><div id=choices></div>
+<section id=panel hidden><h2>La bisaccia di Ben</h2><button id=closebag aria-label="Chiudi">✕</button><div id=pockets>
+<button id=photo><svg viewBox="0 0 100 74"><g transform="rotate(-8,50,37)"><path fill="#fff1d2" d="M11 7h78v60H11z"/><path fill="#d7a672" d="M16 12h68v45H16z"/><path fill="#734132" d="M16 29 28 18h56v39H16z"/><path fill="#f3c58a" d="M20 31h15v23H20zm19 0h14v23H39zm19 0h21v23H58z"/><path fill="#462425" d="M31 57q1-10 13-12Q32 17 51 18q16 0 10 24l-4 3q11 1 14 12Z"/><path fill="#f1bc86" d="M48 26q3 4 9 5-1 16-9 11l-5-8Z"/></g></svg>Foto di Ada</button>
+<button id=tape><svg viewBox="0 0 100 74"><g transform="rotate(6,50,37)" stroke="#211626" stroke-width="2"><rect x="9" y="12" width="82" height="55" rx="6" fill="#534858"/><rect x="9" y="8" width="82" height="54" rx="5" fill="#b9a78a"/><path fill="#392f3f" d="M14 13h72v30H14z"/><rect x="18" y="17" width="41" height="21" fill="#9c8060"/><circle cx="28" cy="27" r="6" fill="#faeac4"/><circle cx="48" cy="27" r="6" fill="#faeac4"/><path stroke="#b09b80" d="M65 19h16m-16 5h16m-16 5h16m-16 5h16"/><path fill="#ec5635" d="M16 48h14v10H16z"/><path fill="#f3e0bb" d="M34 48h48v10H34zm16 0v10m16-10v10"/></g></svg>Registratore</button></div><p></p></section>
+</main><div id=rotate>Ruota il telefono per vedere tutta la banchina</div>
+<script src="three.js"></script><script src="game.js?v=17"></script></html>
