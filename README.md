@@ -33,6 +33,12 @@ La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli 
 
 Seleziona un personaggio, segui i legami e confronta gli indizi disponibili entro ciascun capitolo. La vista Autori contiene spoiler. La distribuzione temporale è una proposta di lavoro. I sei nodi da risolvere restano separati dalla cronologia.
 
+## La notte di Ada
+
+[06 · Ricostruzione interattiva](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_06_Notte.html) · [File HTML](narrativa/Ben_Detto_06_Notte.html)
+
+Confronta l’ascolto pubblico con le registrazioni interne, verifica gli interrogatori e prova a riordinare gli eventi. Le integrazioni al dossier 02 restano ipotesi di regia.
+
 ## Prossimo lavoro
 
 Verificare le dipendenze fra gli enigmi, il passaggio di custodia e la ratifica finale prima di aggiornare la mappa interattiva.
