@@ -1,0 +1,102 @@
+<!doctype html><html lang="it"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>07 · Le strade di Ben</title>
+<style>
+*{box-sizing:border-box}body{max-width:1260px;margin:auto;padding:20px 3%;background:#f6efdf;color:#163532;font:16px/1.48 system-ui}header,nav,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}header{border-top:5px solid;padding-top:12px}a,small,label{color:#884122;font:bold 13px monospace}h1,h2,h3{font:bold 30px/1.1 Georgia;margin:13px 0}h1{font-size:clamp(38px,5vw,68px)}i{color:#a44325;font-weight:400}button{background:#fffcf4;border:1px solid #bcbcae;border-radius:6px;color:inherit;font:600 14px system-ui;cursor:pointer;padding:10px}button:hover,button.on{background:#19423f;color:white}button:disabled{opacity:.55;cursor:default}nav,.links{justify-content:start;margin:12px 0}aside,details,.box{padding:16px;border:1px solid #cdc6b5;border-radius:9px;background:#fffcf4;margin:12px 0}section{padding:16px;border-radius:10px;background:#103634;color:#fffbef}section small{color:#f9c978}section button{color:#123a38}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}aside{margin:0;align-self:start}h3{font-size:22px}p{margin:7px 0 15px}summary{cursor:pointer;font-weight:bold}blockquote{margin:15px 0;border-left:3px solid #c46338;padding-left:16px;font:italic 20px/1.4 Georgia}.lane{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.lane button{flex:1 1 125px;max-width:300px;text-align:left;background:#f8edda}.lane button.active{outline:3px solid #f6ac54}.lane button.done{background:#9cd8bf}.lane button.wait{background:#c9d5d2}.lane button:hover{background:white;color:#163532}.lane small{color:#7a371a;display:block;font-size:12px;margin:3px 0}.arrow{text-align:center;color:#ffcf77}#go{background:#a44325;color:white}footer{margin:2em 0;font-size:14px} @media(max-width:750px){.grid{display:block}aside{margin-top:12px}button{padding:9px}section{padding:11px}nav button{flex:auto}}
+</style>
+<header><small>BEN DETTO　/　DOSSIER 07</small><a href="Ben_Detto_06_Notte.html">← La notte di Ada</a></header>
+<h1>Le strade <i>di Ben</i></h1>
+<p>Quaderno degli autori · Simula la progressione, cambia l’ordine delle piste e confronta i finali. Contiene spoiler.</p>
+<details id=family><summary>Nuova pista · Il cognome del padre　✧ ipotesi</summary>
+<p>Vittorio Detto ha due figlie, Ada e la madre di Ben. Lei vive già in Canada quando Ada scompare nel 1994. Nel 1995, a Montréal, sceglie di trasmettere il proprio cognome a Ben. Il padre è stato costretto a lasciare Tolentino. La madre teme che il cognome paterno possa chiudere porte a Ben anche da lontano. Per ora immaginiamo un esilio di fatto. Chi lo ha provocato e per quale motivo resta da scrivere.</p>
+<p>Ben ha sempre saputo di portare il cognome della madre. Credeva fosse un omaggio a Vittorio. In soffitta trova un biglietto di auguri per la sua nascita, tornato al mittente. Qualcuno ha corretto il cognome sulla busta dopo la restituzione. Sotto una luce radente si legge il primo indirizzo, identico al secondo. A cambiare è soltanto il nome.</p>
+<blockquote>Ben — Mamma, perché il biglietto per la mia nascita è tornato indietro?<br>Mamma — Perché l’ho rimandato io.<br>Ben — A due giorni avevo già dei nemici?<br>Mamma — Tu no.</blockquote>
+<p>Al Comune, la stessa firma compare nella richiesta di un duplicato di una chiave. Il registro delle consegne dice «ritirata dalla famiglia». Il padre aveva già lasciato la città. La madre ammette di aver temuto che qui decidessero anche per lui. Il registro da solo non dimostra l’esilio. Il cognome paterno, il ruolo della famiglia e un eventuale legame con la radio restano aperti. Il patto continua a dipendere dalla custodia della deposizione.</p>
+</details>
+<div class=row><b id=score></b><div><button id=undo>↶ Annulla</button> <button id=reset>Azzera prova</button></div></div>
+<nav></nav><div class=grid><section><small id=meta></small><h2 id=title></h2><p id=goal></p><div id=board></div><p style="font-size:13px">✓ concluso　○ disponibile　· in attesa　✧ extra<br>Le sigle su ogni scheda indicano tutti i requisiti. Le piste parallele si possono seguire in qualsiasi ordine. F4, F5 e F6 sono alternative.</p></section><aside id=card></aside></div>
+<div class=box><b>Prossime mosse possibili</b><div id=open class=links></div><div id=bag></div></div>
+<details><summary>Tempi, regole e punti ancora aperti</summary><div id=times></div>
+<p>Stime di progetto per una prima partita, inclusi dialoghi e spostamenti. Gli extra sono esclusi. La simulazione dura solo per questa pagina. «Prepara» completa i requisiti della scheda e sostituisce la prova corrente. Annulla ripristina anche la scelta di un finale.</p>
+<p>Gli indizi si possono raccogliere prima della deduzione. Nel taccuino restano le copie, anche quando si restituiscono gli originali. Ogni luogo compare sulla mappa al primo indizio che vi conduce. Capitoli e piste possono sovrapporsi. Le schede indicano la tappa narrativa della deduzione. Gli spostamenti avvengono solo da lì. Nessun tempo reale per la ratifica. Prima della scelta finale il gioco propone un salvataggio.</p>
+<p>Proposta da discutere · Il Comune congela l’elenco dei convocati alla firma, quando Ada è sotto. La merciaia compare, Ada manca. La clausola emerge nel III e si verifica alla Rancia. Se Augusto esita, si torna alle prove senza ripetere il montaggio. Il patto del 1994 e quello cittadino hanno condizioni distinte.</p>
+<p>Viale Benadduci · Un’unica strada, tre bar, sedie rivolte ai passanti. Pallorito passa sul Bravo dopo 4–5 secondi da ogni ingresso e poi circa ogni minuto. Sciarpa cremisi, casco corto. Mariuccio lo saluta con due dita e riprende dalla stessa parola. Il cameo non sblocca nulla.</p></details>
+<footer>Bozza 07 · <a href="Ben_Detto_05_Lavagna.html">Lavagna degli indizi</a>　<a href="Ben_Detto_Trama.html">Prima mappa narrativa</a></footer>
+<script>
+const chapters=['Prologo|La cassetta|Comune → Montréal. Ferretti ottiene la firma di Augusto. In soffitta Ben accetta la custodia.','I|Il forestiero|Dalla stazione rintraccia il luogo dell’ultimo scatto di Ada.','II|Tre testimoni|Segui in parallelo la voce, il cappotto e la chiave.','III|La versione ufficiale|Chi ha tradito Ada? Chi è partita al suo posto? Che cosa ha promesso Augusto?','IV|La voce interrotta|Ricostruisci i sei minuti prima di cercare il passaggio.','V|La città di sotto|Raggiungi Ada e scopri perché Ferretti ti ha lasciato entrare.','VI|La promessa|Confronta le tre scelte. Ogni uscita esclude le altre.','Epilogo|Il lato B|Tre conseguenze della stessa notte.'].map(x=>x.split('|'))
+const raw=`
+P1|0|15||Soffitta|La nota zoppa|Usa la matita come perno del carillon. Ripeti il ritmo sulla scatola, anche con i segni visivi.|Cassetta e fotografia di Ada
+P2|0|15|P1|Montréal|La B al contrario|Riavvolgi con la matita fino ai tre colpi. Confronta la foto con la voce della mamma prima che dimentichi Ada.|Delega di Vittorio
+P3|0|15|P2|Cucina|Ci vado io|Registra la risposta nello spazio vuoto. Quando la madre nega di avere una sorella, mostra la fotografia. Prendi il volo e poi il treno per Tolentino.|Registratore e custodia accettata
+X1|0|5|P1|Soffitta|Destinatario sconosciuto|Metti la busta sotto la lampada. Il recapito è identico. Chiedi alla madre chi l’ha respinta. Vedi la pista del cognome.|Busta restituita
+A1|1|20|P3|Stazione|La réclame|Avvia la mostra della radio. Seleziona lo spot della corriera e registra la tazzina dopo «cercare». Leggi il percorso sulla locandina.|Spot e tappa di San Catervo
+A2|1|20|A1|San Catervo|Dritto e rovescio|Confronta la scritta sul retro della foto con il vetro della bacheca. Raddrizza solo le lettere riflesse. La sigla rimanda alla mostra in piazza.|Sigla dell’emittente
+A3|1|20|A1|Piazza della Libertà|Il manifesto doppio|Chiedi a Vera il manifesto scartato. Sovrapponi i fori di affissione alla locandina. Il bordo scoperto indica il viale.|Pianta della mostra
+A4|1|30|A2 A3|Viale Benadduci|Un passo di lato|Sposta Ben finché montante e targa coincidono nello specchio della vetrina. Salva il fotogramma prima di ingrandire. Ada fotografava un’auto.|Targa della radio e riferimento del negativo
+B1|2|15|A4|Bar Gaia|La schedina|Siediti accanto a Gino senza occupare il posto di sua moglie. Chiedi il risultato che invalida la scommessa.|Schedina con orario
+B2|2|20|A4|Chinatown|Diciassette caffè|Chiedi a Mariuccio il conto di Vittorio. Separa orari e frequenze usando la virgola della sintonia. Chiedi a Nello di dimostrare il torto arbitrale.|Cassetta del tifoso
+B3|2|20|B1 B2|Chinatown|Due starnuti|Sovrapponi le proteste identiche prima e dopo l’interruzione. Il rigore si può ripetere. Lo starnuto ha un contratto di esclusiva.|Replica delle 22.14 e falso indizio delle 22.17
+B4|2|20|A4|Bar dell’Angolo|Rosso di sera|Lascia correggere a Ivo una descrizione sbagliata. Ingrandisci la mano fasciata, non il viso invisibile. Il cappotto è di Ada. Chi lo porta?|Foto della fodera
+B5|2|25|B2|Vicolo di Maria|Tre chiavi o una?|Riascolta la rubrica. Dai a Maria le descrizioni del dente, dello smalto e dello smarrimento. Dalla soglia chiedi anche la testina indicando il modello sul registratore.|Duplicato e testina
+B6|2|20|B4 B5|Vicolo di Maria|A rovescio|Confronta il rammendo interno del soprabito con la manica in foto. Maria ti manda da Elio. Recupera il riferimento della corsa.|Nome dell’autista e corsa
+X2|2|5|B2|Chinatown|Giro di famiglia|Paga il conto. All’epilogo Mariuccio richiama per offrirti il diciassettesimo. Se lasci il debito ti ricorda l’importo.|Conto saldato
+X3|2|5|B1|Panchina|Il posto di Gino|Registra la protesta intera. Al ritorno Augusto sposta la fioriera per lui. Il girato di Vera resta disponibile.|Voce di Gino
+X4|2|5|A4|Lago delle Grazie|Fine della passeggiata|Oltre il cartello i rovi chiudono la strada e cala la luce. «Inutile. Però per arrivare a questa conclusione hanno fatto un sentiero.» Ogni ritorno cambia battuta.|Nessun indizio
+C1|3|20|B3|Comune|L’inserzionista|Inclina la lampada sul registro delle telefonate. Confronta il numero impresso con la matrice pubblicitaria. Lo sponsor da solo non prova una soffiata.|Numero del finanziatore
+C2|3|15|B3|Galleria Europa|Fuori stampa|Chiedi il negativo con il riferimento della targa. Stampa il bordo che manca nella foto di famiglia. Rino passa un foglio al conducente.|Negativo intero
+C3|3|20|C1 C2|Comune|Materiale non prioritario|Mostra insieme numero e negativo a Rino. Per scagionarsi dal furto apre il protocollo. Abbina il timbro al deposito di San Nicola.|Ricevuta della bobina
+C4|3|25|B6|Galleria Europa|L’auto sbagliata|Fai ascoltare a Elio il messaggio sulla sua segreteria. Chiedigli di portare a Dora la foto senza rivelarne il recapito. Dora riconosce la fasciatura.|Consenso di Dora e ricevute
+C5|3|25|C4|Galleria Europa|La rondine|Con il duplicato apri la cassetta dei documenti affidata a Dora. Ricostruisci la cucina da tre foto. Trova la placca e sovrapponi gli strappi sulle quietanze.|Tre rimborsi copiati
+C6|3|30|B3|Torre dell’Orologio|Il minuto di muro|Allinea il comunicato al girato grezzo di Vera con i rintocchi. Mantieni il silenzio prima della promessa e la protesta di Gino. Confronta l’elenco dei convocati, manca Ada.|Promessa completa, protesta e convocati
+X5|3|10|X1 C1|Comune|Ritirata dalla famiglia|Segui la firma della busta fino al registro delle chiavi. Chiama la madre e chiedile di chi aveva paura. Il motivo dell’esilio resta aperto.|Pista paterna da confermare
+X6|3|5|C4|Bar dell’Angolo|A tutto volume|Scagiona Elio con lo stesso volume usato per accusarlo. Ivo protesta perché dalla strada non si sente bene e ripete la rettifica a tutti.|Ivo cambia versione
+D1|4|20|C3 B5|San Nicola|Il deposito|Consegna la ricevuta a Fra Mario. Al pozzo centrale del chiostro apri la custodia. Monta la testina sul lettore della radio e prova i due scatti.|Lettore e bobina di servizio
+D2|4|25|D1|Radio|Sei colpi|Sincronizza le copie sul segnale delle 22.00. Isola il ronzio di regia. I tre colpi successivi sono la risposta di Vittorio. Conserva anche il rumore del cavo.|Risposta del padre e dissenso di Ada
+D3|4|25|C4 B3|Archivio radio|Il fiato di Lidia|Unisci provino e spot. Ferma il taglio prima della tazzina. Lidia lo corregge e riconosce il piano per far uscire Dora.|Saluto ricostruito e scaletta dei fischi
+D4|4|20|C5 B3|Parco Isola d’Istria|La rettifica|Al banco della radio fai approvare a Dora una copia senza recapito. Conserva il debito. Se lo tagli anche lei te lo fa reinserire prima della messa in onda.|Rettifica autorizzata
+D5|4|15|D1|San Catervo|La custodia del tester|Riproduci con il lettore riparato il lato danneggiato del nastro canadese. Separa il portone dalla chiamata. Ascolta il sì di Vittorio e gira la foto del ponte nella custodia.|Chiamata di Ferretti e foto dell’edicola
+D6|4|15|D2 D3 D4 D5 C6|Radio|La notte di Ada|Ordina le sei azioni del dossier 06. Il piano di Dora precede la telefonata. Usa la risposta di Vittorio come richiamo. Il retro della foto indica il ponte.|Sequenza completa e accesso al ponte
+X7|4|10|D1|San Catervo|Ventisei secondi|Confronta le bollette inviate da mamma con la durata della segreteria. Chiamava per sentire Ada. Lascia andare il nastro fino al segnale.|Un ricordo da restituire alla madre
+E1|5|25|D6|Ponte del Diavolo|Tre passi dietro|Osserva il cane che segue soltanto il riflesso di Ben. Torna dove si ferma. Gira la fotografia e allinea l’edicola con il riflesso.|Punto di contatto
+E2|5|20|E1|Ponte del Diavolo|Stavolta passo io|Riproduci soltanto i colpi di risposta. Ada risponde. Ferma il cane e clicca sulla soglia prima di lui. Il contatto consente di entrare, Ada resta vincolata.|Accesso allo studio di sotto
+E3|5|25|E2|Studio di sotto|Le sette domande|Disponi le domande di Ben per soggetto. Tutte riguardano il nonno. Capovolgi il foglio e chiedi ad Ada cosa vuole trasmettere. Lei consegna l’indice delle voci.|Indice di Ada e segnatura della Rancia
+E4|5|30|E3|Castello della Rancia|Due firme|Usa la segnatura per accostare i patti. Abbina firma, oggetto e condizione di scioglimento. Il posto del custode è vuoto. Ferretti ha bisogno della rinuncia.|Clausola del 1994 e offerta di Ferretti
+E5|5|25|E3|Castello della Rancia|Chi manca all’appello|Confronta l’elenco di Vera con quello sigillato. La merciaia compare, Ada era già sotto. Cerca nella promessa la frase che restituisce la memoria prima del voto.|Condizione del dissenso informato
+E6|5|25|E4 E5|Piazza della Libertà|Quattro centimetri|Riporta ad Augusto il lamento di Gino con il girato di Vera o la tua registrazione. Fagli confrontare il rialzo con la misura nel suo taschino. Ammette di aver dimenticato per chi lavorava.|Disponibilità di Augusto alla diretta
+F1|6|25|E6|Radio|Riaprire la linea|Segui la scaletta di Lidia a ritroso. Collega il ritorno dello studio al banco di riserva e controlla la spia dalla piazza. Ada deve sentire Ben prima del pubblico.|Linea privata con Ada
+F2|6|25|E6|Piazza della Libertà|La traduzione ufficiale|Accosta ai sottotitoli del comizio le frasi originali di Gino e Augusto. Restituisci a ciascuno il soggetto e il verbo. Il «vedremo» è diventato «fatto». Recupera la domanda interrotta.|Intervento della merciaia
+F3|6|25|F1 F2|Radio|Prima di andare in onda|Prepara l’ascolto privato per Ada. Separa dati personali e responsabilità. Lidia offre un taglio. Ferretti propone una cucina a Montréal. Salva prima di scegliere.|Tre scelte incompatibili
+F4|6|45|F3|Piazza della Libertà|La diretta integrale|Mantieni la protesta di Ada, la chiamata e la risposta di Vittorio. Ada approva e conclude la deposizione. Restituisci il microfono ad Augusto, fagli riascoltare la promessa. Lui la ripete e dà voce alla merciaia. Se esita, riprova dal cartoncino.|Ada libera, dissenso e ratifica fallita
+F5|6|15|F3|Radio|Il montaggio pulito|Conferma il taglio che protegge Vittorio. Ada ferma la messa in onda. Conserva le prove e rifiuta la rinuncia. Il caso aperto blocca il secondo patto.|Città salva, Ada sotto
+F6|6|10|F3|Radio|La famiglia perfetta|Cedi il nastro e firma la rinuncia dopo aver letto le conseguenze. Nessuna voce si oppone in tempo. Ferretti ottiene la ratifica.|Cucina ricostruita a Montréal
+G1|7|30|F4|Stazione|Il lato B|Le sorelle si ritrovano. Lascia scorrere lo spazio bianco dopo Vittorio. Registra una risposta tua. Mariuccio chiama per il conto.|Fine · La voce restituita
+G2|7|15|F5|Radio|Turno di notte|Apri il microfono e attendi tre colpi. Ben prende servizio ogni sera per restare in contatto con Ada.|Fine · Il custode
+G3|7|10|F6|Montréal|Il formaggio|A tavola interrompi la leggenda di Vittorio quando il formaggio rotola. Ben non ricorda più la domanda.|Fine · La famiglia perfetta
+`
+const $=s=>document.querySelector(s),nodes=raw.trim().split('\n').map(l=>{let [id,c,m,p,place,name,act,out]=l.split('|');return {id,c:+c,m:+m,p:p?p.split(' '):[],place,name,act,out,x:id.startsWith('X')}}),by=Object.fromEntries(nodes.map(n=>[n.id,n])),choices=['F4','F5','F6']
+let done=[],past=[],id='P1'
+const has=k=>done.includes(k),ready=n=>!has(n.id)&&n.p.every(has)&&!done.some(k=>k.startsWith('G'))&&(!choices.some(has)||n.id.startsWith('G')),total=ns=>ns.reduce((s,n)=>s+n.m,0),fmt=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),route=j=>nodes.filter(n=>!n.x&&(!choices.includes(n.id)||n.id===choices[j])&&(n.c!==7||n.id==='G'+(j+1)))
+function visit(k){id=k;render();if(innerWidth<751)$('#card').scrollIntoView({block:'nearest'})}
+function chapter(i){let a=nodes.filter(n=>n.c===i);id=(a.find(ready)||a[0]).id;render()}
+function save(){past.push([done.slice(),id])}
+function prepare(){save();done=[];function add(k){by[k].p.forEach(addIf);function addIf(p){if(!has(p)){add(p);done.push(p)}}}add(id);render()}
+function tick(){if(!ready(by[id]))return;save();done.push(id);let a=nodes.filter(ready);let n=a.find(n=>!n.x&&n.c===by[id].c)||a.find(n=>!n.x);visit(n?n.id:id)}
+function chip(k){return '<button onclick="visit(\''+k+'\')">'+(has(k)?'✓ ':'')+k+' · '+by[k].name+'</button>'}
+function render(){
+let n=by[id],c=n.c,list=nodes.filter(q=>q.c===c),a=nodes.filter(ready),end=done.find(k=>k.startsWith('G'))
+$('nav').innerHTML=chapters.map(([s],i)=>'<button class="'+(c===i?'on':'')+'" onclick="chapter('+i+')">'+s+'</button>').join('')
+$('#score').textContent=done.length+' tappe · '+fmt(total(done.map(k=>by[k])))+' stimate'+(end?' · '+by[end].out:'')
+$('#undo').disabled=!past.length
+$('#meta').textContent=chapters[c][0]+'　/　'+total(route(0).filter(q=>q.c===c))+' MIN · VIA INTEGRALE'
+$('#title').textContent=chapters[c][1];$('#goal').textContent=chapters[c][2]
+function depth(q){return Math.max(0,...q.p.map(k=>by[k].c===c?1+depth(by[k]):0))}
+function card(q){return '<button class="'+(has(q.id)?'done':ready(q)?'':'wait')+(id===q.id?' active':'')+'" onclick="visit(\''+q.id+'\')"><small>'+(has(q.id)?'✓':ready(q)?'○':'·')+' '+q.id+'　'+q.m+'′</small>'+q.name+'<small>'+(q.p.length?'← '+q.p.join(' + '):'Inizio')+'</small></button>'}
+let base=list.filter(q=>!q.x),extra=list.filter(q=>q.x)
+$('#board').innerHTML=[...new Set(base.map(depth))].sort().map(i=>'<div class=lane>'+base.filter(q=>depth(q)===i).map(card).join('')+'</div>').join('<div class=arrow>↓</div>')+(extra.length?'<p></p><small>✧ FACOLTATIVI</small><div class=lane>'+extra.map(card).join('')+'</div>':'')
+let unlock=nodes.filter(q=>q.p.includes(id))
+$('#card').innerHTML='<small>'+id+'　/　'+n.place+'</small><h2>'+n.name+'</h2><p>'+n.act+'</p><blockquote>'+n.out+'</blockquote><small>REQUISITI</small><div class=links>'+(n.p.map(chip).join('')||'Nessuno')+'</div><small>CONTRIBUISCE A</small><div class=links>'+(unlock.map(q=>chip(q.id)).join('')||(n.x?'Solo dialoghi e varianti':'Fine della partita'))+'</div>'+(has(id)?'✓ Concluso':ready(n)?'<button id=go onclick="tick()">Segna come completato →</button>':'<button onclick="prepare()">Prepara i requisiti in una nuova prova</button>')
+$('#open').innerHTML=end?by[end].out:a.map(q=>chip(q.id)).join('')
+$('#bag').innerHTML=done.length?'<details><summary>Taccuino · oggetti e scoperte</summary>'+done.map(k=>'<p><b>'+k+'</b>　'+by[k].out+'</p>').join('')+'</details>':''
+}
+$('#undo').onclick=()=>{if(past.length){[done,id]=past.pop();render()}};$('#reset').onclick=()=>{save();done=[];visit('P1')}
+$('#times').innerHTML=choices.map((k,i)=>'<p>'+by[k].name+' · '+fmt(total(route(i)))+'</p>').join('')+'Extra · '+total(nodes.filter(n=>n.x))+' min'
+render()
+</script></html>

@@ -39,9 +39,15 @@ Seleziona un personaggio, segui i legami e confronta gli indizi disponibili entr
 
 Confronta l’ascolto pubblico con le registrazioni interne, verifica gli interrogatori e prova a riordinare gli eventi. Le integrazioni al dossier 02 restano ipotesi di regia.
 
+## Architettura degli enigmi
+
+[07 · Simulatore dei percorsi](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_07_Enigmi.html) · [File HTML](narrativa/Ben_Detto_07_Enigmi.html)
+
+Dipendenze, oggetti, indagini parallele e tre finali. La pista del cognome paterno è una proposta facoltativa. Le durate sono stime.
+
 ## Prossimo lavoro
 
-Verificare le dipendenze fra gli enigmi, il passaggio di custodia e la ratifica finale prima di aggiornare la mappa interattiva.
+Verificare in gioco i tempi del capitolo II e discutere le ipotesi sul padre di Ben e sui convocati alla ratifica.
 
 ## Prototipo precedente
 
