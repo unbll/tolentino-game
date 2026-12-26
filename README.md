@@ -57,6 +57,12 @@ Proposta facoltativa per X1 e X5. Una busta, due parti di una ricevuta e una tel
 
 Prototipi narrativi autonomi per telefono e desktop. Il 09 e il 10 contengono spoiler. Il prologo si può leggere senza audio. L’elenco chiuso dei convocati e il mandato attivo dalla firma sono ipotesi di lavoro. Restano da verificare il dialetto e i tempi di gioco.
 
+## Capitolo I · Il forestiero
+
+[12 · Gioca il capitolo I](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_12_Forestiero.html) · [File HTML](narrativa/Ben_Detto_12_Forestiero.html)
+
+Prova narrativa delle quattro tappe A1–A4. Il copione di regia è in fondo alla pagina e contiene le soluzioni. Salvataggio locale del solo capitolo I.
+
 ## Prototipo precedente
 
 La [demo 0.9](https://unbll.github.io/tolentino-game/) continua a usare i file di [archivio/tolentino-0.9](archivio/tolentino-0.9/). I due documenti HTML alla radice conservano gli indirizzi di gioco esistenti. La [copia originale](https://github.com/unbll/tolentino-game/tree/ba760935a7063d9750f0ed73ffee39188502cdd7) è conservata anche sul ramo `archivio/tolentino-0.9`.
