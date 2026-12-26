@@ -57,10 +57,10 @@ svg{width:60%;height:60%;display:block}
 .larger #say{font-size:max(16px,2.25cqw)}
 @media(orientation:portrait){#opts{top:20%}#world h1 small{font-size:6px}.pin span{font-size:1.65cqw}#world aside{left:12%}#choices{left:15%}}
 #say,#choices button{font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:750;line-height:1.23;letter-spacing:-.018em;paint-order:stroke fill;-webkit-text-stroke:.19em #191423;text-shadow:0 .085em .03em #191423,0 .12em .26em #15101f}
-#say{font-size:clamp(15px,1.67cqw,38px);max-width:39%;text-wrap:balance}
+#say{font-size:clamp(14px,1.55cqw,35px);max-width:39%;text-wrap:balance}
 #choices{position:absolute;isolation:isolate;left:max(8%,58px);bottom:3.5%;display:grid;max-width:43%;width:max-content;animation:answers .2s ease-out}
 #choices:before{content:"";position:absolute;inset:-55% -38% -55% -54%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 42% 60%,#170e24c7 0%,#1a122390 36%,transparent 71%)}
-#choices button{display:flex;align-items:center;text-align:left;gap:.64em;min-height:max(33px,2.52cqw);font-size:clamp(14px,1.36cqw,29px);color:#fff7e2;padding:.22em .4em .22em 0;transition:color .12s,transform .15s}
+#choices button{display:flex;align-items:center;text-align:left;gap:.5em;line-height:1.13;min-height:max(29px,2.12cqw);font-size:clamp(13px,1.27cqw,27px);color:#fff7e2;padding:.13em .35em .13em 0;transition:color .12s,transform .15s}
 #choices button:before{content:attr(data-key);flex:none;font:750 .73em/1 system-ui;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#172331ee;box-shadow:0 0 0 1px #fff3d4a3;color:#ffdf9a;-webkit-text-stroke:0;text-shadow:none}
 #choices button:is(:hover,:focus-visible,:active){color:#ffda69;transform:translateX(.32em);outline:none;filter:none}
 #choices button:is(:hover,:focus-visible,:active):before{content:"➤";background:#ffcf61;color:#311b20;box-shadow:0 0 0 2px #321e24}
@@ -71,7 +71,7 @@ svg{width:60%;height:60%;display:block}
 #pouch.open #bag{filter:drop-shadow(0 0 3px #ffd987)}
 #tray{left:86%;padding-left:calc(.17 * var(--size));transform:translateX(-84%);clip-path:inset(0 0 0 98%);transition:transform .28s ease,clip-path .28s ease,opacity .22s,visibility .28s}
 .open #tray{transform:none;clip-path:inset(-150% -80% -20% -5%);transition-delay:0s}
-@media(max-width:600px){#choices{left:14%;max-width:45%;bottom:2%}#choices button{font-size:11px;min-height:27px;gap:.45em}#say{font-size:12px;max-width:46%}.larger #say,.larger #choices button{font-size:13px}}
+@media(max-width:600px){#choices{left:14%;max-width:45%;bottom:2%}#choices button{font-size:11px;min-height:25px;gap:.4em}#say{font-size:11.5px;max-width:46%}.larger #say,.larger #choices button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><main><div id=stage><canvas aria-label="Banchina di Tolentino"></canvas><canvas id=air width=1672 height=941></canvas></div>
 <div id=say role=status></div><div id=hover></div><div id=choices role=group aria-label="Risposte"></div><div id=tip hidden></div>
