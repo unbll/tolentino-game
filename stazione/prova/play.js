@@ -176,16 +176,20 @@ function replies(used=''){
  ].filter(([n])=>n!==used))
 }
 function photo(){
- awake=t;greet=t+4;got=true;evidence.bar=true;saveStation()
- say(man,'È la vetrina del Chinatown. Guarda dietro.',6)
- choices([['Gira la foto',()=>{
-  greet=0
-  say(ben,'«Dove tutti parlano e nessuno ascolta.»',5)
-  choices([['Il Consiglio comunale?',()=>answer('Il Consiglio comunale?','Dietro a lei, dentro la foto. Guarda il riflesso.',reflection)],['Guarda il riflesso',inspect,true]])
- },true]])
+ awake=t;greet=t+4;got=true
+ say(ben,'Mia zia Ada, nel ’94. Riconosce il posto?',3)
+ nextLine=()=>{
+  say(man,'Quello è il Chinatown, in viale Benadduci. La porta si incastra ancora.',7)
+  evidence.bar=true;saveStation()
+  choices([['Gira la foto',()=>{
+   greet=0
+   say(ben,'«Dove tutti parlano e nessuno ascolta.» La scrittura di nonno.',5)
+   choices([['Il Consiglio comunale?',()=>answer('Il Consiglio comunale?','No, lì ogni tanto uno prende appunti.',reflection)],['Osserva il vetro',inspect,true]])
+  },true],['Riponi la foto',()=>{greet=0;talkUntil=0}]])
+ }
 }
 function reflection(){choices([['Guarda il riflesso',inspect,true]])}
-function inspect(){say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6);choices([['Vai verso l’uscita',enter,true]])}
+function inspect(){say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6)}
 const platform=[
  {v:[1247,625,61,73],n:'Parla con il pensionato',x:7.50,fn:converse},
  {v:[1236,731,54,30],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
@@ -201,7 +205,7 @@ const hallItems=[
  {v:[1519,484,150,355],n:'Esci verso Tolentino',x:10.65,fn:depart,direct:true},
  {v:[839,354,56,56],n:'Orologio',x:5,fn:()=>say(ben,'Le quattro e dieci. In Canada è ancora stamattina. Ho tempo per sbagliare due volte.')},
  {v:[839,519,48,57],n:'Convalidatrice',x:5.1,fn:()=>say(ben,'Il biglietto è valido. Per il cognome devo ancora chiedere in giro.')},
- ...[612,1065].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. A me ne interessa una del 1994.')})),
+ ...[612,1065].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. Io ho appena disfatto il jet lag.')})),
  ...[598,1066].map(u=>({v:[u,613,180,69],n:'Sedili',x:u/143,fn:()=>say(ben,'Otto ore seduto. Se mi piego ancora, mi imbarcano come bagaglio a mano.')}))
 ]
 function changeSide(on){
@@ -213,13 +217,13 @@ function changeSide(on){
  ctx.clearRect(0,0,1672,941);g.clearRect(0,0,1672,941)
  stage.animate([{opacity:.15},{opacity:1}],{duration:270})
  camera(0)
- if(on&&!evidence.bar&&!rightWay())say(ben,'A destra c’è la città. A sinistra, l’unico che sa dove è stata scattata la foto.',6)
+
 }
 function depart(){
  mapOpen(true)
  if(!rightWay()&&!evidence.bar){
   $('#info').hidden=false
-  $('#info').innerHTML='<b>Da dove comincio?</b><br>Forse il pensionato sulla banchina riconoscerà il posto nella foto.<button id="backPlatform">Torna ai binari ←</button>'
+  $('#info').innerHTML='<b>Da dove comincio?</b><br>Ho una foto e neanche un indirizzo.<button id="backPlatform">Torna ai binari ←</button>'
   $('#backPlatform').onclick=()=>{mapOpen(false);cross(()=>changeSide(false))}
  }
 }
@@ -227,9 +231,19 @@ function enter(){cross(doorway.fn)}
 
 let items=platform
 let recording=null
-const landing='ben.banchina.22'
+const trial=new URLSearchParams(location.search).get('prova')==='27'
+const slotSuffix=trial?'.prova27':'',carry=trial?'&prova=27':''
+const landing='ben.banchina.22'+slotSuffix,chapterKey='ben.forestiero.12a'+slotSuffix
 let evidence={}
 try{evidence=JSON.parse(localStorage.getItem(landing))||{}}catch{}
+// Preserve earned progress in pre-27 saves without generating new discoveries.
+if(!evidence.revision){
+ if(evidence.poster&&evidence.spot)evidence.sites=true
+ if(evidence.spot||evidence.tuned)Object.assign(evidence,{time:true,fast:true})
+ if(evidence.tuned||evidence.spot)Object.assign(evidence,{archive:true,glass:true,broadcast:true,match:true})
+ else {delete evidence.time;delete evidence.fast}
+ evidence.revision=27
+}
 function saveStation(){
  updateSites()
  try{localStorage.setItem(landing,JSON.stringify(evidence))}catch{}
@@ -237,10 +251,10 @@ function saveStation(){
  $('#tape').dataset.label=evidence.spot?'Spot delle autolinee':'Registratore'
  $('#tape').classList.toggle('saved',!!evidence.spot)
 }
-const rightWay=()=>evidence.poster&&evidence.spot
+const rightWay=()=>evidence.sites&&evidence.poster&&evidence.spot
 function pocketNote(){
  bagOpen(false)
- say(ben,rightWay()?'San Catervo e Piazza della Libertà. Posso scegliere da dove cominciare.':'La mostra continua al Chinatown, in viale Benadduci.',6)
+ say(ben,'Mostra della radio. Catalogo a San Catervo e pianta in Piazza della Libertà.',6);evidence.sites=true;saveStation()
 }
 function clink(){
  if(!soundOn||!ac)return
@@ -269,7 +283,7 @@ function tapeTick(){
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(avenue&&i===0){location.href='./?v=26';return}
+ if(avenue&&i===0){location.href='./?v=27'+carry;return}
  if(!i||avenue&&i===1){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -285,9 +299,8 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===1?'Vai in viale Benadduci →':'Prosegui nel capitolo narrativo →'
  go.onclick=()=>{
-  if(i===1){location.href='./?v=26&luogo=viale';return}
-  const flags=['bar','poster','spot'].filter(k=>evidence[k]).join(',')
-  location.href='../../narrativa/Ben_Detto_12_Forestiero.html?da=banchina&tappa='+[0,3,1,2][i]+'&prove='+flags
+  if(i===1){location.href='./?v=27&luogo=viale'+carry;return}
+  location.href='../../narrativa/Ben_Detto_12_Forestiero.html?da=banchina&tappa='+[0,3,1,2][i]+carry
  }
  info.append(go)
 }
@@ -378,7 +391,7 @@ function mapOpen(on){
 $('#mapKey').onclick=()=>mapOpen($('#world').hidden)
 $('#world aside').onclick=()=>mapOpen(false)
 $('#bag').onclick=()=>bagOpen(!$('#pouch').classList.contains('open'))
-$('#photo').onclick=()=>hall?move(x,()=>say(ben,'Sul vetro si legge una sigla al contrario. Il 24, invece, è dritto.')):move(7.5,photo)
+$('#photo').onclick=()=>hall?move(x,()=>say(ben,'Ada sotto una tenda. Nonno aveva il talento di tagliare tutte le insegne.')):move(7.5,photo)
 $('#tape').onclick=()=>evidence.spot?startTape(true):move(x,()=>say(ben,'Per ora ho registrato il treno che riparte. Il mio primo addio in stereo.'))
 const wheel=$('#wheel')
 function openWheel(item){
@@ -425,8 +438,8 @@ window.onkeydown=e=>{
 if(!document.fullscreenEnabled)$('#fs').hidden=true
 const atlas=new Image;atlas.src='atlante.webp'
 const sites=[
- [3542,-355,'Stazione',0,'La foto di Ada e un pensionato che sembra sapere tutto.',1],
- [3237,341,'Viale Benadduci',4,'Il Chinatown. Forse qualcuno riconoscerà Ada.',1],
+ [3542,-355,'Stazione',0,'La banchina dove sono sceso.',1],
+ [3237,341,'Viale Benadduci',4,'Il Chinatown, il bar della foto.',1],
  [2924,905,'San Catervo',3,'La cattedrale a est del centro storico.',1],
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
  [2677,1273,'San Nicola',2,'Il chiostro di Fra Mario.',1]

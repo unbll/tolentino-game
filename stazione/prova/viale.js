@@ -34,7 +34,7 @@ function drawLocal(n,i){
  let active=who===n&&n.stop>t,age=t-spoken
  let k=i===3?(active?(age%3<1.6?1:2):t%11>7?3:0):n.f
  const alt=i===4||i!==3&&(active&&age>.12||!active&&(t+i*3)%14<2.1)
- if(alt)k=i===4?(active?($('#say').textContent.includes('locandina')?6:5):recording?7:evidence.poster?4:t%10<4?6:4):i===5?3:i
+ if(alt)k=i===4?(active?($('#say').textContent.includes('locandina')?6:5):recording?7:evidence.poster?4:6):i===5?3:i
  let [cx,foot,mouth,eye,ey]=(alt?extraPoses:poses)[k],sy=k<4?190:0
  let f=n.h/(i===3?164:alt?158:155),breath=sin(t*2.35+i*2)*.009
  let flip=i===3&&x*143<n.u?-1:1
@@ -114,107 +114,188 @@ function chat(lines,done){
 function menu(n,text,rows){say(n,text,8);choices(rows)}
 function closeTalk(){choices();talkUntil=0;nextLine=null;if(who)who.stop=t}
 const bye=['Ci vediamo.',closeTalk]
+// An event becomes known only when its line is delivered. A click that
+// cancels the conversation before that line leaves the topic available.
+function tell(key,lines,after){
+ chat(lines,()=>{if(!evidence[key])remember(key);after?.()})
+}
 function askGino(){
- menu(gino,evidence.time?'T’hai segnato l’ora o devo rifà tutta la partita?':'È quello che viene dal Canada. Ancora non lo sa nessuno.',[
- ['Come sa che vengo dal Canada?',()=>chat([[ben,'Ho ancora l’etichetta del bagaglio?'],[gino,'No. T’ha visto scende uno che s’è fatto gli affari suoi.'],[ben,'E come lo sa?'],[gino,'Ce l’ha scritto nel gruppo.']])],
- ['Conosceva Ada?',()=>chat([[gino,'La ragazza della radio? Finita la partita, partiva la sua réclame.'],[ben,'E a che ora finiva?'],[gino,'Cesare ha il giornale di quel giorno. Siamo ancora in attesa della rettifica.']],()=>choices([['Chiedi il giornale a Cesare',()=>approach(cesare,news),true],bye]))],
- ['Perché siete girati verso la strada?',()=>chat([[gino,'Prima c’era un tavolo.'],[ben,'E poi?'],[gino,'Ce semo persi due fidanzamenti e una retromarcia.']])],bye])
+ const rows=[
+ ['Ci siamo già visti?',()=>chat([[gino,'No, ma ti ho visto arrivare.'],[ben,'Da qui si vede la stazione?'],[gino,'Da qui si vede quello che è andato a prendere il giornale in stazione.']])],
+ ['Perché siete girati verso la strada?',()=>chat([[gino,'Prima c’era un tavolo.'],[ben,'E poi?'],[gino,'Ce semo persi due fidanzamenti e una retromarcia.']])]
+ ]
+ if(evidence.broadcast)rows.unshift([evidence.match?'Lo spot veniva dopo la partita?':'Ricorda la pubblicità delle corriere?',()=>tell('match',[
+  [ben,'Quella con la voce di Ada. L’avrà sentita mille volte.'],
+  [gino,'Una. Il giorno del rigore. Dovevo rientrare per cena e m’ero giocato pure l’ultimo autobus.'],
+  [ben,'E si ricorda quando la passarono?'],
+  [gino,'Fischio finale, due secondi di silenzio e poi la corriera. Cesare segnò l’ora sul giornale per farmi da alibi.']
+ ])])
+ menu(gino,evidence.match?'Alla fine m’è toccato tornà a piedi.':'Se cerchi un posto, quella sedia è presa. Da prima che nascessi.',[...rows,bye])
+}
+function newspaper(){
+ if(!evidence.match)return tell('paper',[[ben,'È del ’94. Pensavo che il quotidiano uscisse tutti i giorni.'],[cesare,'Esce. Ma noi dobbiamo ancora finì questo.']])
+ tell('time',[[ben,'Posso vedere il margine della pagina dello sport?'],[cesare,'Non ci appoggiare il gomito. È l’unica copia con la mia versione dei fatti.'],[ben,'«Fischio finale, 22.20». Che vuol dire la G accanto?'],[cesare,'Gaia. L’ora la presi dal muro. Ivo ci mise un asterisco e poi si portò via la penna.']])
 }
 function news(){
- menu(cesare,'Corriere del ’94. Vuoi lo sport o le promesse per l’anno prossimo?',[
- ['Lo sport. Cerco il fischio finale.',()=>{remember('time');chat([[cesare,'«Ore 22.20, triplice fischio». Me lo sono scritto sul margine.'],[ben,'Preciso al minuto?'],[cesare,'Guardavo l’orologio del bar. Se vuoi l’ora esatta chiedi a Ivo, all’Angolo.']],()=>choices([['Annota le 22.20 e vai da Ivo',()=>approach(ivo,askIvo),true],bye]))}],
- ['Le promesse.',()=>chat([[cesare,'«Entro l’estate via i ponteggi.»'],[ben,'Quale estate?'],[cesare,'Oh. Uno che sa leggere un programma elettorale.']])],bye])
+ const rows=[
+ [evidence.match?'Ha ancora l’alibi di Gino?':'Che cosa legge?',newspaper],
+ ['Ci sono notizie di oggi?',()=>chat([[cesare,'«Entro l’estate via i ponteggi.»'],[ben,'Quale estate?'],[cesare,'Oh. Uno che sa leggere un programma elettorale.']])]
+ ]
+ if(evidence.time)rows[0]=['Ricontrolliamo quell’appunto.',newspaper]
+ menu(cesare,'Se vuoi l’oroscopo te lo dico subito. Non c’ha preso.',[...rows,bye])
 }
 function askIvo(){
- menu(ivo,'Io non c’ero.',[
- ['Non le ho ancora chiesto niente.',()=>chat([[ivo,'Bene. Su questo siamo d’accordo.'],[ben,'È disposto a metterlo a verbale?'],[ivo,'Se lo firmi tu.']])],
- ['L’orologio del Gaia era preciso?',()=>{remember('fast');chat([[ivo,'Stava avanti di tre minuti. Così alle dieci e tre potevi dire a casa che eri uscito alle dieci.'],[ben,'Ma così era peggio.'],[ivo,'Difatti io dormivo da mia sorella.']],()=>choices([['Vai alla TV del Chinatown',tvWalk,true],bye]))}],
- ['Cerco la locandina della mostra.',givePaper],bye])
+ const rows=evidence.cup?[]:[['Non le ho ancora chiesto niente.',()=>chat([[ivo,'Bene. Su questo siamo d’accordo.'],[ben,'È disposto a metterlo a verbale?'],[ivo,'Se lo firmi tu.']])]]
+ if(evidence.time)rows.unshift([evidence.fast?'Di quanto correva il Gaia?':'Perché l’asterisco sull’ora di Cesare?',()=>tell('fast',[
+ [ivo,'Perché l’orologio del Gaia era avanti di tre minuti. Il padrone voleva chiudere prima.'],
+ [ben,'Funzionava?'],[ivo,'Sì. Alle dieci e tre venivano tutti qua. Alle dieci precise.']])])
+ if(evidence.spot&&evidence.witness&&!evidence.cup)rows.unshift(['Le faccio sentire un rumore.',()=>{clink();tell('cup',[
+ [ben,'È nella registrazione delle corriere. Questi due colpi.'],
+ [ivo,'Il primo è la tazzina. Il secondo è il manico che cade. Me tremava la mano.'],
+ [ben,'C’era anche lei?'],[ivo,'Ada mi fece giurare che non l’avrei detto a nessuno. Poi lo mandò in onda.']])}])
+ if(evidence.leaf&&!evidence.requested&&!evidence.poster)rows.unshift(['Che cos’è quel foglio?',leaflet])
+ if(evidence.cup&&evidence.requested&&!evidence.poster)rows.unshift([evidence.trade?'Il nostro accordo…':'Mi lascerebbe il foglio?',trade])
+ if(evidence.cup&&!evidence.leaf)rows.push(['Che ricordo ha di quella sera?',()=>{say(ivo,'A parte il conto delle tazzine? M’è rimasto giusto questo foglio della mostra.',5);remember('leaf')}])
+ if(evidence.poster)rows.unshift(['Come mai le tremava la mano?',()=>say(ivo,'Nella vetrina avevo visto uno che non doveva essere lì.',6)])
+ menu(ivo,evidence.poster?'La tengo io, la copia.':evidence.cup?'Era scheggiata già da prima. Ci tengo a dirlo.':'Io non c’ero.',[...rows,bye])
 }
-function givePaper(){
- if(evidence.poster)return readFlyer()
- if(!evidence.spot)return chat([[ivo,'Ne ho una sola. Mi serve per ritrovare la voce di Ada.'],[ben,'Se le porto la registrazione?'],[ivo,'Senti se dopo la prima frase se sente pure la tazzina. Quella l’ho rotta io.']],()=>choices([['Vai alla TV',tvWalk,true],bye]))
- menu(ivo,'L’hai registrata tutta?',[['Fai ascoltare il nastro',()=>{clink();remember('poster');chat([[ivo,'Eccola. Due colpi. Il secondo era il manico che cadeva.'],[ivo,'Tieni la locandina. Dietro c’è scritto dove hanno portato le foto.'],[ben,'San Catervo e Piazza della Libertà. Due piste e un delitto irrisolto in porcellana.']],()=>choices([['Apri la mappa',()=>mapOpen(true),true],['Leggi il retro',readFlyer]]))},true],bye])
+function leaflet(){
+ if(evidence.poster)return say(ben,'Ivo ha le mani libere, finalmente.',4)
+ tell('requested',[[ben,'Posso leggere quel foglio?'],[ivo,'La locandina della mostra sulla radio. Dietro ci sono le altre sedi.'],[ben,'Me la presta?'],[ivo,'È l’unico ricordo che ho di quando registravano qui.']],()=>{if(evidence.cup)choices([['Ho una proposta.',trade],bye])})
 }
-function readFlyer(){menu(ben,'«Radio Libera Tolentino • 1994». San Catervo conserva la bacheca, in piazza c’è la pianta della mostra.',[['Apri la mappa',()=>mapOpen(true),true],['Riponi',closeTalk]])}
+function trade(){
+ if(!evidence.trade)return tell('trade',[[ben,'Una copia del pezzo con la tazzina, in cambio della locandina?'],[ivo,'Purché si sentano tutti e due i colpi. Sennò pare che l’ho fatto apposta.']],()=>choices([['Dagli una copia del nastro',deliverTape],bye]))
+ menu(ivo,'Sentiamo un po’.', [['Dagli una copia del nastro',deliverTape],bye])
+}
+function deliverTape(){clink();tell('poster',[[ivo,'Eccolo. Quello è il mio disastro.'],[ben,'Conservato per i posteri.'],[ivo,'Tieni la locandina. E grazie.']],()=>choices([['Gira la locandina',readFlyer],['Mettila nello zaino',closeTalk]]))
+}
+function readFlyer(){
+ if(!evidence.poster)return
+ say(ben,'«Mostra della radio. Catalogo a San Catervo. Pianta degli espositori in Piazza della Libertà.»',8)
+ if(!evidence.sites)remember('sites')
+ choices([['Riponi',closeTalk]])
+}
 function askMario(){
- menu(mario,evidence.spot?'Il caffè era buono anche in cuffia?':'Te lo faccio lungo? Hai la faccia di uno che aspetta spiegazioni.',[
- ['Le mostro la foto di Ada.',showPhoto],['Vorrei sentire la voce di mia zia.',()=>chat([[mario,'Ada registrò lo spot delle corriere qui. Mandavano la sua voce subito dopo il fischio finale.'],[ben,'E dove trovo una radio di trent’anni fa?'],[mario,'In televisione. Se vuoi te lo scrivo.']],()=>choices([['Guarda il televisore',tvWalk,true],['Come trovo l’ora?',()=>say(mario,'Al Gaia c’è Cesare col giornale. Quello che lo tiene aperto da trent’anni.',6)],bye]))],
- ['Quanto le devo?',()=>chat([[mario,'Col conto di tuo nonno, centottantasei caffè.'],[ben,'Non ho accettato l’eredità.'],[mario,'Allora centottantasette. Questo l’hai preso tu.']])],bye])
+ let rows=[['Quanto viene un caffè?',()=>chat([[mario,'Dipende. Lo paghi o lo segno?'],[ben,'C’è differenza?'],[mario,'A fine anno, parecchia.']])]]
+ if(!evidence.glass)rows.unshift(['Riconosce questa foto?',showPhoto])
+ else {
+ rows.unshift(['Le devo ancora qualcosa per mio nonno?',()=>chat([[mario,'Centottantasei caffè.'],[ben,'Non ho accettato l’eredità.'],[mario,'Allora centottantasette. Questo l’hai preso tu.']])])
+ if(evidence.spot&&!evidence.witness)rows.unshift(['Sente anche lei questi due colpi?',()=>{clink();tell('witness',[
+  [ben,'Sembrano due colpetti sul microfono.'],[mario,'Sul mio microfono? Per carità. Quello costava quanto una Panda.'],
+  [mario,'Quella sera serviva Ivo. Il giorno dopo mi portò sei tazzine nuove. Non gli avevo chiesto niente.']
+ ])}])
+ if(evidence.archive)rows.unshift([evidence.broadcast?'Mi ripete che cosa registrò Ada?':'Cosa c’entra quella radio con Ada?',broadcast])
+ else rows.unshift(['Perché veniva qui?',()=>say(mario,'Stava ore davanti alla vetrina. Una volta le ho fatto il conto del vetro.',5)])
+ }
+ menu(mario,evidence.glass?'Uguale a Vittorio. Anche lui tornava sempre a chiedere una cosa.':'Te lo faccio lungo? Hai la faccia di uno che aspetta spiegazioni.',[...rows,bye])
 }
 function showPhoto(){
- remember('glass')
- chat([[mario,'Quella è la mia vetrina. Vedi il graffio? C’è ancora.'],[ben,'Finalmente un punto fermo.'],[mario,'L’ho fatto ieri. Quello vecchio era un dito più in là.'],[ben,'Aspetti. Ada ha una macchina fotografica in mano. Chi sta fotografando?']],()=>choices([['Osserva il riflesso',reflectionBar,true],['Chiedi della radio',askMario]]))
+ if(evidence.glass)return say(mario,'Sì, è Ada. E quello dietro è il mio bar. All’epoca avevo più capelli. Sulla carta.',6)
+ tell('glass',[[ben,'Mi chiamo Ben. Questa è Ada, mia zia. La conosceva?'],[mario,'Ada! Tu allora sei il nipote di Vittorio.'],[ben,'Quella vetrina è la sua?'],[mario,'Certo. Ogni volta che registrava qualcosa mi faceva staccare la spina al frigo.']])
+}
+function broadcast(){
+ tell('broadcast',[[ben,'Sulla TV ho visto l’archivio della radio. Era per loro che mia zia registrava qui?'],[mario,'Una volta sola. Una pubblicità per le autolinee.'],[ben,'E la facevano in un bar?'],[mario,'Provarono sulla corriera. A ogni fermata scendeva un tecnico. Gino ancora ride quando ne parla.']])
 }
 function reflectionBar(){
  if(evidence.negative)return reveal()
  if(chapterComplete())return evidence.aligned?deduce():finder()
- say(ben,rightWay()?'Mi servono la sigla di San Catervo e la pianta in piazza per capire dove si era messa Ada.':'Sul vetro si legge una sigla al contrario. Forse nello spot di Ada c’è un indizio.',6)
- choices([rightWay()?['Apri la mappa',()=>mapOpen(true),true]:['Guarda la TV',tvWalk,true],['Riponi la foto',closeTalk]])
+ tell('window',[[ben,'Il vetro si comporta come uno specchio. Nella foto si vede anche il marciapiede di fronte.']])
 }
-function chapterComplete(){try{const done=JSON.parse(localStorage.getItem('ben.forestiero.12a')).done;return done.includes(2)&&done.includes(3)}catch{return false}}
-
-function tvWalk(){move(880/143,()=>faceItem(items[6],screenMenu))}
+function chapterComplete(){try{const done=JSON.parse(localStorage.getItem(chapterKey)).done;return done.includes(2)&&done.includes(3)}catch{return false}}
 function screenMenu(){
- menu(ben,'Archivio di Radio Libera Tolentino. Una giornata del 1994, minuto per minuto.',[
- ['Ascolta la cronaca',()=>chat([[ben,'«Il portiere esce. Anche il pubblico.»'],[ben,'C’è più pathos qui che nella telefonata con cui ho lasciato il lavoro.']],screenMenu)],
- ['Cerca lo spot delle corriere',tune,true],['Discorso del sindaco',()=>chat([[ben,'«Sarò breve.»'],[ben,'Sul contatore è appena cambiato il giorno.']],screenMenu)],['Spegni',closeTalk]])
+ const rows=[['Ascolta la cronaca',()=>chat([[ben,'«Il portiere esce. Anche il pubblico.»'],[ben,'Per una volta il commento tecnico mi è chiarissimo.']])],
+ ['Discorso del sindaco',()=>chat([[ben,'«Sarò breve.»'],[ben,'Sul contatore è appena cambiato il giorno.']])]]
+ if(evidence.match)rows.unshift(['Cerca per orario',tune])
+ if(evidence.tuned)rows.unshift(['Riascolta le autolinee',()=>startTape(false)])
+ menu(ben,'«Radio Libera Tolentino • Archivio del 1994». La radio in televisione. Chissà cosa danno sul tostapane.',[...rows,['Spegni',closeTalk]])
+ if(!evidence.archive)remember('archive')
 }
 function tune(){
- if(evidence.tuned)return startTape(false)
- if(!evidence.time||!evidence.fast){
-  let n=evidence.time?ivo:cesare
-  return menu(ben,evidence.time?'Cesare ha segnato le 22.20, ma si fidava dell’orologio del Gaia. Meglio chiedere a Ivo.':'Lo spot partiva al fischio finale. Il signore col giornale al Gaia potrebbe ricordare l’ora.',[
-   [evidence.time?'Vai da Ivo all’Angolo':'Vai da Cesare al Gaia',()=>approach(n,evidence.time?askIvo:news),true],['Torna ai programmi',screenMenu]])
- }
- menu(ben,'Cesare ha scritto 22.20. L’orologio del Gaia andava avanti di tre minuti.',[
- ['22.17  ·  Registra',()=>{remember('tuned');startTape(false)}],
- ['22.20  ·  Registra',()=>chat([[ben,'«…e buon viaggio!» Ho registrato il saluto. Ora mi manca soltanto tutto il resto.']],tune)],
- ['22.23  ·  Registra',()=>chat([[ben,'Le previsioni del tempo. Mi sono portato avanti. Due volte.']],tune)],['Chiudi',closeTalk]])
+ if(!evidence.time)return say(ben,'L’archivio è in ordine di trasmissione. Il fischio finale, purtroppo, non è un’unità di misura.',6)
+ if(!evidence.fast)return menu(ben,'Ora del fischio secondo Cesare, 22.20 *',[
+ ['Ascolta le 22.20',()=>say(ben,'«…e buon viaggio!» È già finita. Ecco a che serviva l’asterisco.',5)],['Chiudi',closeTalk]])
+ const slot=(time,fn)=>[time,fn]
+ menu(ben,'Archivio • Ora di trasmissione',[
+ slot('22.17',()=>{remember('tuned');startTape(false)}),
+ slot('22.20',()=>say(ben,'«…e buon viaggio!» È la coda di una pubblicità. L’appunto di Cesare è preciso al minuto sbagliato.',6)),
+ slot('22.23',()=>say(ben,'Le previsioni del tempo. Per domani pioggia. Mi sento di escludere che mi riguardi.',5)),
+ ['Chiudi',closeTalk]])
 }
 function cutTape(){
- menu(ben,'«Non mi venire a cercare.» È la voce che nonno riavvolgeva sempre. Dove fermo il nastro?',[
- ['Subito dopo «cercare»',()=>chat([[ben,'Detta così sembra un addio. Ma sotto la voce si sente qualcos’altro.']],cutTape)],
- ['Conserva anche la doppia tacca',()=>{remember('spot');chat([[ben,'«C’è la corriera fin sotto casa.» Era una pubblicità. Nonno, perché mi facevi sentire solo la prima metà?'],[ben,'Due colpi di porcellana. Ivo, all’Angolo, forse sa dirmi dove l’hanno registrata.']],()=>choices([['Porta il nastro a Ivo',()=>approach(ivo,givePaper),true],['Riascolta',()=>startTape(true)],['Riponi',closeTalk]]))}],
- ['Riascolta da capo',()=>startTape(false)]])
+ remember('heard')
+ menu(ben,'È la voce di Ada. L’ultima volta che l’ho sentita ero sulle ginocchia di nonno.',[
+ ['Conserva «Non mi venire a cercare»',()=>say(ben,'Sul nastro del nonno finiva proprio così. Il resto perché l’ha tagliato?',6)],
+ ['Conserva anche la pausa',()=>{remember('spot');say(ben,'Due colpi durante la pausa. Qualcuno era lì con lei.',6)}],
+ ['Riascolta',()=>startTape(false)]])
 }
-function notebook(){
+function notes(){
+ const e=evidence
+ return [
+ 'Il pensionato ha riconosciuto il Chinatown nella foto.',
+ e.window&&'Nel vetro si riflette l’altro lato della strada.',
+ e.glass&&'Mariuccio staccava il frigo mentre Ada registrava.',
+ e.archive&&'La TV in vetrina trasmette l’archivio di Radio Libera Tolentino.',
+ e.broadcast&&'Ada incise una pubblicità delle autolinee. Mariuccio dice che Gino se la ricorda.',
+ e.match&&'Per Gino lo spot seguì il fischio finale. Cesare annotò l’ora.',
+ e.time&&'Cesare • 22.20 sul quadrante del Gaia. Asterisco di Ivo.',
+ e.fast&&'Ivo • Il Gaia era avanti di tre minuti.',
+ e.heard&&'Sul nastro del nonno mancava la seconda frase. «C’è la corriera fin sotto casa.»',
+ e.spot&&'Ho una copia della pausa con i due colpi.',
+ e.leaf&&'Sul foglio di Ivo si legge «Mostra della radio».',
+ e.witness&&'La sera della registrazione Ivo serviva al bar. Il giorno dopo ricomprò le tazzine.',
+ e.cup&&'Ivo ha riconosciuto il rumore della sua tazzina.',
+ e.trade&&!e.poster&&'Ho promesso una copia a Ivo in cambio del foglio.',
+ e.poster&&'La locandina è mia.',
+ e.sites&&'Mostra • Catalogo a San Catervo, pianta in piazza.',
+ e.negative&&'Sul bordo tagliato della foto c’è scritto 7B.'
+ ].filter(Boolean)
+}
+function requestHint(){
+ const e=evidence
+ let msg=!e.glass?'Chi lavora dietro quella vetrina potrebbe riconoscere Ada.':!e.archive?'Che programma passa sul piccolo televisore?':!e.broadcast?'Mariuccio e il frigo. Ora hai qualcosa di nuovo da chiedergli.':!e.match?'Gino è seduto a sinistra davanti al Gaia.':!e.time?'Che cosa c’è sul margine del giornale di Cesare?':!e.fast?'L’asterisco è di Ivo, all’Angolo.':!e.heard?'Cerca per orario sulla TV. L’orologio del Gaia era avanti.':!e.spot?'Riascolta lo spot e confronta la pausa con il vecchio nastro.':!e.witness?'Mariuccio potrebbe riconoscere i rumori del suo bar.':!e.cup?'Che cosa ricorda Ivo di quella sera?':!e.leaf?'Osserva cosa tiene Ivo.':!e.requested?'Chiedi a Ivo che cos’è il foglio.':!e.trade?'Chiedi a Ivo se ti lascia il foglio.':!e.poster?'Consegna la copia a Ivo.':!e.sites?'Leggi il retro della locandina.':chapterComplete()?'Confronta il riflesso nel vetro del Chinatown.':'Sulla mappa trovi le due sedi della mostra.'
+ if(e.negative)msg='Il capitolo termina qui.'
+ menu(ben,msg,[['Chiudi',closeTalk]])
+}
+function notebook(pos){
  move(x);closeTalk()
- if(evidence.negative)return menu(ben,'Negativo 7B · Ada inquadrava l’auto. Tre testimoni, tre orari. Ritrovare la stampa intera.',[['Rivedi la scena',reveal],['Riponi',closeTalk]])
- if(chapterComplete())return menu(ben,'Targa RLT, secondo montante. Ora posso ricostruire il punto di scatto di Ada.',[['Torna alla vetrina',()=>move(820/143,reflectionBar),true],['Riponi',closeTalk]])
- const ok=rightWay()
- let task=ok?'San Catervo e Piazza della Libertà. Poi di nuovo alla vetrina.':evidence.spot?'Ivo voleva sentire la tazzina. In cambio ha la locandina.':!evidence.time?'Al Gaia, Cesare conserva il giornale del 1994.':!evidence.fast?'Fischio finale alle 22.20, secondo il Gaia. Chiedere a Ivo.':'22.20 sul quadrante del Gaia. Tre minuti avanti. Cercare lo spot alla TV.'
- menu(ben,task,[[ok?'Apri la mappa':'Segui la pista',()=>ok?mapOpen(true):evidence.spot?approach(ivo,givePaper):!evidence.time?approach(cesare,news):!evidence.fast?approach(ivo,askIvo):tvWalk(),true],['Chiudi',closeTalk]])
+ const lines=notes(),i=pos??lines.length-1,rows=[]
+ if(i)rows.push(['‹ Prima',()=>notebook(i-1)])
+ if(i<lines.length-1)rows.push(['Dopo ›',()=>notebook(i+1)])
+ menu(ben,(i+1)+' / '+lines.length+'   '+lines[i],[...rows,['Chiedi un indizio',requestHint],['Chiudi',closeTalk]])
 }
-function approach(n,fn){const item=items[locals.indexOf(n)];move(item.x,()=>faceItem(item,fn))}
-const talks=[askGino,()=>menu(nello,'La foto la riconosco. È il 1994.',[
- ['Dai vestiti?',()=>chat([[nello,'Dalla buca. Nel ’95 ce ne fecero una seconda accanto.'],[ben,'Come fate a distinguerle?'],[nello,'La piccola prende il sole solo al mattino.']])],
- ['Chi conosceva Ada?',()=>say(nello,'Mariuccio. Quello col gilet rosso. Se dice di no, mostragli la foto.',5)],bye]),
+const talks=[askGino,()=>menu(nello,'È occupata.',[
+ ['Ma non c’è nessuno.',()=>chat([[nello,'È di mia moglie.'],[ben,'Quando arriva?'],[nello,'Appena dico qualcosa che non dovevo dire.']])],
+ ['È tanto che sta qui?',()=>chat([[nello,'Vedi quella buca? Nel ’95 ce ne fecero una seconda accanto.'],[ben,'Le distingue ancora?'],[nello,'La piccola prende il sole solo al mattino.']])],bye]),
  news,askMario,askIvo,()=>menu(aldo,'Non credo a una parola di quello che dice Ivo.',[
- ['Nemmeno sull’orologio?',()=>chat([[aldo,'Quello sì. Il Gaia guadagnava un minuto ogni dieci giorni. Lo regolavano il primo del mese.'],[ben,'E il trenta?'],[aldo,'Tre minuti avanti. Come dice Ivo. Non je lo dì.']])],
+ ...(evidence.fast?[['Nemmeno sull’orologio?',()=>chat([[aldo,'Quello sì. Una volta entravi al Gaia alle dieci e uscivi da qui alle dieci meno due.'],[ben,'E come facevate?'],[aldo,'Un caffè al volo.']])]]:[]),
  ['Stava qui anche nel ’94?',()=>say(aldo,'No. Stavo sulla sedia di sinistra. Poi c’è stato il ribaltone.',5)],bye])]
-const looks=['Ha salutato tre persone. Sono passate due persone.','Il bastone si muove a ogni pettegolezzo. È un sismografo.','La pagina dello sport è piegata sul risultato.','Gilet rosso, strofinaccio bianco. Gli manca solo il verde. Eccolo, il mio conto.','Gira e rigira una locandina della mostra.','È seduto come uno che ha già letto i commenti.']
+const looks=['Ha salutato tre persone. Sono passate due persone.','Il bastone si muove a ogni pettegolezzo. È un sismografo.','La pagina dello sport è piegata in quattro.','Gilet rosso, strofinaccio bianco. Un professionista.','Tiene un foglio piegato.','È seduto come uno che ha già letto i commenti.']
+function actionsFor(i){
+ const n=locals[i],rows=[['speak','Parla con '+n.name,talks[i]],['see','Osserva',i===4?()=>{if(!evidence.poster&&!evidence.leaf){say(ben,'Sul foglio di Ivo leggo «Mostra della radio».',5);remember('leaf')}else say(ben,evidence.poster?'Ha le mani libere.':'È la locandina della mostra.',4)}:()=>say(ben,looks[i],5)]]
+ if(i===2)rows.push(['picture','Giornale',newspaper])
+ else if(i===4&&evidence.trade&&evidence.spot&&!evidence.poster)rows.push(['record','Offri copia',trade])
+ else if(i!==4)rows.push(['picture','Mostra foto',i===3?showPhoto:()=>say(n,['Quel vetro? Chinatown. Da qui si vede pure chi entra senza salutare.','La signora non la conosco. Lui invece sì. È il mio riflesso.','','','','Bella. Quella sedia alla finestra era mia.'][i],5)])
+ return rows
+}
 function avenueItems(){
- let row=locals.map((n,i)=>({n:n.name,v:[n.u,n.y-n.h/2,i===3?52:58,n.h/2+6],x:[210,620,696,1040,1550,1990][i]/143,actions:[
- ['speak','Parla con '+n.name,talks[i]],['see','Osserva',()=>say(ben,looks[i],5)],
- i===4?['record',evidence.spot?'Dai il nastro':'Locandina',givePaper]:i===2?['picture','Giornale',news]:['picture','Mostra foto',i===3?showPhoto:()=>say(n,['Quella è Ada. Faceva la pubblicità delle corriere.','Va’ da Mariuccio, ti dice pure chi ha pulito il vetro.','','','','Bella. Quella sedia alla finestra era mia.'][i],5)]
- ]}))
- const item=(n,u,v,w,h,pos,actions)=>row.push({n,v:[u,v,w,h],x:pos/143,actions})
- item('Televisore',1011,432,62,54,880,[['volume','Programmi',screenMenu],['record','Registra',tune],['see','Vetrina',reflectionBar]])
- item('Vetrina',944,405,165,114,795,[['see','Riflesso',reflectionBar],['picture','Foto di Ada',showPhoto]])
- item('Bar Gaia',340,271,165,51,220,[['see','Leggi',()=>say(ben,'Una palma a Tolentino. Almeno siamo in due ad aver sbagliato clima.')],['speak','Chiedi a Gino',askGino]])
+ let row=locals.map((n,i)=>({n:n.name,v:[n.u,n.y-n.h/2,i===3?52:58,n.h/2+6],x:[210,620,696,1040,1550,1990][i]/143,get actions(){return actionsFor(i)}}))
+ const item=(n,u,v,w,h,pos,actions)=>row.push({n,v:[u,v,w,h],x:pos/143,get actions(){return typeof actions==='function'?actions():actions}})
+ item('Televisore',1011,432,62,54,880,()=>[['volume','Programmi',screenMenu],['see','Guarda',()=>say(ben,'Un televisore a tubo catodico. C’è ancora il segno di dove gli davano le botte.',5)],...(evidence.match?[['record','Archivio',tune]]:[])])
+ item('Vetrina',944,405,165,114,795,[['see','Riflesso',reflectionBar],['picture','Confronta foto',reflectionBar]])
+ item('Bar Gaia',340,271,165,51,220,[['see','Leggi',()=>say(ben,'Una palma a Tolentino. Almeno siamo in due ad aver sbagliato clima.')],['speak','Gino',askGino]])
  item('Chinatown',900,284,174,47,1050,[['see','Leggi',()=>say(ben,'Da Montréal alla Cina cambiando a Fabriano.')],['speak','Mariuccio',askMario]])
  item('Bar dell’Angolo',1791,339,110,79,1860,[['see','Leggi',()=>say(ben,'Le indicazioni di nonno erano «gira all’Angolo». Ci ho messo vent’anni.')],['speak','Ivo',askIvo]])
  item('Vicolo',705,423,47,114,698,[['see','Guarda',()=>say(ben,'Ci passa una persona alla volta. Le voci, invece, in entrambi i sensi.')],['map','Mappa',()=>mapOpen(true)]])
  return row
 }
+
 async function loadStreet(){
  voices=img('voci');scene=img('viale');people=img('cast');bike=img('bravo')
  avenue=true;entering=false;x=target=190/143;items=avenueItems()
  $('#closeup').hidden=true;$('#noteBook').hidden=false
- $('#noteBook').onclick=notebook
- $('#photo').onclick=()=>approach(mario,showPhoto)
- $('#tape').onclick=()=>evidence.spot?menuTape():move(880/143,tune)
+ $('#noteBook').onclick=()=>notebook()
+ $('#photo').onclick=()=>{move(x);say(ben,'Ada davanti al Chinatown. Sul retro, la calligrafia di nonno. «Dove tutti parlano e nessuno ascolta.»',6)}
+ $('#tape').onclick=()=>{move(x);if(evidence.spot)menuTape();else say(ben,'Nastro libero. Le pile hanno più energia di me.',4)}
  $('#flyer').onclick=()=>{move(x);readFlyer()}
  canvas.ariaLabel='Viale Benadduci';stage.style.backgroundImage='url(viale.webp)'
  $('main').classList.add('viale')
@@ -225,13 +306,13 @@ async function loadStreet(){
  canvas.width=1440;canvas.height=810;g.setTransform(1440/1672,0,0,810/941,0,0)
  $('#voices').parentElement.hidden=false
  stage.style.backgroundImage='none'
- if(chapterComplete()){x=target=820/143;scrollXbar=200;say(ben,'La targa RLT e il secondo montante. Vediamo cosa inquadrava Ada nella vetrina.',6)}
- else if(!rightWay())say(ben,'Nonno diceva che per sapere tutto bastava fare due passi. Non aveva specificato quanto duravano.',6)
+ if(chapterComplete()){x=target=820/143;scrollXbar=200}
+ else if(!evidence.glass&&!evidence.archive)say(ben,'Nonno diceva che per sapere tutto bastava fare due passi. Non aveva specificato quanto duravano.',6)
  requestAnimationFrame(tick)
 }
 function menuTape(){
  move(x)
- menu(ben,'La voce di Ada. E quei due colpi subito dopo.',[['Riascolta',()=>startTape(true)],['Fai ascoltare a Ivo',()=>approach(ivo,givePaper),true],['Riponi',closeTalk]])
+ menu(ben,'La voce di Ada. E quei due colpi subito dopo.',[['Riascolta',()=>startTape(true)],['Riponi',closeTalk]])
 }
 if(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar)loadStreet().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Il viale non si è caricato. Ricarica la pagina.'})
 
@@ -251,13 +332,13 @@ function finder(){
  const refresh=()=>{
   $('#finder i').style.right=(50-slide*2)+'%'
   $('#finder b').style.left=(50+slide*8)+'%'
-  $('#finder p').textContent='Secondo montante. Fai combaciare la riga bianca col bordo dorato della targa.'
+  $('#finder p').textContent='Provino di Ada · Vetrina del Chinatown, secondo montante.'
  }
  quit.onclick=()=>box.hidden=true
  left.onclick=()=>{slide=max(-4,slide-1);refresh()}
  right.onclick=()=>{slide=min(4,slide+1);refresh()}
  shoot.onclick=()=>{
-  if(slide){$('#finder p').textContent=slide<0?'Il montante è troppo a sinistra. Prova verso destra.':'Il montante è troppo a destra. Torna indietro.';return}
+  if(slide){$('#finder p').textContent='Nella stampa di Ada il bordo della targa tocca il montante.';return}
   box.hidden=true;remember('aligned')
   chat([[ben,'Eccola, riflessa nel vetro. Ada tiene la macchina all’altezza del petto.'],[mario,'La targa sta più in alto. E a destra c’era una macchina col finestrino abbassato.']],deduce)
  }
@@ -269,12 +350,12 @@ function deduce(){
  ['Il proprio riflesso',()=>chat([[ben,'Se voleva farsi un autoritratto, perché puntare di lato?']],deduce)],
  ['Chi si avvicinava al finestrino',()=>{
   remember('negative')
-  try{const k='ben.forestiero.12a',s=JSON.parse(localStorage.getItem(k));for(const item of ['Confronto','Negativo 7B'])if(!s.bag.includes(item))s.bag.push(item);if(!s.done.includes(4))s.done.push(4);localStorage.setItem(k,JSON.stringify(s))}catch{}
+  try{const k=chapterKey,s=JSON.parse(localStorage.getItem(k));for(const item of ['Confronto','Negativo 7B'])if(!s.bag.includes(item))s.bag.push(item);if(!s.done.includes(4))s.done.push(4);localStorage.setItem(k,JSON.stringify(s))}catch{}
   reveal()
  }]])
 }
 function reveal(){
- chat([[ben,'Pensavo di avere l’ultima foto di mia zia.'],[mario,'E invece?'],[ben,'È l’ultima che ha fatto lei. Manca mezzo finestrino. Sul bordo c’è scritto 7B.'],[mario,'Se cerchi chi c’era, chiedi a Gino, a Ivo e al vecchio conto del bar.'],[ben,'Il conto parla?'],[mario,'Quello de tuo nonno ancora piange.']],()=>menu(ben,'Negativo 7B. Trovare la stampa intera. E non far vedere a mamma il conto.',[['Fine del capitolo · Rileggi gli indizi',notebook],['Resta sul viale',closeTalk]]))
+ chat([[ben,'Pensavo di avere l’ultima foto di mia zia.'],[mario,'E invece?'],[ben,'È l’ultima che ha fatto lei. Manca mezzo finestrino. Sul bordo c’è scritto 7B.'],[mario,'Se cerchi chi c’era, chiedi a Gino, a Ivo e al vecchio conto del bar.'],[ben,'Il conto parla?'],[mario,'Quello de tuo nonno ancora piange.']],()=>menu(ben,'Negativo 7B. Trovare la stampa intera. E non far vedere a mamma il conto.',[['Fine del capitolo · Appunti',()=>notebook()],['Resta sul viale',closeTalk]]))
 }
 let voiceDue=0,shoe=-1
 function streetSound(){
