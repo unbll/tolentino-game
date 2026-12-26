@@ -44,7 +44,7 @@ function button(where,label,f){let b=document.createElement('button');b.textCont
 function goto(page,changes={}){Object.assign(s,changes,{page});draw();if(innerWidth<751&&$('section').getBoundingClientRect().top< -100)$('section').scrollIntoView()}
 function show(t,b,actions=[],prop='',tools=[]){$('#title').textContent=t;$('#body').innerHTML=b;$('#prop').innerHTML=prop;for(let [id,list] of [['#actions',actions],['#tools',tools]]){$(id).replaceChildren();for(let [txt,f] of list)button(id,txt,typeof f==='function'?f:()=>goto(f))}}
 function cameo(first){clearTimeout(timer);clearTimeout(fade);$('#live').textContent='';if(s.l!==3)return;timer=setTimeout(()=>{if(s.l!==3)return;$('#live').textContent='Pallorito passa sul Bravo. La sciarpa cremisi si solleva. Mariuccio lo saluta con due dita.';fade=setTimeout(()=>$('#live').textContent='',4700);timer=setTimeout(()=>cameo(false),5000)},first?4500:45000+Math.random()*20000)}
-function travel(l){let entered=l!==s.l;s.l=l;if(entered) cameo(true);goto('home')}
+function travel(l){if(l===3&&s.bar){location.href='../stazione/prova/?v=26&luogo=viale';return}let entered=l!==s.l;s.l=l;if(entered) cameo(true);goto('home')}
 function svg(content){return '<svg viewBox="0 0 480 218" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="218" fill="#ead7ad"/>'+content+'</svg>'}
 const home=['Torna sul marciapiede','home'],plaza=['Torna in piazza','home'],street=['Torna sul viale','home']
 let clues={'Foto':'Ada compare nella vetrina. Sul retro, una frase del nonno e il ritaglio di un provino.','Registratore':'Premi REC davanti al televisore del Chinatown. Conserva anche ciò che succede fra le parole.','Spot':'«Non mi venire a cercare.» Subito dopo, una tazzina. Copia conservata per Lidia.','Locandina':'Due tappe della mostra. Una bacheca a San Catervo e un allestimento in piazza. Due fori diversi.','RLT · 24':'Radio Libera Tolentino. Pannello 24. Le lettere sono riflesse, il numero è scritto sulla carta.','Scarto':'Vera mi ha lasciato la prova di stampa. Posso sovrapporla alla locandina in piazza.','Pianta':'Pannello 24. Viale Benadduci, Chinatown, secondo montante.','Panchina':'Quattro centimetri. Gino perde di vista la porta. Augusto prende nota.','Confronto':'Vetrina del 1994 e posizione di oggi. La riga in basso continua oltre la stampa.','Negativo 7B':'La stampa è tagliata. Cercare il fotogramma 7B in Galleria Europa quando aprirà l’archivio.'}
@@ -120,9 +120,9 @@ if(fromStation.get('da')==='banchina'){
  if(flags.includes('poster'))add('Locandina')
  if(flags.includes('spot'))add('Spot')
  const destination=Number(fromStation.get('tappa'))
- if((destination===3&&s.bar)||([1,2].includes(destination)&&has('Spot')&&has('Locandina'))){s.l=destination;s.page='home'}
+ if((destination===3&&s.bar)||([1,2].includes(destination)&&has('Spot')&&has('Locandina'))){s.l=destination;s.page=destination===3&&fromStation.get('scena')==='pane'?'pane':'home'}
  const link=document.querySelector('header a')
- link.href='../stazione/prova/?v=25';link.textContent='← Banchina giocabile'
+ link.href='../stazione/prova/?v=26';link.textContent='← Banchina giocabile'
 }
 draw();cameo(true)
 </script></html>

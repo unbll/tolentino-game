@@ -22,7 +22,7 @@ const ben={stop:0},man={stop:0},lo=6.98,hi=8.95
 let x=7.16,target=x,dir=1,turn=null,action=null,t=0,last=0,phase=0,speed=0,entering=true,zoom=0,closer=false,greet=0,talkUntil=0,who,clickTime=-1,awake=-5,spoken=0,arrived=-1,scale=1,panX=0,panY=0
 // Passage targets extend past the foreground jambs. Only door actions use them.
 const threshold=1353,leftJamb=92,rightJamb=1584
-let crossing=false
+let crossing=false, avenue=false
 function cross(fn){
  if(crossing)return
  const right=fn===depart
@@ -43,9 +43,9 @@ function animate(dt){
   return
  }
  if(dist>.0001){
-  speed=min(speed+dt*10,hall?2.85:1.81,crossing?4:Math.sqrt(12*dist))
+  speed=min(speed+dt*10,hall?2.85:avenue?2.04:1.81,crossing?4:Math.sqrt(12*dist))
   let step=min(dist,speed*dt)
-  phase+=step*143/(hall?366:236)
+  phase+=step*143/(hall?366:avenue?250:236)
   x+=step*dir
   if(step>=dist){x=target;arrived=t}
  }else{
@@ -99,7 +99,11 @@ function actors(){
  g.clip()
  if(hall){g.translate(u,y);g.scale(1.55,1.55);g.translate(-u,-y)}
  shadow(u-62,y-6,99,8,.35,.056);shadow(u,y,56,6,.49)
- let i=5,side=dir,sheet=gesti
+ drawBen(u,y)
+ g.restore()
+}
+function drawBen(u,y){
+ let age=t-spoken,i=5,side=dir,sheet=gesti
  if(turn){
   const progress=(t-turn.start)/.31
   i=progress<.15||progress>.85?4:progress<.36||progress>.64?5:6
@@ -113,7 +117,6 @@ function actors(){
  else if(t-arrived<.14||t%6>4.95)i=4
  sprite(sheet,i,u,y,side)
  if(sheet===gesti&&i===7&&ben.stop>t)lip(u+side*22.4,y-210,side,age)
- g.restore()
 }
 function camera(dt){
  zoom+=((closer?1:0)-zoom)*(1-Math.exp(-dt*5))
@@ -262,25 +265,27 @@ function tapeTick(){
  if(elapsed>=2.76&&!recording.heard){recording.heard=true;clink()}
  if(elapsed<6)return
  let replay=recording.replay;recording=null
- endTape()
+ endTape();if(avenue&&!replay)cutTape()
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(!i){mapOpen(false);return}
+ if(avenue&&i===0){location.href='./?v=26';return}
+ if(!i||avenue&&i===1){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
  info.innerHTML='<b>'+n+'</b><br>'+desc
- if(!hall){
+ if(!avenue&&!hall){
   let walk=document.createElement('button');walk.textContent='Entra in stazione →'
   walk.onclick=()=>{mapOpen(false);enter()};info.append(walk);return
  }
- if(x<10.64){
+ if(!avenue&&x<10.64){
   let walk=document.createElement('button');walk.textContent='Vai all’uscita →'
   walk.onclick=()=>{mapOpen(false);cross(depart)};info.append(walk);return
  }
  let go=document.createElement('button')
- go.textContent='Prosegui nel capitolo narrativo →'
+ go.textContent=i===1?'Vai in viale Benadduci →':'Prosegui nel capitolo narrativo →'
  go.onclick=()=>{
+  if(i===1){location.href='./?v=26&luogo=viale';return}
   const flags=['bar','poster','spot'].filter(k=>evidence[k]).join(',')
   location.href='../../narrativa/Ben_Detto_12_Forestiero.html?da=banchina&tappa='+[0,3,1,2][i]+'&prove='+flags
  }
@@ -290,6 +295,7 @@ $('#flyer').onclick=()=>{move(x,pocketNote)}
 $('#stop').onclick=endTape
 
 function hit(px,py){
+ if(avenue)return streetHit(px,py)
  const U=(px/canvas.clientWidth-panX)/scale*1672,V=(py/canvas.clientHeight-panY)/scale*941
  if(!hall&&U>=1304&&U<=1408&&V>=312&&V<=792)return doorway
  if(hall&&V>=141&&V<=836){if(U<334)return hallItems[0];if(U>1340)return hallItems[1]}
@@ -301,9 +307,9 @@ function hit(px,py){
  }return best
 }
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it?.direct?it.n:'';place($('#hover'),a,b-11)}
+canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it?.direct||avenue&&it?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=avenue?clamp(q,128/143,2080/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  if(crossing)return
  const [a,b]=coords(e),it=hit(a,b)
@@ -311,6 +317,7 @@ canvas.onpointerdown=e=>{
  if(nextLine){advance();return}
  if(it){if(it.direct)cross(it.fn);else openWheel(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
+ if(avenue){move(streetX(a)/143);return}
  const u=(a/canvas.clientWidth-panX)/scale
  if(!hall&&u*1672>hi*143){enter();return}
  move(u*1672/143)
@@ -348,7 +355,7 @@ function soundIcon(){
  $('#sound').title=$('#sound').ariaLabel=soundOn?'Disattiva suoni':'Attiva suoni'
 }
 soundIcon()
-$('#sound').onclick=()=>{soundOn=!soundOn;soundIcon()}
+$('#sound').onclick=()=>{soundOn=!soundOn;if(avenue&&drone&&!soundOn)drone.disconnect();soundIcon()}
 $('#options').onclick=()=>{$('#wheel').hidden=true;$('#opts').hidden=!$('#opts').hidden}
 $('#large').onchange=e=>$('main').classList.toggle('larger',e.target.checked)
 $('#ambient').onchange=()=>ctx.clearRect(0,0,1672,941)
@@ -363,6 +370,7 @@ function bagOpen(on){
 }
 function mapOpen(on){
  if(on)hideDiscovery()
+ if(avenue&&on&&drone)drone.disconnect()
  bagOpen(false);$('#world').hidden=!on;$('#info').hidden=true
  $('main').classList.toggle('map',on);$('#mapKey').ariaLabel=$('#mapKey').title=on?'Chiudi mappa':'Mappa'
  $('#hover').textContent=''
@@ -374,12 +382,13 @@ $('#photo').onclick=()=>hall?move(x,()=>say(ben,'Sul vetro si legge una sigla al
 $('#tape').onclick=()=>evidence.spot?startTape(true):move(x,()=>say(ben,'Per ora ho registrato il treno che riparte. Il mio primo addio in stereo.'))
 const wheel=$('#wheel')
 function openWheel(item){
+ if(avenue){target=x;speed=0;action=null}
  choices();talkUntil=0;if(who)who.stop=t;
  let index=items.indexOf(item)
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
  bagOpen(false);$('#hover').textContent=''
  wheel.replaceChildren();wheel.dataset.index=index
- let list=hall?[['see',item.n,item.fn]]:[
+ let list=avenue?item.actions:hall?[['see',item.n,item.fn]]:[
  [['speak','Parla',converse],['see','Guarda',()=>say(ben,'Scommetto che sa già di chi sono figlio.')],['picture','Mostra foto',photo]],
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
  [['see','Leggi',item.fn],['map','Mappa',()=>mapOpen(true)]]
@@ -390,19 +399,20 @@ function openWheel(item){
   b.style.left=(50+50*cos(a*pi/180))+'%';b.style.top=(50+50*sin(a*pi/180))+'%'
   b.ariaLabel=name;b.innerHTML=glyph(icon)
   if($('#names').checked)b.dataset.label=name
-  b.onclick=()=>{wheel.hidden=true;if(icon==='map')fn();else move(item.x,fn)}
+  b.onclick=()=>{wheel.hidden=true;if(icon==='map')fn();else move(item.x,avenue?()=>faceItem(item,fn):fn)}
   wheel.append(b)
  })
  cue(470)
 }
 function positionWheel(){
- const j=+wheel.dataset.index,[u,v]=items[j].v,[a,b]=screenPoint(u/1672,v/941)
- const d=max(74,canvas.clientWidth*(j===2?.174:j===0?.139:j===3?.24:.099)*scale)
+ const j=+wheel.dataset.index,[u,v]=items[j].v,[a,b]=avenue?streetPoint(u,v):screenPoint(u/1672,v/941)
+ const d=avenue?max(98,canvas.clientWidth*.137):max(74,canvas.clientWidth*(j===2?.174:j===0?.139:j===3?.24:.099)*scale)
  wheel.style.setProperty('--d',d+'px')
  wheel.style.left=clamp(a,d/2+18,canvas.clientWidth-d/2-18)+'px'
  wheel.style.top=clamp(b,d/2+18,canvas.clientHeight-d/2-18)+'px'
 }
 window.onkeydown=e=>{
+ if(avenue&&$('#finder')&&!$('#finder').hidden){if(e.key==='Escape')$('#finder').hidden=true;return}
  if(crossing||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
  if($('#world').hidden&&$('#opts').hidden&&!$('#choices').hidden){
   if(e.code==='Space'&&nextLine){e.preventDefault();advance();return}
@@ -447,6 +457,7 @@ saveStation()
 window.addEventListener('pageshow',e=>{
  if(!e.persisted)return
  try{Object.assign(evidence,JSON.parse(localStorage.getItem(landing))||{})}catch{}
+ if(avenue){rideAt=t+4.5;rideStart=-100;last=0}
  hideDiscovery();known=null;saveStation();if(atlasReady)paintMap()
 })
 const X=v=>(v-300)*.16875,Y=v=>(v+1120)*.16875
@@ -513,7 +524,7 @@ function paintMap(){
  $('#places').replaceChildren()
  sites.forEach(([u,v,n,id,desc,s],i)=>{
   if(!visibleSite(i))return
-  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===0?' here':'')
+  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(avenue?1:0)?' here':'')
   b.style.left=X(u)/8.64+'%';b.style.top=Y(v)/4.86+'%'
   b.innerHTML='<i></i><span>'+n+'</span>'
   b.onclick=()=>{route(i,n,desc)}
@@ -560,14 +571,15 @@ function air(time){
 }
 
 function tick(ms){
- let dt=last?min(.065,(ms-last)/1000):0;last=ms;t+=dt
+ let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
+ if(avenue){streetFrame(dt);requestAnimationFrame(tick);return}
  camera(dt);animate(dt);actors();tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
-const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>requestAnimationFrame(tick)).catch(()=>{
+const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
 })
