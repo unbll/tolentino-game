@@ -434,10 +434,10 @@ function layoutTargets(){
  lastLayout=key
  if(labels.childElementCount!==items.length){
   labels.replaceChildren()
-  for(const item of items){
+  for(const [targetIndex,item] of items.entries()){
    const b=document.createElement('button')
    b.textContent=item.n
-   b.onclick=()=>{setTargets(false);selectTarget(item)}
+   b.onclick=()=>{setTargets(false);selectTarget(items[targetIndex])}
    labels.append(b)
   }
  }
