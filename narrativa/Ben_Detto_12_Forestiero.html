@@ -47,8 +47,9 @@ function goto(page,changes={}){Object.assign(s,changes,{page});draw();if(innerWi
 function show(t,b,actions=[],prop='',tools=[]){$('#title').textContent=t;$('#body').innerHTML=b;$('#prop').innerHTML=prop;for(let [id,list] of [['#actions',actions],['#tools',tools]]){$(id).replaceChildren();for(let [txt,f] of list)button(id,txt,typeof f==='function'?f:()=>goto(f))}}
 function cameo(first){clearTimeout(timer);clearTimeout(fade);$('#live').textContent='';if(s.l!==3)return;timer=setTimeout(()=>{if(s.l!==3)return;$('#live').textContent='Pallorito passa sul Bravo. La sciarpa cremisi si solleva. Mariuccio lo saluta con due dita.';fade=setTimeout(()=>$('#live').textContent='',4700);timer=setTimeout(()=>cameo(false),5000)},first?4500:45000+Math.random()*20000)}
 function travel(l){
- if(!l||l===3){location.href='../stazione/prova/?v=28'+carry+(l===3?'&luogo=viale':'');return}
+ if(!l||l===3){location.href='../stazione/prova/?v=29'+carry+(l===3?'&luogo=viale':'');return}
  if(!ok(1))return
+ if(l===1){location.href='../stazione/prova/?v=29&luogo=catervo'+carry;return}
  s.l=l;goto('home')
 }
 function svg(content){return '<svg viewBox="0 0 480 218" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="218" fill="#ead7ad"/>'+content+'</svg>'}
@@ -125,7 +126,7 @@ if(fromStation.get('da')==='banchina'){
  const destination=Number(fromStation.get('tappa'))
  if((destination===3&&s.bar)||([1,2].includes(destination)&&has('Spot')&&has('Locandina'))){s.l=destination;s.page='home'}
  const link=document.querySelector('header a')
- link.href='../stazione/prova/?v=28'+carry;link.textContent='← Banchina giocabile'
+ link.href='../stazione/prova/?v=29'+carry;link.textContent='← Banchina giocabile'
 }
 draw();cameo(true)
 </script></html>
