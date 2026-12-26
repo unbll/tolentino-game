@@ -17,9 +17,13 @@ Avventura investigativa ambientata a Tolentino. Ben restaura una registrazione d
 
 La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli successivi sui patti e sui finali fa fede la bibbia narrativa. La mappa salva le modifiche in locale. Per condividerle occorre aggiornare il file HTML e la relativa immagine nel repository.
 
+## Inchiesta del 1994
+
+[02 · La notte in cui Ada se ne andò due volte](narrativa/Ben_Detto_02_Inchiesta_1994.md) — Prima stesura per gli autori. Personaggi, cronologia, false piste, fonti sonore e sei enigmi. Le aggiunte sono proposte da confrontare con la bibbia 01.
+
 ## Prossimo lavoro
 
-Ricostruire la notte della diretta del 1994 minuto per minuto, distinguendo quanto accadde, quanto ricorda ciascun testimone e quanto Ben può dimostrare. Le ipotesi narrative restano in revisione.
+Verificare le dipendenze fra gli enigmi, il passaggio di custodia e la ratifica finale prima di aggiornare la mappa interattiva.
 
 ## Prototipo precedente
 
