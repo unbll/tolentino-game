@@ -51,9 +51,11 @@ Dipendenze, oggetti, indagini parallele e tre finali. La pista del cognome pater
 
 Proposta facoltativa per X1 e X5. Una busta, due parti di una ricevuta e una telefonata a Montréal. La scheda degli autori contiene la soluzione e le varianti.
 
-## Prossimo lavoro
+## Ferretti, i patti e il prologo
 
-Verificare in gioco i tempi del capitolo II e discutere le ipotesi sul padre di Ben e sui convocati alla ratifica.
+[11 · Prova il prologo](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_11_Prologo.html) · [09 · Lucio Ferretti](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_09_Ferretti.html) · [10 · Simula la diretta e i tre finali](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_10_Patti.html)
+
+Prototipi narrativi autonomi per telefono e desktop. Il 09 e il 10 contengono spoiler. Il prologo si può leggere senza audio. L’elenco chiuso dei convocati e il mandato attivo dalla firma sono ipotesi di lavoro. Restano da verificare il dialetto e i tempi di gioco.
 
 ## Prototipo precedente
 
