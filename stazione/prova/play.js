@@ -210,6 +210,7 @@ const landing='ben.banchina.22'
 let evidence={}
 try{evidence=JSON.parse(localStorage.getItem(landing))||{}}catch{}
 function saveStation(){
+ updateSites()
  try{localStorage.setItem(landing,JSON.stringify(evidence))}catch{}
  $('#flyer').hidden=!evidence.poster
  $('#tape').dataset.label=evidence.spot?'Spot delle autolinee':'Registratore'
@@ -263,11 +264,9 @@ function tapeTick(){
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
  if(!i){mapOpen(false);return}
- let unlocked=i===1?evidence.bar:i<4&&rightWay()
+ if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
- let help=i===1?'Mostra la foto al pensionato.':i===4?'Questa tappa si aprirà più avanti.':!evidence.poster?'Cerca il manifesto sulla banchina.':'Registra lo spot delle autolinee.'
- info.innerHTML='<b>'+n+'</b><br>'+(unlocked?desc:help)
- if(!unlocked)return
+ info.innerHTML='<b>'+n+'</b><br>'+desc
  if(!hall){
   let walk=document.createElement('button');walk.textContent='Entra in stazione →'
   walk.onclick=()=>{mapOpen(false);enter()};info.append(walk);return
@@ -284,7 +283,6 @@ function route(i,n,desc){
  }
  info.append(go)
 }
-saveStation()
 $('#flyer').onclick=()=>{move(x,pocketNote)}
 $('#stop').onclick=endTape
 
@@ -358,7 +356,7 @@ function bagOpen(on){
  $('#choices').hidden=on
 }
 function mapOpen(on){
- if(on)document.querySelectorAll('.pin').forEach((el,i)=>el.classList.toggle('locked',i===4||i===1&&!evidence.bar||(i===2||i===3)&&!rightWay()))
+ if(on)hideDiscovery()
  bagOpen(false);$('#world').hidden=!on;$('#info').hidden=true
  $('main').classList.toggle('map',on);$('#mapKey').ariaLabel=$('#mapKey').title=on?'Chiudi mappa':'Mappa'
  $('#hover').textContent=''
@@ -418,6 +416,34 @@ const sites=[
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
  [2677,1273,'San Nicola',2,'Il chiostro di Fra Mario.',1]
 ]
+const visibleSite=i=>i===0||i===1&&!!evidence.bar||(i===2||i===3)&&!!rightWay()
+let known=null,atlasReady=false,hideTimer
+function hideDiscovery(){
+ clearTimeout(hideTimer)
+ $('#discovery').hidden=true
+}
+function updateSites(){
+ const current=sites.map((_,i)=>visibleSite(i))
+ const fresh=known?sites.filter((_,i)=>current[i]&&!known[i]):[]
+ known=current
+ if(!fresh.length)return
+ if(atlasReady)paintMap()
+ if(!$('#world').hidden)return
+ const note=$('#discovery')
+ clearTimeout(hideTimer)
+ $('#discoveryTitle').textContent=fresh.length===1?'Luogo sbloccato':'Luoghi sbloccati'
+ $('#discoveryName').textContent=fresh.map(place=>place[2]).join(' · ')
+ note.hidden=false
+ hideTimer=setTimeout(hideDiscovery,fresh.length===1?4200:5500)
+ cue(895)
+}
+$('#discovery').onclick=()=>mapOpen(true)
+saveStation()
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return
+ try{Object.assign(evidence,JSON.parse(localStorage.getItem(landing))||{})}catch{}
+ hideDiscovery();known=null;saveStation();if(atlasReady)paintMap()
+})
 const X=v=>(v-300)*.16875,Y=v=>(v+1120)*.16875
 function paintMap(){
  const c=$('#town').getContext('2d')
@@ -472,14 +498,16 @@ function paintMap(){
   rect(l,y-h-1,w,1,'#ffb45c')
   for(let j=1;j<w;j+=3)rect(l+j,y-h,1,2,'#ed915b')
  }
- for(let [u,v,n,id] of sites){
+ for(let [u,v,n,id] of sites.filter((_,i)=>visibleSite(i))){
   let x=X(u),y=Y(v),w=id===0?78:id===4?54:62
   rect(x-w*.44,y-6,~~(w*.9),8,'#eaca8d')
   icon(id,x,y,w)
  }
  let vignette=c.createRadialGradient(432,242,160,432,242,500)
  vignette.addColorStop(0,'#2e163300');vignette.addColorStop(1,'#11213ca6');c.fillStyle=vignette;c.fillRect(0,0,864,486)
+ $('#places').replaceChildren()
  sites.forEach(([u,v,n,id,desc,s],i)=>{
+  if(!visibleSite(i))return
   let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===0?' here':'')
   b.style.left=X(u)/8.64+'%';b.style.top=Y(v)/4.86+'%'
   b.innerHTML='<i></i><span>'+n+'</span>'
@@ -491,7 +519,7 @@ function drawIcon(el,id){
  let c=el.getContext('2d')
  c.drawImage(atlas,(id%4)*362,729,362,355,0,0,120,120)
 }
-atlas.decode().then(()=>{paintMap();document.querySelectorAll('[data-id]').forEach(el=>drawIcon(el,+el.dataset.id))})
+atlas.decode().then(()=>{atlasReady=true;paintMap();document.querySelectorAll('[data-id]').forEach(el=>drawIcon(el,+el.dataset.id))})
 // Painted stage: particles, airborne birds, light pools and drifting leaf shadows.
 const airLayer=$('#air'),ctx=airLayer.getContext('2d')
 let wind=Array.from({length:26},()=>({u:rnd(),v:rnd(),f:rnd(),phase:rnd()*6.28}))

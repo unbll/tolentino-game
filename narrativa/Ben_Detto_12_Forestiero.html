@@ -5,7 +5,7 @@
 <header><small>BEN DETTO　/　12　·　CAPITOLO I</small><a href="Ben_Detto_11_Prologo.html">← Prologo</a></header>
 <div class=row><h1>Il <i>forestiero</i></h1><button id=reset>Ricomincia</button></div>
 <div id=bar><div></div></div>
-<nav aria-label="Mappa delle tappe"></nav>
+<div id="found" hidden role="status" style="position:fixed;top:14px;left:2%;max-width:94%;background:#172530;color:#ffdf9a;padding:10px 18px;border:1px solid #daaa60;border-radius:10px;box-shadow:0 4px 14px #19152333;z-index:10;pointer-events:none"></div><nav aria-label="Mappa delle tappe"></nav>
 <div class=grid><section><small id=where></small><h2 id=title></h2><div id=live aria-live=polite></div><div id=body></div><div id=prop></div><div class=controls id=tools></div><div id=actions class=stack></div><p id=note role=status></p></section>
 <aside><small id=count></small><h3>Il taccuino di Ben</h3><div id=brief></div><div id=bag></div><div id=clue></div><hr><button id=help>Chiedi un indizio</button><p id=hint></p><div id=save></div></aside></div>
 <details id=director><summary>Copione di regia · spoiler e soluzioni</summary>
@@ -48,10 +48,30 @@ function travel(l){let entered=l!==s.l;s.l=l;if(entered) cameo(true);goto('home'
 function svg(content){return '<svg viewBox="0 0 480 218" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="218" fill="#ead7ad"/>'+content+'</svg>'}
 const home=['Torna sul marciapiede','home'],plaza=['Torna in piazza','home'],street=['Torna sul viale','home']
 let clues={'Foto':'Ada compare nella vetrina. Sul retro, una frase del nonno e il ritaglio di un provino.','Registratore':'Premi REC davanti al televisore. Conserva anche ciò che succede fra le parole.','Spot':'«Non mi venire a cercare.» Subito dopo, una tazzina. Copia conservata per Lidia.','Locandina':'Due tappe della mostra. Una bacheca a San Catervo e un allestimento in piazza. Due fori diversi.','RLT · 24':'Radio Libera Tolentino. Pannello 24. Le lettere sono riflesse, il numero è scritto sulla carta.','Scarto':'Vera mi ha lasciato la prova di stampa. Posso sovrapporla alla locandina in piazza.','Pianta':'Pannello 24. Viale Benadduci, Chinatown, secondo montante.','Panchina':'Quattro centimetri. Gino perde di vista la porta. Augusto prende nota.','Confronto':'Vetrina del 1994 e posizione di oggi. La riga in basso continua oltre la stampa.','Negativo 7B':'La stampa è tagliata. Cercare il fotogramma 7B in Galleria Europa quando aprirà l’archivio.'}
+let previousPlaces=null,noticeTimer
+function updatePlaces(){
+ const available=places.map((_,i)=>!i||i===3&&!!(s.bar||ok(3))||i<3&&ok(1))
+ const fresh=previousPlaces?places.filter((_,i)=>available[i]&&!previousPlaces[i]):[]
+ previousPlaces=available
+ $('nav').replaceChildren()
+ places.forEach((v,i)=>{if(available[i])button('nav',v,()=>travel(i)).setAttribute('aria-pressed',i===s.l)})
+ if(!fresh.length)return
+ const toast=$('#found')
+ toast.textContent=(fresh.length===1?'Luogo sbloccato · ':'Luoghi sbloccati · ')+fresh.join(' · ')
+ toast.hidden=false
+ clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>toast.hidden=true,5000)
+ try{
+  const k='ben.banchina.22',e=JSON.parse(localStorage.getItem(k))||{}
+  if(available[3])e.bar=true
+  if(available[1]){e.poster=true;e.spot=true}
+  localStorage.setItem(k,JSON.stringify(e))
+ }catch{}
+}
 function draw(){
 if(has('Spot')&&has('Locandina'))win(1)
 level=0;$('#hint').textContent='';msg('');$('#clue').textContent=''
-$('nav').replaceChildren();places.forEach((v,i)=>{if(!i||i===3&&(s.bar||ok(3))||i<3&&ok(1))button('nav',v,()=>travel(i)).setAttribute('aria-pressed',i===s.l)})
+updatePlaces()
 $('#count').textContent=s.done.length+' / 4　·　INDAGINE';$('#bar div').style.width=s.done.length*25+'%';$('#where').textContent='GIOVEDÌ　/　'+places[s.l].toUpperCase()
 $('#brief').textContent=ok(4)?'L’auto e il negativo aprono tre piste.':!ok(1)?'Registra lo spot e trova le tappe della mostra.':!ok(2)&&!ok(3)?'Identifica la sigla e il punto di scatto, in qualsiasi ordine.':!ok(2)?'Decifra la sigla a San Catervo.':!ok(3)?'Ricostruisci la pianta in piazza.':'Trova il punto di scatto al Chinatown.'
 $('#bag').replaceChildren();s.bag.forEach(k=>button('#bag',k,()=>{$('#clue').textContent=clues[k]}))
@@ -92,7 +112,7 @@ case 'car':show('Che cosa voleva tenere in quadro?',p('La targa dell’emittente
 case 'end':show('La prima domanda giusta',ben('Pensavo fosse l’ultima foto di mia zia.')+say('MARIUCCIO','E invece?')+ben('È l’ultima che ha fatto lei. Chi c’era a quel finestrino?')+p('Mariuccio appoggia tre tazzine sul davanzale. Indica Gino, il vecchio conto del bar e Ivo poco più in là.')+say('MARIUCCIO','Questi tre te dicono tre orari diversi.')+ben('Il conto parla?')+say('MARIUCCIO','Quello de tuo nonno ancora piange.')+p('Sul taccuino Ben scrive «Rino Sarti, direttore. Cercare il negativo intero 7B». Il volto al finestrino resta fuori campo.')+'<small>FINE CAPITOLO I　/　TRE TESTIMONI</small>',[['Riguarda il fotogramma','print'],street]);break
 }}
 $('#help').onclick=()=>{let h=!ok(1)?['Sotto la pensilina ci sono due oggetti da conservare.','Prendi la locandina. Registra le autolinee fino al tintinnio.']:s.l===1&&!ok(2)?['La penna scrive sulla carta. La luce attraversa il vetro.','Lascia leggibili frase e 24. Specchia solo le lettere finché leggi RLT.']:s.l===2&&!ok(3)?['A Vera serve la molletta, a te il foglio.','Sposta lo scarto nel verso opposto allo scarto indicato finché leggi «in asse e a livello».']:!ok(2)||!ok(3)?['Le tappe della mostra si possono visitare in ordine libero.',!ok(2)?'Parla con Elsa a San Catervo.':'Vai in piazza da Vera.']:ok(4)?['Hai chiuso il capitolo. Il negativo resta da trovare nel III.']:['La cornice vicina si muove più rapidamente della targa.','Vai al viale. Allinea i segni, salva il confronto, segui la linea fino all’auto.'];$('#hint').textContent=h[Math.min(level++,h.length-1)]}
-$('#reset').onclick=()=>{if(confirm('Azzerare solo la prova del capitolo I su questo dispositivo?')){s=initial();cameo(true);draw()}}
+$('#reset').onclick=()=>{if(confirm('Azzerare solo la prova del capitolo I su questo dispositivo?')){s=initial();$("#found").hidden=true;cameo(true);draw()}}
 const fromStation=new URLSearchParams(location.search)
 if(fromStation.get('da')==='banchina'){
  const flags=(fromStation.get('prove')||'').split(',')
@@ -102,7 +122,7 @@ if(fromStation.get('da')==='banchina'){
  const destination=Number(fromStation.get('tappa'))
  if((destination===3&&s.bar)||([1,2].includes(destination)&&has('Spot')&&has('Locandina'))){s.l=destination;s.page='home'}
  const link=document.querySelector('header a')
- link.href='../stazione/prova/?v=22';link.textContent='← Banchina giocabile'
+ link.href='../stazione/prova/?v=24';link.textContent='← Banchina giocabile'
 }
 draw();cameo(true)
 </script></html>
