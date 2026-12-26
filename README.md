@@ -45,6 +45,12 @@ Confronta l’ascolto pubblico con le registrazioni interne, verifica gli interr
 
 Dipendenze, oggetti, indagini parallele e tre finali. La pista del cognome paterno è una proposta facoltativa. Le durate sono stime.
 
+## Il padre di Ben
+
+[08 · Il cognome sulla busta](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_08_Cognome.html) · [File HTML](narrativa/Ben_Detto_08_Cognome.html)
+
+Proposta facoltativa per X1 e X5. Una busta, due parti di una ricevuta e una telefonata a Montréal. La scheda degli autori contiene la soluzione e le varianti.
+
 ## Prossimo lavoro
 
 Verificare in gioco i tempi del capitolo II e discutere le ipotesi sul padre di Ben e sui convocati alla ratifica.

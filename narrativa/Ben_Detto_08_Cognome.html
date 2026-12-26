@@ -1,0 +1,74 @@
+<!doctype html><html lang="it"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>08 · Il cognome sulla busta | Ben Detto</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;background:#f6efdf;color:#163532;font:17px/1.53 system-ui;padding:24px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-top:5px solid;padding-top:12px}a,small,label{color:#884122;font:bold 13px monospace;letter-spacing:.03em}h1,h2,h3{font:bold 30px/1.1 Georgia;margin:15px 0}h1{font-size:clamp(39px,6vw,68px)}i{color:#a44325;font-weight:400}button{background:#fffcf4;border:1px solid #bcbcae;border-radius:6px;color:inherit;font:600 15px system-ui;cursor:pointer;padding:12px}button:hover,button[aria-pressed=true]{background:#19423f;color:white}nav{justify-content:start;margin:20px 0}section,article,details{padding:18px;border:1px solid #cdc6b5;border-radius:9px;background:#fffcf4;margin:12px 0}section{background:#103634;color:#fffbef}section small{color:#f9c978}section button{color:#123a38}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}h3{font-size:23px}p{margin:8px 0 16px}summary{cursor:pointer;font-weight:bold}blockquote{margin:15px 0;border-left:3px solid #c46338;padding-left:16px;font:21px/1.4 Georgia}blockquote b{font: bold 13px monospace;color:#884122}footer{margin:2em 0;font-size:14px}.paper{font:17px/1.7 monospace;color:#44372d;background:repeating-linear-gradient(#fff5dc 0 28px,#dfd6bf 28px 29px);padding:20px;margin:12px 0;border-left:6px dotted #bdaf91;overflow-wrap:anywhere}.stamp{color:#973a27;border:2px solid;padding:2px 6px;font-weight:bold;display:inline-block;transform:rotate(-3deg)}#choices button{display:block;width:100%;margin:7px 0;text-align:left}#msg{color:#ffdc95}button:disabled{opacity:.6;cursor:default}@media(max-width:680px){.grid{display:block}button{padding:10px;font-size:14px}body{font-size:16px}section,.paper{padding:12px}blockquote{font-size:19px}}
+</style>
+<header><small>BEN DETTO　/　DOSSIER 08</small><a href="Ben_Detto_07_Enigmi.html">← Percorsi 07</a></header>
+<h1>Il cognome <i>sulla busta</i></h1>
+<p>«In casa mia ci sono due versioni di come ci siamo trasferiti in Canada. Una comincia con un biglietto aereo. L’altra con una serratura.»</p>
+<small>PROPOSTA NARRATIVA　·　PISTA FACOLTATIVA　·　SPOILER FINO AL V</small>
+<nav><button>01　La busta</button><button>02　La prova</button><button>03　La telefonata</button><button>04　Per gli autori</button></nav>
+<main>
+<div class=panel>
+<h2>Montréal, 2026</h2>
+<p>Ben ha appena trovato la cassetta. Dal fondo della scatola cade una busta con due francobolli italiani e due timbri di arrivo. Dentro, un biglietto della nonna paterna.</p>
+<section><small>SOFFITTA　/　X1　·　PRIMA CHE MAMMA DIMENTICHI ADA</small>
+<div class=paper>Settembre 1995　·　Tolentino → Montréal<br>Al piccolo Ben <strong id=surname>Detto</strong><br>Interno 6　·　Montréal, Québec<br><span class=stamp id=stamp>SECONDO INVIO</span><br><br>«Se assomiglia a suo padre tenete alte le maniglie. A tredici mesi era già sul pianerottolo.»<br>Nonna Lina</div>
+<button id=lamp>Inclina la busta verso la lampada</button></section>
+<div id=after hidden>
+<p>Sotto la striscia di carta riaffiora il cognome di papà. Ben controlla la via, il civico, perfino la grafia del sei. La nonna ha cambiato una parola sola.</p>
+<blockquote><b>BEN</b>　Perché hai rimandato indietro il mio primo regalo?<br><b>MAMMA</b>　Perché tua nonna lo sapeva benissimo come ti chiamavi.<br><b>BEN</b>　A due giorni avevo già dei nemici?<br><b>MAMMA</b>　Tu no.</blockquote>
+<p>La madre gli sfila la busta dalle dita. Con l’unghia solleva il lembo senza strapparlo. C’è un’altra riga, scritta all’interno.</p>
+<blockquote>«Il 418 l’ho ritirato io. A Bruno diglielo tu, che a me non risponde.»</blockquote>
+<button onclick="tab(1)">Cerca il 418 al Comune →</button></div>
+</div>
+<div class=panel hidden>
+<h2>Tolentino, archivio del Comune</h2><p>Nel fondo della vecchia radio c’è una cartella di reclami. Un ritaglio accusa Bruno Serrani, il padre di Ben, di aver tenuto una copia delle chiavi delle case sgomberate. Sul margine della pagina Ada ha scritto «Cercare anche la metà che resta al cliente».</p>
+<section><small>CAPITOLO III　/　X5　·　PROVA INTERATTIVA</small>
+<div class=paper>OFFICINA SERRANI　·　1993<br>Matrice 418　/　Portone B<br>12 maggio　·　Duplicati richiesti　1<br>Richiedente　Lina Serrani<br>18 giugno　·　Ritirata dalla famiglia<br>Margine strappato　⌄　⌄</div>
+<p>Bruno è partito il 4 giugno. Quale contromarca va accostata alla matrice? La sigla di lotto compare anche su altri fogli.</p>
+<div id=choices><button>418 · Portone A · 12 maggio · un taglio</button><button>418 · Portone B · 12 maggio · due tagli</button><button>418 · Portone B · 21 maggio · due tagli</button></div>
+<p id=msg role=status></p>
+<div id=joined hidden><div class=paper>⌃　⌃　CONTROMARCA CLIENTE<br>18 giugno　·　Quantità consegnata　0<br>Ritirata dalla famiglia LA RICHIESTA<br>Acconto restituito　₤ 4.000<br>Lina Serrani</div><p>La firma è quella della busta. Che cosa puoi sostenere al microfono?</p>
+<div id=answers><button>Bruno non ha mai fatto copie abusive.</button> <button>Lina ha ritirato la richiesta del 418.</button> <button>Ferretti ha falsificato la firma.</button></div><p id=verdict role=status></p><button hidden id=call onclick="tab(2)">Chiama Bruno →</button></div></section>
+<article><b>Ben</b>　«Ho trovato l’ufficio competente. Era sul pezzo di carta che mancava.»</article>
+</div>
+<div class=panel hidden>
+<h2>Una chiamata a carico del destinatario</h2>
+<p>Capitolo IV. A Montréal è mattina. Da quando è in pensione Bruno ripara le biciclette dei vicini. Ben sente una ruota girare a vuoto. Da bambino teneva la bici sollevata per la sella, convinto di essere indispensabile.</p>
+<blockquote><b>BRUNO</b>　Alza un po’.<br><b>BEN</b>　Papà, sono in Italia.<br><b>BRUNO</b>　Lo dicevo al ragazzino di sopra.<br><b>BEN</b>　Ah. Hai trovato uno più qualificato.</blockquote>
+<div class=row><button onclick="ask(0)">«Perché te ne sei andato?»</button><button onclick="ask(1)">«Nonno ti aveva difeso?»</button><button onclick="ask(2)">«Ti dispiace che mi chiami Detto?»</button></div>
+<article id=reply aria-live=polite>Scegli una domanda. Puoi farle tutte, in qualunque ordine.</article>
+<div id=last hidden><p>La ruota si ferma.</p>
+<blockquote><b>BRUNO</b>　Ben, mi prometti che alla radio non dici che sono innocente?<br><b>BEN</b>　E che dico?<br><b>BRUNO</b>　Che quella chiave lì non l’ho fatta. Per le altre mi chiami e te lo dico una per una.</blockquote>
+<p>Bruno autorizza una rettifica limitata al 418. Ben può mandargliela in privato oppure leggerla alla radio. Il gioco conserva la scelta.</p>
+<button onclick="ep(0)">Spedisci la copia a papà</button> <button onclick="ep(1)">Leggi la rettifica concordata</button>
+<blockquote id=echo aria-live=polite></blockquote></div>
+</div>
+<div class=panel hidden>
+<h2>La verità proposta</h2>
+<p><b>Bruno Serrani</b>, fabbro, teneva sotto il banco un barattolo di chiavi difettose. Per anni gli abitanti gli hanno affidato le chiavi di casa. Dopo una trasmissione gli stessi clienti hanno cominciato a cambiare le serrature che lui aveva montato. Il primo a chiedergli di farlo è stato il suo migliore amico.</p>
+<div class=grid><article><small>PRIMAVERA 1993　/　L’ERRORE</small><h3>Il mazzo senza nomi</h3>Ferretti, intermediario di Seconda Soglia, convince Bruno a consegnare a un incaricato tre duplicati destinati a ex inquiline. «Faccio un viaggio solo.» Bruno conosce l’uomo, ha fretta di chiudere e firma tre consegne senza interpellare le donne. Quando loro denunciano che qualcuno ha rovistato fra le carte delle caparre, Bruno tace per paura di perdere il lavoro. Chi sia entrato resta ignoto.</article>
+<article><small>MAGGIO 1993　/　VITTORIO</small><h3>Il diritto di replica</h3>Una donna racconta alla radio di aver trovato la porta aperta. Bruno ammette in un’intervista di aver consegnato le chiavi e fa il nome dell’intermediario. Rino teme di perdere lo sponsor. Vittorio taglia il nome, convinto di evitare guai al compagno della figlia. Rimane in onda «Le chiavi gliele ho date io». Il pronome senza destinatario fa il resto.</article>
+<article><small>4 GIUGNO 1993　/　L’ESILIO</small><h3>La serranda</h3>Saltano i lavori. Sulla serranda compare «CE L’HA LUI». Bruno chiude e raggiunge la compagna già emigrata a Montréal. Lina resta a chiudere i conti dell’officina. Il 18 giugno annulla l’ordine per il proprio portone. In seguito un ritaglio usa la matrice incompleta per insinuare che la famiglia abbia continuato a distribuire copie dopo la partenza di Bruno.</article>
+<article><small>1994　/　ADA</small><h3>Due pezzi di carta</h3>Lina porta ad Ada la contromarca del 418 con il ritaglio. Ada archivia entrambe le metà nel fondo reclami e chiede a Vittorio di conservare le telefonate di Ferretti. La chiave azzurra rivendicata da tre donne è un’altra chiave. La sua inchiesta resta comprensibile anche saltando questa pista.</article>
+<article><small>1995　/　MONTRÉAL</small><h3>La scelta di mamma</h3>La madre non vuole che la prima volta che porterà suo figlio a Tolentino qualcuno gli dica «Ah, quello delle chiavi». Bruno acconsente. Lina tenta di imporre Serrani sulla prima busta. La madre la respinge. Lina la rispedisce corretta e aggiunge il messaggio. Ben cresce sapendo chi è suo padre e credendo che Detto sia un omaggio a Vittorio.</article>
+<article><small>2026　/　LA RANCIA</small><h3>Il nome tagliato</h3>Se Ben ha ascoltato Bruno, nel fascicolo degli acquisti trova la ricevuta cumulativa per i tre duplicati, controfirmata da Lucio Ferretti come intermediario. La confronta con la copia dell’intervista integrale conservata da Ada nello studio di sotto. La ricevuta dimostra il passaggio delle chiavi. Il confronto con l’estratto radiofonico e la testimonianza di Ada attribuiscono il taglio a Vittorio. Il 418 non figura fra i tre ordini.</article></div>
+<h3>Come si innesta nel gioco</h3>
+<p><b>X1 → X5.</b> La busta si può riaprire dal taccuino dopo la partenza. Con X1 e C1 si consulta il fondo reclami. La telefonata diventa disponibile dal IV. Se si rimanda la pista, le copie restano accessibili fino alla scelta F3. Una scheda di Ada alla Rancia recupera il confronto in caso di visita tardiva.</p>
+<p><b>Due livelli di prova.</b> Il minigioco qui sopra verifica il solo ordine 418. La telefonata fornisce la versione di Bruno. Solo nel V il giocatore può verificare il ruolo di Ferretti e di Vittorio. La rettifica autorizzata riguarda esclusivamente il 418. Le altre chiavi richiedono il consenso delle donne coinvolte.</p>
+<p><b>Conseguenza.</b> Nel finale integrale, se Ben ha scelto la radio, un ascoltatore chiede il numero di Bruno per scusarsi. Ben gli chiede di lasciare il proprio. Se ha scelto la copia privata, Bruno la appende in officina accanto al disegno di una bici. Nel finale del custode la rettifica resta nella trasmissione serale. Nella famiglia perfetta sparisce dalla memoria anche la ragione per cui era stata necessaria.</p>
+<p><b>Da decidere.</b> Nome e mestiere del padre, esilio di fatto, presenza di Lina e ruolo di Vittorio sono proposte. La nuova telefonata e il confronto alla Rancia aggiungerebbero circa 10–15 minuti facoltativi. Nessuna modifica alle condizioni dei tre finali, alla custodia o alla diretta del 1994.</p>
+</div></main>
+<footer>Personaggi e vicende di fantasia · Prototipo testuale indipendente. Le schede sono consultabili liberamente. Le scelte restano attive fino alla ricarica della pagina.</footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function tab(n){all('.panel').forEach((el,i)=>el.hidden=i!==n);all('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));scrollTo(0,0)}
+all('nav button').forEach((b,i)=>b.onclick=()=>tab(i));tab(0)
+let light=false
+$('#lamp').onclick=()=>{light=!light;$('#surname').textContent=light?'Serrani':'Detto';$('#stamp').textContent=light?'RESPINTA':'SECONDO INVIO';$('#lamp').textContent=light?'Rileggi il secondo invio':'Inclina la busta verso la lampada';$('#after').hidden=false}
+all('#choices button').forEach((b,i)=>b.onclick=()=>{$('#msg').textContent=['Conta i tagli sul bordo e ricontrolla il portone.','I due margini combaciano. Leggi la frase fino alla fine.','Guarda il giorno della richiesta. Il 12 e il 21 sono invertiti.'][i];if(i===1){$('#joined').hidden=false;all('#choices button').forEach(c=>c.disabled=c!==b)}})
+all('#answers button').forEach((b,i)=>b.onclick=()=>{$('#verdict').textContent=['Un solo ordine non basta a scagionare Bruno per tutti gli altri.','Esatto. La famiglia ha annullato l’ordine. Il 418 non è mai stato consegnato.','Qui compare la firma di Lina. Non puoi attribuire una falsificazione a Ferretti.'][i];$('#call').hidden=i!==1})
+const heard=new Set()
+function ask(i){heard.add(i);$('#reply').textContent=['«Sai quante serrature ho venduto l’ultima settimana? Ventisette. Il mese migliore della mia vita. Le hanno comprate tutte da quello di Macerata.»','«Tuo nonno mi ha chiesto a chi avevo dato quelle tre chiavi. Ho detto a Lucio Ferretti. Quando mi sono riascoltato, Ferretti era già andato via. Io invece ero ancora lì.»','«Quando hai firmato la prima pagella da solo, sì. Avevi imitato la firma di tua madre. La mia ti veniva molto meglio.»'][i];$('#last').hidden=heard.size<3}
+function ep(i){$('#echo').textContent=i?'«Per l’ordine 418 la famiglia Serrani ha ritirato la richiesta. Copie consegnate, zero.» La prima telefonata arriva prima che Ben possa togliersi le cuffie.':'Bruno manda una foto della ricevuta appesa sopra il banco. Nella cornice si riflette un uomo che cerca di fotografare un foglio senza finirci dentro.'}
+</script></html>
