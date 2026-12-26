@@ -253,7 +253,7 @@ function notes(){
 function requestHint(){
  const e=evidence
  let msg=!e.glass?'Chi lavora dietro quella vetrina potrebbe riconoscere Ada.':!e.archive?'Che programma passa sul piccolo televisore?':!e.broadcast?'Mariuccio e il frigo. Ora hai qualcosa di nuovo da chiedergli.':!e.match?'Gino è seduto a sinistra davanti al Gaia.':!e.time?'Che cosa c’è sul margine del giornale di Cesare?':!e.fast?'L’asterisco è di Ivo, all’Angolo.':!e.heard?'Cerca per orario sulla TV. L’orologio del Gaia era avanti.':!e.spot?'Riascolta lo spot e confronta la pausa con il vecchio nastro.':!e.witness?'Mariuccio potrebbe riconoscere i rumori del suo bar.':!e.cup?'Che cosa ricorda Ivo di quella sera?':!e.leaf?'Osserva cosa tiene Ivo.':!e.requested?'Chiedi a Ivo che cos’è il foglio.':!e.trade?'Chiedi a Ivo se ti lascia il foglio.':!e.poster?'Consegna la copia a Ivo.':!e.sites?'Leggi il retro della locandina.':chapterComplete()?'Confronta il riflesso nel vetro del Chinatown.':'Sulla mappa trovi le due sedi della mostra.'
- if(e.negative)msg='Il capitolo termina qui.'
+ if(e.negative)msg=e.keyTower?'La chiave apre la torre in piazza.':'Chiedi in piazza chi custodisce i documenti del Comune.'
  menu(ben,msg,[['Chiudi',closeTalk]])
 }
 function notebook(pos){
@@ -355,7 +355,7 @@ function deduce(){
  }]])
 }
 function reveal(){
- chat([[ben,'Pensavo di avere l’ultima foto di mia zia.'],[mario,'E invece?'],[ben,'È l’ultima che ha fatto lei. Manca mezzo finestrino. Sul bordo c’è scritto 7B.'],[mario,'Se cerchi chi c’era, chiedi a Gino, a Ivo e al vecchio conto del bar.'],[ben,'Il conto parla?'],[mario,'Quello de tuo nonno ancora piange.']],()=>menu(ben,'Negativo 7B. Trovare la stampa intera. E non far vedere a mamma il conto.',[['Fine del capitolo · Appunti',()=>notebook()],['Resta sul viale',closeTalk]]))
+ chat([[ben,'Pensavo di avere l’ultima foto di mia zia.'],[mario,'E invece?'],[ben,'È l’ultima che ha fatto lei. Manca mezzo finestrino. Sul bordo c’è scritto 7B.'],[mario,'Se cerchi chi c’era, chiedi a Gino, a Ivo e al vecchio conto del bar.'],[ben,'Il conto parla?'],[mario,'Quello de tuo nonno ancora piange.']],()=>menu(ben,'Negativo 7B. Trovare la stampa intera. E non far vedere a mamma il conto.',[['Appunti',()=>notebook()],['Resta sul viale',closeTalk]]))
 }
 let voiceDue=0,shoe=-1
 function streetSound(){

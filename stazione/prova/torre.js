@@ -1,0 +1,454 @@
+const Tower=tower?(()=>{
+
+let C=canvas,g=C.getContext('2d'),{cos,sin,PI,asin,sqrt,floor,min,max}=Math,P=PI*2,A=P/36,R=250,D=28,base=560
+function make(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function grad(a,b,c,d,colors){let l=g.createLinearGradient(a,b,c,d);colors.forEach((v,i)=>l.addColorStop(i/(colors.length-1),v));return l}
+function fill(color,...r){g.fillStyle=color;g.fillRect(...r)}
+function poly(col,...p){g.beginPath();for(let [x,y] of p)g.lineTo(x,y);g.closePath();g.fillStyle=col;g.fill()}
+function glow(x,y,r,c){let l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,c);l.addColorStop(1,'#ffb34100');fill(l,x-r,y-r,2*r,2*r)}
+function line(c,w,...pts){g.beginPath();for(let [x,y]of pts)g.lineTo(x,y);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+let stone,lamp,wall,brick,sheetBen,shaft=make(1572,1850),tex=make(1280,720)
+let stairReady=Promise.all(['wall.webp','brick.webp','../passi.webp','stone.webp','lamp.webp'].map(src=>{let i=new Image;i.src=src;return i.decode().then(()=>i)})).then(images=>{
+ [wall,brick,sheetBen,stone,lamp]=images
+ g=shaft.getContext('2d')
+ for(let x=0;x<1572;x+=786)for(let y=0;y<1850;y+=786)g.drawImage(brick,x,y,786,786)
+
+ for(let y of [678,1125]){
+ fill('#26111b88',0,y+6,1572,40);fill(grad(0,y,0,y+29,['#d59458','#573229','#2b1f26','#170e18']),0,y,1572,30)
+ for(let x=4;x<1572;x+=65.5){g.fillStyle='#160f17';g.beginPath();g.arc(x,y+15,6,0,P);g.fill();fill('#ce9050',x-3,y+10,5,2)}
+ }
+ lamps()
+ g=tex.getContext('2d');let seed=4391
+ for(let i=0;i<68000;i++){seed=seed*16807%2147483647;let x=seed%1280;seed=seed*16807%2147483647;fill(i%2?'#fff5ce20':'#28131d24',x,seed%720,2,1)}
+ g=C.getContext('2d')
+})
+function project(a,r,y){return [640+sin(a)*r,y+(r*cos(a)-427)*.218]}
+function sprite(x,y,w,h,dx,dy,dw,dh){g.drawImage(sheetBen,370+x,y,w,h,dx,dy,dw,dh)}
+let human=make(600,600),clock=0,light=.5,side=1
+function pose(q,pace){
+ let t=q+.5,cycle=t%1,hip=base-99-pace*4.5*sin(cycle*P-.72)+1.4*sin(clock*3.5),swing=cos((t-.05)*PI)*pace
+ function leg(n){
+ let z=(t+n)%2,step=t-z,u=max(0,z-1),s=u*u*(3-2*u)
+ let a=(step+2*s-q)
+ let [x,y]=project(a*A,427,base-D*a)
+ x-=10;y-=33*(sin(u*PI)**.74)*(1+.12*cos(u*PI))
+ let ax=x,ay=y-21,hx=628+n*9,dx=ax-hx,dy=ay-hip,len=Math.hypot(dx,dy),off=sqrt(max(0,55**2-len**2/4)),kx=hx+.5*dx+off*dy/len,ky=hip+.5*dy-off*dx/len
+ function limb(X,Y,x,y,r,w){
+  g.save();g.translate(X,Y);g.rotate(-Math.atan2(x-X,y-Y))
+  let h=Math.hypot(x-X,y-Y)
+  let c=grad(-r,0,r,0,['#1e1627','#302536','#544158','#46344a','#22182a'])
+  g.fillStyle=c;g.beginPath();g.arc(0,0,r,PI,2*PI);g.lineTo(w,h);g.arc(0,h,w,0,PI);g.closePath();g.fill()
+  line('#ab806572',.95,[r-2,0],[w-2,h-1])
+  for(let i=0;i<3;i++){let b=h-6-i*5;line('#21172c90',1.6,[-w+1,b],[w*.32,b-3])}
+  g.restore()
+ }
+ limb(hx,hip,kx,ky,12,9.5);limb(kx,ky,ax,ay,9.4,7)
+ g.save();g.translate(ax,ay);g.rotate(.26*sin(P*u)*sin(PI*u));sprite(186,336,74,43,-11,-3,44,26);g.restore()
+ g.save();g.translate(ax,ay);g.rotate(-Math.atan2(ax-kx,ay-ky));sprite(189,322,31,16,-10,-10,20,10);g.restore()
+ }
+ leg(0)
+ g.globalCompositeOperation="source-atop";fill('#1a102e65',480,300,340,350);g.globalCompositeOperation="source-over"
+ leg(1)
+ g.save();g.translate(634,hip);g.scale(.612,.612);g.rotate(.104+.021*sin(P*cycle)*pace)
+ g.translate(-174,-216)
+ function clip(points){g.save();g.beginPath();for(let [x,y]of points)g.lineTo(x,y);g.closePath();g.clip();sprite(72,0,198,256,72,0,198,256);g.restore()}
+ g.save();g.translate(185,146);g.rotate(.29*swing-.13);g.translate(-185,-146)
+ clip([[182,150],[199,152],[210,160],[264,157],[265,202],[192,201],[182,166]])
+ g.restore()
+ clip([[162,94],[199,104],[203,157],[194,179],[193,201],[205,218],[180,237],[154,254],[112,248],[151,163],[157,139]])
+ g.save();g.translate(180,103);g.rotate(.025*sin(clock*4)+.034*sin(P*cycle)*pace-.06*(1-pace));g.translate(-180,-103)
+ clip([[116,2],[253,2],[252,103],[202,98],[197,119],[161,99],[128,94]])
+ g.restore()
+ g.save();g.translate(161,134);g.rotate(.34*swing-.08);g.translate(-161,-134)
+ g.save();g.translate(138,162);g.rotate(.29-.15*swing);g.translate(-138,-162)
+ clip([[122,148],[146,166],[122,215],[125,231],[111,250],[80,250],[78,165]])
+ g.restore()
+ clip([[137,136],[158,112],[173,112],[184,123],[176,141],[148,175],[121,160]])
+ g.restore();g.restore()
+}
+function actor(q,pace){
+ let ctx=g;g=human.getContext('2d');g.setTransform(2,0,0,2,-980,-620);g.clearRect(490,310,300,300)
+ pose(q,pace)
+ g.globalCompositeOperation='source-atop';g.globalAlpha=.4*(1-light);fill('#231937',490,310,300,300)
+ g.globalAlpha=light*.34;fill(grad(548,0,728,0,side>0?['#ffb456','#ffb43e00']:['#ffb43e00','#ffb456']),490,310,300,300)
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';g=ctx
+}
+let lights=[[135,1270],[605,990],[1025,622],[1390,392]]
+function lamps(){
+ let c=make(240,360),ct=c.getContext('2d');ct.drawImage(lamp,0,0,240,360)
+ let pix=ct.getImageData(0,0,240,360),z=pix.data
+ for(let i=0;i<z.length;i+=4){let edge=z[i+1]-Math.max(z[i],z[i+2]);if(edge>8){z[i+3]=255*max(0,1-edge/140);z[i+1]=max(z[i],z[i+2])}}
+ ct.putImageData(pix,0,0)
+ for(let [x,y] of lights){
+ g.save();g.translate(x,y)
+ g.globalCompositeOperation='screen';glow(0,-14,250,'#ff9122d8');glow(0,-14,115,'#ffb537c2')
+ g.globalCompositeOperation='source-over';g.shadowColor='#220b0c';g.shadowBlur=9;g.shadowOffsetY=9;g.drawImage(c,-47,-70,94,141)
+ g.restore()
+ }
+}
+function rock(i,shade,a,b,c,d,top=false){
+ g.save();g.beginPath();for(let [x,y] of [a,b,c,d])g.lineTo(x,y);g.closePath();g.clip()
+ g.fillStyle='#be845c';g.fill()
+ g.save();g.transform((b[0]-a[0])/168,(b[1]-a[1])/168,(d[0]-a[0])/90,(d[1]-a[1])/90,a[0],a[1])
+ g.drawImage(stone,(i+60)*193%(stone.width-420),(i+60)*79%(stone.height-260),420,260,-10,-12,422,125)
+ g.globalAlpha=.57;fill(grad(0,0,0,90,top?['#56302b','#d59056','#ffdda3','#ffefc0']:['#fff2b0','#d4945f','#955634','#472637']),-10,-12,422,125)
+ g.restore();g.globalAlpha=shade;g.fillStyle='#221632';g.fill();g.restore()
+}
+function landing(i,q){
+ let a=(i-q)*A,b=a-A/2,c=a+A/2,y=base-(i-q)*D
+ let p=(a,r,h=0)=>project(a,r,y+h)
+ let darkness=.19*(1-cos(a))+.048*sin(i*51)+.21*(1-light)
+ rock(i,min(.85,.44+darkness),p(b,249),p(b,550),p(b,550,42),p(b,249,42))
+ rock(i,max(0,darkness+.07),p(b,550),p(c,550),p(c,550,42),p(b,550,42))
+ rock(i,max(0,darkness),p(b,248),p(c,248),p(c,550),p(b,550),true)
+ line('#ffedb9a1',2,p(b,550),p(c,550));line('#54312470',1.8,p(b,550),p(b,550,41))
+ if(Math.abs(a)>.96&&Math.abs(a)<3.05){
+ g.globalAlpha=min(1,(Math.abs(a)-.96)*4);let pt=(an,h)=>project(an,546,base-an/A*D+h)
+ line('#231722',7,pt(a,0),pt(a,-105));line('#bb7447',1.8,pt(a,0),pt(a,-105))
+ for(let h of [-14,-82,-88]){let [x,y]=pt(a,h);fill('#231525',x-6,y,12,6);fill('#ce9050',x-5,y,7,1.8)}
+ line('#281c21',11,pt(b,-104),pt(c,-104));line('#e39043',2,pt(b,-108),pt(c,-108));g.globalAlpha=1
+ }
+}
+function render(q,pace,tm,back){
+ clock=tm
+ let delta=q*D
+ let shift=q*100%1800,windows=[]
+ for(let x=shift-1500;x<1600;x+=600)for(let y=delta-600;y<1000;y+=900)windows.push([x,y])
+ let strength=(x,y)=>Math.exp(-((y-280)**2/159000+(min(Math.abs(x-210),Math.abs(x-1070)))**2/69000))
+ let [X,Y]=windows.sort(([a,b],[c,d])=>strength(c,d)-strength(a,b))[0]
+ side= X<640?1:-1; light=.26+.74*strength(X,Y)
+ actor(q,pace)
+ g.save();g.scale(C.width/1280,C.height/720);fill('#38202b',0,0,1280,720)
+ for(let x=-1800+shift;x<1280;x+=1800)for(let y=-1050+delta;y<720;y+=900)g.drawImage(wall,x,y,1801,901)
+ fill(grad(0,0,0,720,['#23172ca1','#34162e2a','#241328a0']),0,0,1280,720)
+ for(let [x,y]of windows)if(x<390||x>890)glow(x,y,310,'#ffbd5460')
+ let ids=Array.from({length:42},(_,j)=>floor(q)+j-18)
+ for(let i of ids.filter(i=>Math.abs(i-q)>=9&&Math.abs(i-q)<18&&i-q<13).sort((a,b)=>Math.abs(b-q)-Math.abs(a-q)))landing(i,q)
+ g.shadowColor='#170c1ee0';g.shadowBlur=60;fill('#502c22',390,0,500,720);g.shadowColor='transparent'
+ for(let i=-375;i<375;i++){
+ let sx=((asin((i+.5)/375)/P+q/36+1.14)%1)*1572
+ g.drawImage(shaft,min(sx,1570),1060-delta,1.4,720,640+i/1.5,0,1/1.5,720)
+ }
+ fill(grad(390,0,890,0,['#220e2099','#ff972621','#ffd27214','#31142444','#180f20b0']),390,0,500,720)
+ fill(grad(0,280,0,630,['#22162700','#26112238','#150813d9']),390,280,500,445)
+ for(let [a,b] of lights){
+  let r=(a/1572-q/36-.14)*P
+  if(cos(r)>0){g.save();g.globalAlpha=cos(r)*(.85+.07*sin(8*clock)+.05*sin(clock*19));g.globalCompositeOperation='screen';glow(640+250*sin(r),b-1073+delta,126,'#ff932ccc');g.restore()}
+ }
+ g.save();g.beginPath();g.rect(390,0,500,720);g.clip()
+ for(let dir of [-1,1]){
+  let f=windows.filter(v=>dir*(640-v[0])>0).reduce((a,[x,y])=>a+strength(x,y),0)
+  g.save();g.globalAlpha=min(1,f)*.39;g.translate(640,350);g.scale(dir,1);g.transform(1,.51,0,1,0,0)
+  fill(grad(0,-145,0,200,['#ffb63300','#ffb433a8','#ffce6dda','#ffbb4600']),-300,-145,600,345);g.restore()
+  g.save();g.globalAlpha=min(.38,f*(dir>0?.43:.13));g.filter='brightness(0) blur(4px)';g.drawImage(human,490+dir*45,280,300,300);g.restore()
+ }
+ g.restore()
+ for(let i of ids.filter(i=>Math.abs(i-q)<9).sort((a,b)=>Math.abs(b-q)-Math.abs(a-q)))landing(i,q)
+ for(let n=0;n<2;n++){let z=(q+.5+n)%2,d=.5-z;if(z>1)continue
+ let [x,y]=project(d*A,427,base-D*d);g.save();g.translate(x+1,y);g.scale(1,.18);glow(0,0,41,'#230d0ae7');g.restore()}
+ for(let [x,y] of windows){
+ if(x>-180&&x<1460&&y>-208&&y<810){
+ let dir=x<640?1:-1
+ g.save();g.translate(x,y);g.scale(dir,1);g.globalCompositeOperation='screen';g.globalAlpha=min(1,strength(x,y)*.63)
+ g.transform(1,.47,0,1,0,0)
+ for(let off of [-92,-38,37]){
+ let l=grad(0,0,780,0,['#ffd1780a','#ffbc4544','#ffc57218','#ffb44800'])
+ poly(l,[-40,off],[740,off-64],[740,off+71],[0,off+42])}
+ g.restore()
+ }}
+ fixtures(q)
+ g.save();if(back){g.translate(1280,0);g.scale(-1,1)}g.filter='brightness('+( .83+.38*light)+') saturate(1.14)';g.shadowColor='#ffce78';g.shadowOffsetX=-1.3*cos(q*A*3);g.shadowBlur=2;g.drawImage(human,490,310,300,300);g.restore()
+ for(let j=0;j<125;j++){let x=(j*337+clock*7+q*7)%1280,y=(j*167+delta*.63+15*sin(clock+j))%720
+ g.globalAlpha=light*(.28+.26*sin(clock*2+j));fill('#ffedac',x,y,j%3?1:2,1.7)}
+ g.globalAlpha=1
+ let v=g.createRadialGradient(640,370,240,640,370,777);v.addColorStop(0,'#1c102000');v.addColorStop(1,'#140822d4');fill(v,0,0,1280,720)
+ g.restore()
+}
+
+
+const state=evidence.tower??={room:0,step:0,weights:[1,1,1],wheels:[0,0,0,0],gear:0}
+const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contrappesi','Cella campanaria']
+const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bell')]
+const save=()=>saveStation(),stairs=()=>state.room%2===0
+let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=31&luogo=piazza'+carry
+const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
+function stop(){dest=q;vel=0;pending=-1}
+function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
+function obtain(k,name){if(state[k])return;state[k]=true;save();inventory();cue(770);note(name)}
+function inventory(){
+ const tray=$('#tray')
+ tray.querySelectorAll('.piece').forEach(el=>el.remove())
+ for(let [k,n,path,act] of [
+ ['keyTower','Chiave','M11 14a5 5 0 1 1 3 3L6 25l-4-4 3-3 2 2 2-2-2-2Z',()=>talk('Chiave comunale. Nel mazzo manca quella per capire il sindaco.')],
+ ['plate','Lastra 7B','M4 5H26V25H4ZM8 20L13 14 17 18 21 12 25 20',()=>state.room===3?goTo('Cannocchiale',lens):talk('Un negativo su vetro. Sul margine, «Per la veduta della Rancia».')],
+ ['crank','Manovella','M5 6H14V21H25M5 4V9M24 18V24',()=>stairs()&&state.room===2&&Math.abs(q-7)<3?gears():talk('La manovella ha un innesto quadrato.')],
+ ['plan','Schema','M5 3H25V27H5ZM9 9H21M9 15H21M9 21H21',blueprint]
+ ]){
+ if(k!=='keyTower'&&!state[k])continue
+ let b=document.createElement('button');b.className='piece';b.ariaLabel=b.dataset.label=n
+ b.innerHTML='<svg viewBox="0 0 30 30" width="82%" fill="none" stroke="#fdd182" stroke-width="2.4" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+ b.onclick=()=>{move(x);stop();act()};tray.append(b)
+ }
+}
+function panel(title,body,buttons){
+ closeTalk();bagOpen(false);stop();if(modal)modal.remove()
+ let el=modal=document.createElement('dialog');el.id='finder';el.className='mechanism'
+ el.innerHTML='<header><strong></strong><button aria-label="Chiudi">×</button></header><div class="drawing">'+body+'</div><footer></footer><p role=status></p>'
+ el.querySelector('strong').textContent=title;el.querySelector('button').onclick=shut
+ for(let [n,fn]of buttons){let b=document.createElement('button');b.textContent=n;b.onclick=fn;el.querySelector('footer').append(b)}
+ el.oncancel=e=>{e.preventDefault();shut()};$('main').append(el);el.showModal()
+}
+function shut(){modal?.remove();modal=null}
+function msg(str){$('#finder p').textContent=str}
+function blueprint(){
+ panel('Tavola IV  ·  Dal basso verso la campana','<div class="parchment">I. Due assi fissi, tre perni liberi. La ruota di mezzo deve toccare entrambe le altre.<br>II. Un peso sul braccio corto vale il doppio di uno sul lungo.<br>III. Ordine di facciata, dall’alto<br><b>Luna · Ore italiche · Ore e minuti · Calendario</b><br>IV. Un giro di chiave solo a trasmissione avviata.</div>',[['Riponi',shut]])
+}
+function file(){
+ if(state.plate)return talk('Sul fondo è rimasta l’impronta della lastra. E la polvere, tutelata dai Beni Culturali.')
+ let row=1,col=0
+ function paint(){$('#drawer').textContent=row+'  '+ 'ABCD'[col]}
+ panel('Cassettiera','<div class="parchment"><small>FILA　　 COLONNA</small><div id="drawer"></div></div>',[
+ ['Fila −',()=>{row=(row+6)%8+1;paint()}],['Fila +',()=>{row=row%8+1;paint()}],['Colonna',()=>{col=(col+1)%4;paint()}],['Apri',()=>{
+ if(row!==7||col!==1)return msg('Solo ricevute. Anche la polvere ha un numero di protocollo.')
+ if(!state.book)return msg('C’è un fermo di sicurezza. Sulla targhetta è inciso «Prestiti».')
+ shut();obtain('plate','Lastra 7B');chat([[ben,'Una lastra di vetro. Sul bordo c’è la grafia di Ada.'],[ben,'«Per la veduta della Rancia». E sotto la firma del nonno.'],[ben,'Mi aveva detto di non essere più tornato a Tolentino.']])
+ }]])
+ paint()
+}
+function ledger(){
+ panel('Registro dei prestiti · 1994','<div class="parchment">7A　Veduta della Rancia<br>7B　Ada · Lastra per sovrapposizione<br>Ritirata da　A. Promessamesi<br>Restituita da　<span style="background:#4b3027">cancellato</span><br><br><i>Per liberare il cassetto premere il sigillo.</i></div>',[[state.book?'Sigillo già premuto':'Premi il sigillo',()=>{state.book=true;save();shut();talk('Un clic. Il primo documento che si sblocca senza fare la fila.')} ]])
+}
+function cog(cx,cy,r,angle){
+ g.save();g.translate(cx,cy);g.rotate(angle)
+ g.beginPath()
+ for(let j=0;j<64;j++){let a=P*j/64,b=j%4<2?r:r*.85;g.lineTo(b*cos(a),b*sin(a))}
+ g.fillStyle=grad(-r,-r,r,r,['#ffe3a2','#95512a','#ffc264','#54311f']);g.strokeStyle='#321e19';g.lineWidth=2;g.fill();g.stroke()
+ for(let i=0;i<6;i++){g.rotate(P/6);g.beginPath();g.arc(.53*r,0,r*.194,0,P);g.fillStyle='#322129';g.fill();g.stroke()}
+ g.beginPath();g.arc(0,0,r*.23,0,P);g.fillStyle='#ffcb6e';g.fill();g.stroke();g.restore()
+}
+function gears(){
+ if(state.drive)return talk('Le ruote girano. E il Comune non ha neanche dovuto istituire una commissione.')
+ if(!state.crank)return talk('Un foro quadrato, proprio in mezzo al mozzo. Il mio dito è del modello sbagliato.')
+ function paint(){
+ let ctx=g;g=$('#gears').getContext('2d');fill('#181820',0,0,500,174)
+ for(let y of [42,88,133])fill('#f5deaa',245,y-5,10,10)
+ cog(128,88,66,0);cog(372,88,66,0);cog(250,[42,88,133][state.gear],66,.2);g=ctx
+ }
+ panel('Trasmissione','<canvas id=gears width=500 height=174></canvas>',[['Sposta il perno',()=>{state.gear=(state.gear+1)%3;paint();save()}],['Gira la manovella',()=>{
+ if(state.gear!==1)return msg('La ruota slitta. I denti sfiorano appena le altre due.')
+ shut();obtain('drive','Trasmissione in moto');talk('Questo rumore mi piace. È il rumore di un problema che passa al piano di sopra.')
+ }]])
+ paint()
+}
+function balance(){
+ if(state.balanced)return talk('In perfetto equilibrio. Non lo diciamo al sindaco.')
+ let w=state.weights
+ function paint(){
+ let err=2*w[0]+w[1]-w[2]
+ $('#lever').style.transform='rotate('+clamp(-err*4,-12,12)+'deg)'
+ $('#loads').textContent='Corto × 2　 '+w[0]+' kg　 +　 Lungo　 '+w[1]+' kg'
+ }
+ panel('Contrappeso','<div class="parchment"><div id="lever">⚓ ━━━━━ ▲ ━━━━━ 5 kg</div><div id="loads"></div></div>',[['Corto',()=>{w[0]=w[0]%3+1;paint();save()}],['Lungo',()=>{w[1]=w[1]%2+1;paint();save()}],['Libera il freno',()=>{
+ if(w[0]*2+w[1]!==5)return msg('Il bilanciere si inclina. Il freno torna in sede.')
+ shut();obtain('balanced','Contrappeso in equilibrio')
+ }]])
+ w[2]=5;paint()
+}
+function dials(){
+ if(state.sync)return talk('Se ora faccio tardi la colpa è ufficialmente mia.')
+ let names=['Calendario','Luna','Ore e minuti','Ore italiche'],w=state.wheels
+ function paint(){[...$('#finder footer').children].slice(0,4).forEach((b,i)=>b.textContent=(i+1)+' · '+names[w[i]])}
+ panel('Rinvii della facciata','<div class="parchment">Selettori dal più alto al più basso</div>',[...[0,1,2,3].map(i=>['',()=>{w[i]=(w[i]+1)%4;paint();save()}]),['Innestare',()=>{
+ if(w.join('')!=='1320')return msg('Gli assi non combaciano. La frizione si sgancia.')
+ shut();obtain('sync','Quadranti sincronizzati')
+ }],['Schema',blueprint]])
+ paint()
+}
+function lens(){
+ if(!state.plate)return talk('Sul tubo c’è una guida sottile. Sembra fatta per un vetrino.')
+ if(state.seen)return talk('Nel riflesso del vetro un uomo tiene il cappello. Dietro di lui ci sono due ombre.')
+ let slide=0
+ function paint(){
+ const b=$('#glass');b.style.backgroundPosition='82% 55%';$('#negative').style.transform='translateX('+slide*13+'px)'
+ }
+ panel('Cannocchiale  ·  Lastra 7B','<div id=glass><div id=negative></div></div>',[['‹',()=>{slide=max(-5,slide-1);paint()}],['Sovrapponi',()=>{
+ if(slide!==-2)return msg('Il profilo dei tetti si sdoppia.')
+ shut();state.seen=true;save()
+ chat([[ben,'La veduta di Ada combacia. Ma nel vetro della corriera…'],[ben,'Nonno. Lo riconosco da come tiene il cappello.'],[ben,'Una persona sola. Due ombre.'],[ben,'Sul bordo ha inciso una campana. Con tredici tacche.']])
+ }],['›',()=>{slide=min(5,slide+1);paint()}]])
+ paint()
+}
+function strike(){
+ if(!state.seen)return talk('Una campana in pieno centro. Forse prima di tirare è il caso di avere un’ottima ragione.')
+ if(state.end)return talk('Tredici. Ho ricontato. E adesso lassù non c’è più nessuno.')
+ rings=13;nextRing=t;stop();move(x);hideDiscovery()
+}
+function chime(){
+ if(!soundOn||!ac)return
+ for(let [hz,vol] of [[359,.09],[716,.04],[856,.023],[1453,.012]]){
+ let a=ac.currentTime,o=ac.createOscillator(),v=ac.createGain()
+ o.frequency.value=hz;v.gain.setValueAtTime(vol,a);v.gain.exponentialRampToValueAtTime(.0001,a+2.6);o.connect(v);v.connect(ac.destination);o.start();o.stop(a+2.65)
+ }
+}
+function ending(){
+ state.end=true;save()
+ const voice={stop:0,u:867,y:375}
+ chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.']],()=>choices([
+ ['Riascolta il nastro',()=>chat([[ben,'C’è una voce sotto quella di Ada. Prima non c’era.'],[voice,'Una città perfetta non ha bisogno di testimoni.'],[ben,'Bene. Allora sono qui in qualità di turista.']],()=>note('Fine della torre · La seconda ombra'))],
+ ['Torna in piazza',exit]]))
+}
+function goTo(n,fn){const item=items.find(i=>i.n===n);move(item.x,()=>faceItem(item,fn))}
+function outside(){
+ const obj=(n,a,b,w,h,pos,act)=>({n,v:[a,b,w,h],x:pos/143,actions:act})
+ const stair=(n,u,r,s)=>obj(n,u,430,92,137,u<500?232:1510,[use('Passa',()=>enterRoom(r,s)),look(()=>talk('Le scale. Sempre lì quando hai bisogno di un ascensore.'))])
+ if(state.room===1)return [
+ stair('Scala inferiore',100,0,32),
+ obj('Registro',623,409,110,58,495,[look(ledger),use('Leggi',ledger)]),
+ obj('Cassettiera',956,316,147,171,800,[look(()=>talk('Otto file. Quattro colonne. O trentadue ottime ragioni per non perdere il cartellino.')),use('Apri',file)]),
+ obj('Disegno tecnico',1300,230,146,101,1150,[look(()=>{obtain('plan','Schema nel taccuino');blueprint()}),use('Copia',()=>obtain('plan','Schema nel taccuino'))]),
+ obj('Banco degli attrezzi',1320,427,157,60,1170,[look(()=>talk(state.crank?'L’impronta della manovella nella polvere.':'Una manovella con l’innesto quadrato.')),use('Prendi',()=>state.crank?talk('Ce l’ho già.'):obtain('crank','Manovella'))]),
+ obj('Scala superiore',1630,406,90,182,1515,[look(()=>talk('Sento un tic. Il tac deve essere in pausa.')),use('Sali',()=>{
+ if(!state.crank||!state.plan)return talk('Una targa sul cancello. «Portare la manovella e una copia della tavola IV».')
+ enterRoom(2,0)
+ })])]
+ return [
+ obj('Botola',194,630,142,54,332,[use('Scendi',()=>enterRoom(2,32)),look(()=>talk('Dal basso sembrava meno alta.'))]),
+ obj('Campana',861,211,144,167,726,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
+ obj('Corda',1028,419,39,158,917,[use('Tira',strike),look(()=>talk('Un solo nodo, all’altezza della mia spalla.'))]),
+ obj('Cannocchiale',1592,490,88,126,1440,[look(()=>talk('In fondo alle colline, la Rancia. Nonno la disegnava sempre troppo grande.')),use('Usa',lens)]),
+ obj('Tetti di Tolentino',325,402,161,96,450,[look(()=>talk('Da qui le case sembrano tutte intere. Basta scendere per capire cosa manca.')),use('Ascolta',()=>talk('Uno scooter. Un cane. Qualcuno che gli dice di smettere. Non so a quale dei due.'))])]
+}
+function gate(){
+ if(state.open)return enterRoom(3)
+ if(!state.sync)return talk('Il chiavistello è ancora sotto tensione.')
+ state.open=true;save();cue(280);note('Botola aperta');talk('La chiave gira. Ora anche la botola è dalla mia parte.')
+}
+function machine(i){
+ if(!i)return state.room?enterRoom(1,0,true):exit()
+ if(state.room===0)return enterRoom(1)
+ if(i===2&&!state.drive||i===3&&!state.balanced)return talk('Non arriva movimento dall’asse di sotto.')
+ ;[null,gears,balance,dials,gate][i]()
+}
+function stationName(i){
+ return !i?(state.room?'Archivio':'Piazza'):state.room===0?'Archivio':['','Trasmissione','Contrappeso','Quadranti','Botola'][i]
+}
+function fixtures(pos){
+ const list=state.room===0?[0,4]:[0,1,2,3,4]
+ toolsAt=[]
+ for(let i of list){
+  let a=(stops[i]+.5-pos)*A
+  if(Math.abs(a)>1.43)continue
+  let u=640+248*sin(a),v=224-28*a/A
+  g.save();g.translate(u,v);g.scale(cos(a),1);g.globalAlpha=clamp((1.43-Math.abs(a))*3)
+  g.shadowColor='#220b0d';g.shadowBlur=10
+  fill('#281822',-94,-62,188,128);g.shadowBlur=0
+  g.strokeStyle='#dca15b';g.lineWidth=3;g.strokeRect(-91,-59,182,122)
+  if(i===0||i===4){
+   fill(grad(-85,0,85,0,['#442219','#97512d','#592c21']),-86,-54,172,112)
+   for(let j=-80;j<85;j+=22)fill('#321a19',j,-54,2,112)
+   g.font='bold 19px Georgia';g.textAlign='center';g.fillStyle='#ffdf95';g.fillText(stationName(i).toUpperCase(),0,-5)
+   g.font='26px Georgia';g.fillText(i?'→':'←',0,33)
+  }else if(i===2){
+   for(let j of [-1,1]){let y=state.balanced?10:12*j;line('#deb673',3,[j*36,-58],[j*36,y]);fill('#b77540',j*36-16,y,32,34)}
+  }else if(i===3){
+   for(let j=0;j<4;j++)cog(-60+j*40,0,22,state.sync?t*(j%2?1:-1):0)
+  }else{cog(-32,0,49,state.drive?t:0);cog(43,-8,34,state.drive?-1.5*t:0)}
+  g.restore()
+  if(Math.abs(a)<1.17)toolsAt.push({n:stationName(i),x:0,v:[u*vw/1280,v*724/720,90*cos(a),64],actions:[look(()=>talk(['La strada da cui sono arrivato.','Qui si trasmette il moto da una ruota all’altra.','Un bilanciere e un fermo.','Quattro assi, uno per quadrante.','Una serratura, finalmente qualcosa di familiare.'][i])),use(!i?'Scendi':i===4?(state.room===0||state.open?'Sali':'Apri'):'Usa',()=>{dest=stops[i];pending=i})]})
+ }
+}
+let pending=-1
+function travel(n){
+ if(modal||rings)return
+ move(x);pending=-1
+ let up=n>.5
+ let route=state.room?stops:[0,32]
+ dest=up?route.find(k=>k>q+.04)??32:[...route].reverse().find(k=>k<q-.04)??0
+ if(dest===q&&(q===0||q===32))machine(q?4:0)
+}
+function enterRoom(id,step=0,right=false){
+ stop();move(x);closeTalk();setTargets(false);turn=null;pending=-1
+ state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
+ catWidth=rooms[id]?rooms[id].width*724/rooms[id].height:vw
+ x=target=(right?1500:336)/143;dir=right?-1:1
+ if(right)scrollXbar=catWidth-vw
+ items=stairs()?[]:outside();labels.replaceChildren();lastLayout='';arrival=t
+ canvas.ariaLabel=titles[id];document.title='Ben Detto · '+titles[id]
+ note(titles[id])
+ $('#climb').hidden=!stairs()
+ if(stairs()&&step===0)talk(id===0?'Nonno diceva che per salire bastava mettere un piede davanti all’altro. Ometteva il numero di volte.':'Sento le ruote che provano a partire.')
+}
+function notebookTower(){
+ stop();move(x)
+ const hint=state.end?'La seconda ombra parlava con la voce del nonno.':state.room===0?'Clicca a destra per salire, a sinistra per scendere.':!state.book?'Leggi il registro sul tavolo e prova il sigillo.':!state.plate?'Il codice sul bordo della foto indica fila e colonna.':!state.crank?'Controlla il banco degli attrezzi.':!state.plan?'Copia il disegno sopra il banco.':!state.drive?'Alla trasmissione porta il perno centrale alla stessa altezza degli altri due.':!state.balanced?'Servono due chili sul corto e uno sul lungo.':!state.sync?'Leggi lo schema e imposta i quattro rinvii nello stesso ordine.':!state.open?'La chiave del sindaco apre anche la botola.':!state.seen?'Usa la lastra nel cannocchiale. Spostala finché i tetti combaciano.':'Tira la corda.'
+ menu(ben,state.end?'Tredici rintocchi. E la voce di nonno.':state.plate?'Il nonno ha firmato la lastra.':'Cerco il negativo 7B di Ada.',[
+ ...(state.plan?[['Rileggi lo schema',blueprint]]:[]),['Chiedi un indizio',()=>talk(hint)],['Torna in piazza',exit],bye])
+}
+let lastStep=-1
+function frame(dt){
+ if(modal||!wheel.hidden||showTargets)dt=0
+ if(stairs()){
+ let was=q,d=dest-q
+ if(Math.abs(d)>.0001&&dt){
+ descending=d<0;vel=min(vel+dt*13,3.8,Math.sqrt(Math.abs(d)*22));q+=Math.sign(d)*min(Math.abs(d),vel*dt)
+ if(floor(q)!==lastStep){lastStep=floor(q);cue(115)}
+ }
+ if(Math.abs(dest-q)<.0001){
+ q=dest;vel=0
+ if(state.step!==q){state.step=q;save()}
+ if(pending>=0){let a=pending;pending=-1;machine(a);if(!stairs())return}
+ }
+ render(q+.5,vel/3.8,t,descending)
+ items=toolsAt
+ if(q!==was)lastLayout=''
+ $('#climb span').textContent=state.room?'Scala II  ·  '+Math.round(q)+' / 32':'Scala I  ·  '+Math.round(q)+' / 32'
+ }else{
+ animate(dt);if(stairs())return
+ const u=x*143
+ scrollXbar+=(clamp(u-vw*.47,0,catWidth-vw)-scrollXbar)*(1-Math.exp(-dt*6))
+ g.save();g.scale(canvas.width/vw,canvas.height/724);g.translate(-scrollXbar,0)
+ g.drawImage(rooms[state.room],0,0,catWidth,724)
+ if($('#ambient').checked){
+ for(let j=0;j<68;j++){g.fillStyle='rgba(255,244,198,'+(.35+.25*sin(j+t*2))+')';g.fillRect((j*71+11*t)%catWidth,145+j*61%481+9*sin(j+t),2,2)}
+ if(state.room===1)for(let a of [211,516,1483])glow(a,a===516?364:147,95+sin(t*12)*4,'#ffb63458')
+ }
+ if(rings&&t>=nextRing){
+ chime();rings--;nextRing=t+(rings===1?2.1:.84)
+ if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
+ }
+ shadow(u+25,657,85,7,.54);shadow(u,657,42,6,.72)
+ g.save();g.translate(u,657);g.scale(.83,.83);drawBen(0,0);g.restore()
+ if(rings||state.room===3&&state.end){
+ let dim=rings?(13-rings)*.042:.34
+ fill('rgba(17,9,40,'+dim+')',0,0,catWidth,724)
+ if(rings)glow(865,283,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
+ if(state.end){g.save();g.translate(2*u+90,0);g.scale(-1,1);g.globalAlpha=.65;g.filter='brightness(0)';g.translate(u,657);g.transform(.7,.04,.4,.43,0,0);drawBen(0,0);g.restore()}
+ }
+ g.restore();streetSound()
+ }
+ tapeTick()
+ if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
+ else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:867,stairs()?314:who===ben?426:351))
+ if(!wheel.hidden)positionWheel()
+}
+async function init(){
+ avenue=true;entering=false;$('#closeup').hidden=true
+ $('main').classList.add('viale')
+ stage.style.backgroundImage='none';$('#tip').hidden=true
+ const climb=document.createElement('div');climb.id='climb';climb.innerHTML='<button aria-label="Scendi">←</button><span></span><button aria-label="Sali">→</button>';$('main').append(climb)
+ climb.firstChild.onclick=()=>travel(.1);climb.lastChild.onclick=()=>travel(.9)
+ $('#noteBook').hidden=false;$('#noteBook').onclick=notebookTower
+ $('#photo').onclick=()=>{move(x);talk('7B. Il segno è sul bordo della fotografia.')}
+ $('#flyer').onclick=()=>{move(x);talk('La locandina della mostra. Una data, due fori e una quantità imbarazzante di domande.')}
+ $('#tape').onclick=()=>{stop();menuTape()}
+ inventory()
+ await Promise.all([stairReady,ready,rooms[1].decode(),rooms[3].decode()])
+ canvas.width=1280;canvas.height=720
+ if(atlasReady)paintMap()
+ enterRoom(state.room,state.step)
+ requestAnimationFrame(tick)
+}
+init().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Ricarica la torre.';$('#tip').style.animation='none'})
+return {frame,stairs,travel,stop,blocked:()=>!!rings}
+})():null

@@ -8,9 +8,19 @@ function collectSquare(k){
 function mayorTalk(){
  const response=(q,a)=>()=>chat([[ben,q],[mayor,a],[seated,'Sarà pure dritta. Da qui vedo solo li gerani.'],[mayor,'Quattro centimetri. Basta alzare la seduta di quattro centimetri.'],[mayor,'Vera, questa non la mettere. Prima vediamo se funziona.']],()=>keepCat({inspected:true}))
  menu(mayor,'Se è un reclamo, me lo dica ora che c’è la telecamera. Dopo dovrei farla richiamare.',[
+ ...(evidence.negative?[['Chi ha ritirato le foto della mostra?',towerKey]]:[]),
  ['Se mi siedo facciamo un comizio?',response('Se mi siedo facciamo un comizio?','No. Sotto le quattro persone è un sopralluogo.')],
  ['Chi ha deciso che la panca stava storta?',response('Chi ha deciso che la panca stava storta?','Io. Prima pendeva a sinistra. A destra ce stavo io, per compensà.')],
  ['Mia zia ha inciso uno spot per la radio.',()=>chat([[mayor,'Ha provato il nuovo archivio? Ci trova perfino chi non si ricorda di esserci stato.'],[ben,'Speravo di trovare qualcuno che si ricordasse di lei.']])],bye])
+}
+function towerKey(){
+ if(evidence.keyTower)return say(mayor,'La chiave ce l’hai tu. Ho già fatto cambiare due volte la serratura, tienila stretta.')
+ chat([[ben,'Cerco una fotografia. Sul bordo c’è scritto 7B.'],[mayor,'Sette B? L’orologiaio usava quelle buste per le lastre di vetro.'],[ben,'La signora della mostra si chiama Ada.'],[mayor,'Lo so come si chiama.'],[ben,'Ho detto «si chiama». Lei è il primo che non mi corregge.'],[mayor,'Rimane il suo registro, nella torre. Il Comune voleva buttarlo.'],[ben,'E lei?'],[mayor,'Io sono il Comune. Ho votato contro.']],()=>choices([
+ ['Posso consultarlo?',()=>chat([[mayor,'Prendi la chiave. Se trovi il nome di Ada, leggimi anche quello sotto.'],[ben,'Perché?'],[mayor,'Perché ieri c’era il mio.']],()=>{
+ remember('keyTower');collectSquare('Chiave della torre')
+ $('#discoveryTitle').textContent='Accesso sbloccato · Piazza';$('#discoveryName').textContent='Torre degli orologi';$('#discovery').hidden=false
+ clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,4400)
+ })],bye]))
 }
 function ginoSquare(){
  if(folio.printSeen)return chat([[ben,'Gino, ma lei non stava al Gaia?'],[seated,'C’ho il cambio alle cinque.'],[ben,'Chi la sostituisce?'],[seated,'Una sedia vuota. Fino a oggi, manco un reclamo.']])
@@ -88,7 +98,7 @@ function squareItems(){
  {n:'Promessamesi',x:763/143,v:[936,512,44,87],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
  {n:'Gino',x:1145/143,v:[1019,512,38,86],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
  {n:'Vera',x:1220/143,v:[1380,514,55,98],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
- {n:'Torre degli orologi',x:576/143,v:[730,230,54,190],actions:[look(()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)),['map','Mappa',()=>mapOpen(true)]]},
+ {n:'Torre degli orologi',x:576/143,v:[730,230,54,190],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=31&luogo=torre'+carry]]:[]),look(()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)),['map','Mappa',()=>mapOpen(true)]]}},
  {n:'Cartello dei lavori',x:456/143,v:[305,539,76,71],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
  ]
 }

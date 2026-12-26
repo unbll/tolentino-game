@@ -24,7 +24,7 @@ let x=7.16,target=x,dir=1,turn=null,action=null,t=0,last=0,phase=0,speed=0,enter
 const threshold=1353,leftJamb=92,rightJamb=1584
 let crossing=false, avenue=false
 function cross(fn){
- if(crossing)return
+ if(crossing||tower&&Tower.blocked())return
  const right=fn===depart
  move(x)
  target=(!hall?threshold+85:right?rightJamb+125:leftJamb-125)/143
@@ -255,6 +255,7 @@ function saveStation(){
 const rightWay=()=>evidence.sites&&evidence.poster&&evidence.spot
 const cathedral=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='catervo'
 const piazza=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='piazza'
+const tower=!!(evidence.negative&&evidence.keyTower&&rightWay()&&new URLSearchParams(location.search).get('luogo')==='torre')
 function pocketNote(){
  bagOpen(false)
  say(ben,'Mostra della radio. Catalogo a San Catervo e pianta in Piazza della Libertà.',6);evidence.sites=true;saveStation()
@@ -286,8 +287,8 @@ function tapeTick(){
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(avenue&&i===0){location.href='./?v=30'+carry;return}
- if(!i||avenue&&i===(piazza?3:cathedral?2:1)){mapOpen(false);return}
+ if(avenue&&i===0){location.href='./?v=31'+carry;return}
+ if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
  info.innerHTML='<b>'+n+'</b><br>'+desc
@@ -302,11 +303,16 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===2){location.href='./?v=30&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=30&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=30&luogo=piazza'+carry
+  if(i===2){location.href='./?v=31&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=31&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=31&luogo=piazza'+carry
  }
  info.append(go)
+ if(i===3&&evidence.keyTower&&!tower){
+  const climb=document.createElement('button');climb.textContent='Entra nella torre →'
+  climb.onclick=()=>location.href='./?v=31&luogo=torre'+carry
+  info.append(climb)
+ }
 }
 $('#flyer').onclick=()=>{move(x,pocketNote)}
 $('#stop').onclick=endTape
@@ -326,15 +332,16 @@ function hit(px,py){
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it&&wheel.hidden&&!showTargets&&!nextLine&&$('#deck').hidden?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=avenue?clamp(q,128/143,(cathedral||piazza?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=avenue?clamp(q,128/143,(tower||cathedral||piazza?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
- if(crossing)return
+ if(crossing||tower&&Tower.blocked())return
  const [a,b]=coords(e),it=hit(a,b)
  if(!$('#deck').hidden){endTape();return}
  if(nextLine){advance();return}
  if(showTargets)setTargets(false)
  if(it){selectTarget(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
+ if(tower&&Tower.stairs()){Tower.travel(a/canvas.clientWidth);return}
  if(avenue){move(streetX(a)/143);return}
  const u=(a/canvas.clientWidth-panX)/scale
  if(!hall&&u*1672>hi*143){enter();return}
@@ -388,7 +395,7 @@ function bagOpen(on){
  $('#choices').hidden=on
 }
 function mapOpen(on){
- if(on)hideDiscovery()
+ if(on)hideDiscovery();if(tower&&on)Tower.stop()
  if(avenue&&on&&drone)drone.disconnect()
  bagOpen(false);$('#world').hidden=!on;$('#info').hidden=true
  $('main').classList.toggle('map',on);$('#mapKey').ariaLabel=$('#mapKey').title=on?'Chiudi mappa':'Mappa'
@@ -462,7 +469,7 @@ function layoutTargets(){
  })
 }
 function openWheel(item){
- if(avenue){target=x;speed=0;action=null}
+ if(avenue){target=x;speed=0;action=null;if(tower)Tower.stop()}
  choices();talkUntil=0;if(who)who.stop=t;
  let index=items.indexOf(item)
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
@@ -484,7 +491,7 @@ function openWheel(item){
   b.style.left=(50+50*cos(a*pi/180))+'%';b.style.top=(50+50*sin(a*pi/180))+'%'
   b.ariaLabel=name;b.innerHTML=glyph(icon)
   if($('#names').checked)b.dataset.label=icon==='speak'?'Parla':name
-  b.onclick=()=>{wheel.hidden=true;if(icon==='map')fn();else move(item.x,avenue?()=>faceItem(item,fn):fn)}
+  b.onclick=()=>{wheel.hidden=true;if(icon==='map'||tower&&Tower.stairs())fn();else move(item.x,avenue?()=>faceItem(item,fn):fn)}
   wheel.append(b)
  })
  cue(470)
@@ -498,7 +505,8 @@ function positionWheel(){
  wheel.style.top=clamp(b,d/2+max(58,canvas.clientWidth*.055),canvas.clientHeight-d/2-20)+'px'
 }
 window.onkeydown=e=>{
- if((cathedral||piazza)&&$('#finder')?.open)return
+ if((tower||cathedral||piazza)&&$('#finder')?.open)return
+ if(tower&&Tower.stairs()&&['ArrowLeft','ArrowRight'].includes(e.key)&&$('#world').hidden&&!nextLine&&$('#opts').hidden){Tower.travel(e.key==='ArrowRight'?.9:.1);return}
  if(avenue&&$('#finder')&&!$('#finder').hidden){if(e.key==='Escape')$('#finder').hidden=true;return}
  if(crossing||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
  if($('#world').hidden&&$('#opts').hidden&&!$('#choices').hidden){
@@ -612,7 +620,7 @@ function paintMap(){
  $('#places').replaceChildren()
  sites.forEach(([u,v,n,id,desc,s],i)=>{
   if(!visibleSite(i))return
-  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(piazza?3:cathedral?2:avenue?1:0)?' here':'')
+  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===((tower||piazza)?3:cathedral?2:avenue?1:0)?' here':'')
   b.style.left=X(u)/8.64+'%';b.style.top=Y(v)/4.86+'%'
   b.innerHTML='<i></i><span>'+n+'</span>'
   b.onclick=()=>{route(i,n,desc)}
@@ -662,12 +670,12 @@ function tick(ms){
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
- if(avenue){piazza?squareFrame(dt):cathedral?catFrame(dt):streetFrame(dt);layoutTargets();requestAnimationFrame(tick);return}
+ if(avenue){tower?Tower.frame(dt):piazza?squareFrame(dt):cathedral?catFrame(dt):streetFrame(dt);layoutTargets();requestAnimationFrame(tick);return}
  camera(dt);animate(dt);actors();tapeTick();layoutTargets()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
-const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar))requestAnimationFrame(tick)}).catch(()=>{
+const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
 })
