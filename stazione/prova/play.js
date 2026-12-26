@@ -18,8 +18,23 @@ const steps=[
  [73,387,349,769,207,.667],[450,387,645,769,540,.651],[816,387,957,769,888,.679],[1133,387,1366,769,1244,.67],
  [31,815,331,1015,184,.293],[403,815,699,1015,554,.293],[760,810,1053,1015,907,.293],[1132,805,1412,1015,1272,.293]
 ]
-const ben={stop:0},man={stop:0},lo=6.98,hi=9.27
+const ben={stop:0},man={stop:0},lo=6.98,hi=8.95
 let x=7.16,target=x,dir=1,turn=null,action=null,t=0,last=0,phase=0,speed=0,entering=true,zoom=0,closer=false,greet=0,talkUntil=0,who,clickTime=-1,awake=-5,spoken=0,arrived=-1,scale=1,panX=0,panY=0
+// Passage targets extend past the foreground jambs. Only door actions use them.
+const threshold=1353,leftJamb=92,rightJamb=1584
+let crossing=false
+function cross(fn){
+ if(crossing)return
+ const right=fn===depart
+ move(x)
+ target=(!hall?threshold+85:right?rightJamb+125:leftJamb-125)/143
+ crossing=true;clickTime=-1
+ action=()=>{
+  crossing=false
+  if(right){x=10.65;target=x;dir=-1;speed=0}
+  fn()
+ }
+}
 function animate(dt){
  let d=target-x,dist=abs(d),wanted=dist>.0001?Math.sign(d):action&&target===7.50?1:dir
  if(!turn&&wanted!==dir){turn={start:t,from:dir};speed=0}
@@ -28,7 +43,7 @@ function animate(dt){
   return
  }
  if(dist>.0001){
-  speed=min(speed+dt*10,hall?2.85:1.81,Math.sqrt(12*dist))
+  speed=min(speed+dt*10,hall?2.85:1.81,crossing?4:Math.sqrt(12*dist))
   let step=min(dist,speed*dt)
   phase+=step*143/(hall?366:236)
   x+=step*dir
@@ -57,12 +72,9 @@ function lip(x,y,side,age,k=1){
 }
 function actors(){
  g.clearRect(0,0,1672,941)
- let u=x*143,y=785,age=t-spoken
+ let u=x*143,y=hall?785:785-23*clamp((u-1190)/150),age=t-spoken
  if(!hall){
- shadow(1437,772,88,14,.7)
- if(stand.naturalWidth)g.drawImage(stand,1379,502,124,274)
- shadow(1239,718,82,16,.68);shadow(1267,731,54,10,.64)
- shadow(1265,668,46,9,.54)
+ shadow(1239,718,82,16,.68)
  let reaction=0
  if(who===man&&man.stop>t){
   if($('#say').textContent.startsWith('Ho chiesto')||$('#say').textContent.includes('navigatore'))reaction=age<.67?1:2
@@ -73,12 +85,19 @@ function actors(){
  if(reaction===2||reaction===3)lip(reaction===2?1232:1230,600,-1,age,.68)
  let da=t-awake
  let dogPose=da<.18?1:da<.4?2:da<2.1?3:da<2.5?2:da<3.2||t%10>9?1:0
- sprite(passi,8+dogPose,1264,734)
+ shadow(1237,752,55,10,.64)
+ shadow(1236,753,41,4,.86)
+ sprite(passi,8+dogPose,1236,754+[0,1,1,2][dogPose])
  }
- if(t-clickTime<.55&&abs(target-x)>.12){
+ if(!crossing&&t-clickTime<.55&&abs(target-x)>.12){
   g.strokeStyle='rgba(255,244,197,'+max(0,1-(t-clickTime)*2)+')';g.lineWidth=2;g.beginPath();g.ellipse(target*143,y,12+16*(t-clickTime),4,0,0,pi*2);g.stroke()
  }
- g.save();if(hall){g.translate(u,y);g.scale(1.55,1.55);g.translate(-u,-y)}
+ g.save()
+ g.beginPath()
+ if(hall)g.rect(leftJamb,0,rightJamb-leftJamb,941)
+ else g.rect(0,0,threshold,941)
+ g.clip()
+ if(hall){g.translate(u,y);g.scale(1.55,1.55);g.translate(-u,-y)}
  shadow(u-62,y-6,99,8,.35,.056);shadow(u,y,56,6,.49)
  let i=5,side=dir,sheet=gesti
  if(turn){
@@ -163,11 +182,10 @@ function photo(){
  },true]])
 }
 function reflection(){choices([['Guarda il riflesso',inspect,true]])}
-function inspect(){say(ben,'Un’altra insegna, al contrario. E quella voce alla TV… è Ada.',6);choices([['Guarda la TV',()=>move(9.08,television),true],['Entra in stazione',enter,true]])}
+function inspect(){say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6);choices([['Vai verso l’uscita',enter,true]])}
 const platform=[
  {v:[1247,625,61,73],n:'Parla con il pensionato',x:7.50,fn:converse},
- {v:[1262,715,51,25],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
- {v:[1440,636,67,156],n:'Radio 1994',x:9.08,fn:television},
+ {v:[1236,731,54,30],n:'Osserva il cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
  {v:[1046,344,172,49],n:'Leggi il cartello',x:7.29,fn:()=>say(ben,'Tolentino. Bene. Per ora coincide tutto col biglietto.')}
 ]
 let hall=false
@@ -186,7 +204,7 @@ const hallItems=[
 function changeSide(on){
  hall=on;items=hall?hallItems:platform
  bagOpen(false);choices();talkUntil=0;nextLine=null;greet=0;entering=false
- action=null;turn=null;speed=phase=0;x=on?.98:9.24;target=on?2.16:8.61;dir=on?1:-1;zoom=0;closer=false
+ action=null;turn=null;speed=phase=0;x=(on?leftJamb-115:threshold+75)/143;target=on?2.16:8.42;dir=on?1:-1;zoom=0;closer=false
  $('#closeup').hidden=on;$('#closeup').classList.remove('on');$('#closeup').setAttribute('aria-pressed','false');$('#closeup').title=$('#closeup').ariaLabel='Dettaglio'
  stage.style.backgroundImage=on?'url(passaggio.webp)':''
  ctx.clearRect(0,0,1672,941);g.clearRect(0,0,1672,941)
@@ -198,11 +216,11 @@ function depart(){
  mapOpen(true)
  if(!rightWay()&&!evidence.bar){
   $('#info').hidden=false
-  $('#info').innerHTML='<b>Da dove comincio?</b><br>Il pensionato può riconoscere la foto. Sulla banchina c’è anche la mostra della radio.<button id="backPlatform">Torna ai binari ←</button>'
-  $('#backPlatform').onclick=()=>{mapOpen(false);move(.98,()=>changeSide(false))}
+  $('#info').innerHTML='<b>Da dove comincio?</b><br>Forse il pensionato sulla banchina riconoscerà il posto nella foto.<button id="backPlatform">Torna ai binari ←</button>'
+  $('#backPlatform').onclick=()=>{mapOpen(false);cross(()=>changeSide(false))}
  }
 }
-function enter(){move(doorway.x,doorway.fn)}
+function enter(){cross(doorway.fn)}
 
 let items=platform
 let recording=null
@@ -217,22 +235,10 @@ function saveStation(){
  $('#tape').classList.toggle('saved',!!evidence.spot)
 }
 const rightWay=()=>evidence.poster&&evidence.spot
-const stand=new Image;stand.src='radio.webp'
-function poster(){
- say(ben,'«Radio Libera Tolentino. La mostra continua a San Catervo e in Piazza della Libertà.»',7)
- choices([['Prendi un volantino',()=>{evidence.poster=true;saveStation();pocketNote()},true],['Leggi la nota a margine',()=>{say(ben,'«Ingresso libero fino a esaurimento posti.» C’è una panca. Sono già in ansia.');choices([['Torna al manifesto',poster,true]])}]])
-}
 function pocketNote(){
- if(hall){bagOpen(false);say(ben,'San Catervo e Piazza della Libertà. L’uscita è a destra.');return}
  bagOpen(false)
- say(ben,rightWay()?'Ho la registrazione e le due tappe. Vediamo la mappa.':'San Catervo e la piazza. Prima voglio sentire quella voce alla TV.',6)
- choices(rightWay()?[['Entra in stazione',enter,true]]:[['Ascolta la TV',()=>move(9.08,television),true]])
+ say(ben,rightWay()?'San Catervo e Piazza della Libertà. Posso scegliere da dove cominciare.':'La mostra continua al Chinatown, in viale Benadduci.',6)
 }
-function television(){
- say(ben,'Tre programmi e nessun telecomando. È proprio il 1994.')
- choices([['Le autolinee · Registra',()=>startTape(false),true],['La cronaca sportiva',()=>tvAside('Salute! Uno starnuto in diretta. Voglio vedere se lo rifanno al rallentatore.')],['Il saluto delle autorità',()=>tvAside('«Sarò breve.» Il nastro finisce prima di lui.')]])
-}
-function tvAside(line){say(ben,line,6);choices([['Cambia programma',television,true]])}
 function clink(){
  if(!soundOn||!ac)return
  for(let delay of [0,.24])for(let f of [1920,3110,4470]){
@@ -256,10 +262,7 @@ function tapeTick(){
  if(elapsed>=2.76&&!recording.heard){recording.heard=true;clink()}
  if(elapsed<6)return
  let replay=recording.replay;recording=null
- if(replay){endTape();if(rightWay()&&!hall)choices([['Entra in stazione',enter,true]]);return}
- $('#deckHead').textContent='FIN DOVE REGISTRI?'
- $('#quote').textContent='«Non mi venire a cercare.»'
- choices([['Solo la frase di Ada',()=>{endTape();say(ben,'Le parole le conosco. Che cos’è quel rumore prima della corriera?',6);choices([['Registra di nuovo',()=>startTape(false),true]])}],['Includi la doppia tacca',()=>{endTape();evidence.spot=true;saveStation();say(ben,'Una tazzina sul piattino. Nonno riavvolgeva il nastro proprio qui.',7);choices([[rightWay()?'Entra in stazione':'Cerca le tappe sul manifesto',()=>rightWay()?enter():move(9.08,poster),true],['Riascolta',()=>startTape(true),true]])}],['Riascolta',()=>startTape(false),true]])
+ endTape()
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
@@ -273,7 +276,7 @@ function route(i,n,desc){
  }
  if(x<10.64){
   let walk=document.createElement('button');walk.textContent='Vai all’uscita →'
-  walk.onclick=()=>{mapOpen(false);move(10.65,depart)};info.append(walk);return
+  walk.onclick=()=>{mapOpen(false);cross(depart)};info.append(walk);return
  }
  let go=document.createElement('button')
  go.textContent='Prosegui nel capitolo narrativo →'
@@ -288,7 +291,7 @@ $('#stop').onclick=endTape
 
 function hit(px,py){
  const U=(px/canvas.clientWidth-panX)/scale*1672,V=(py/canvas.clientHeight-panY)/scale*941
- if(!hall&&U>=1304&&U<=1387&&V>=312&&V<=777)return doorway
+ if(!hall&&U>=1304&&U<=1408&&V>=312&&V<=792)return doorway
  if(hall&&V>=141&&V<=836){if(U<334)return hallItems[0];if(U>1340)return hallItems[1]}
  let best,score=1
  for(const it of items){
@@ -300,14 +303,16 @@ function hit(px,py){
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it?.direct?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
+ if(crossing)return
  const [a,b]=coords(e),it=hit(a,b)
  if(!$('#deck').hidden){endTape();return}
  if(nextLine){advance();return}
- if(it){if(it.direct)move(it.x,it.fn);else openWheel(it);return}
+ if(it){if(it.direct)cross(it.fn);else openWheel(it);return}
  if(!wheel.hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')){bagOpen(false);return}
  const u=(a/canvas.clientWidth-panX)/scale
+ if(!hall&&u*1672>hi*143){enter();return}
  move(u*1672/143)
  if(!hall&&u<.5&&x===lo) say(ben,'Ho appena fatto otto ore di volo. Fammi almeno uscire dalla stazione.',3)
 }
@@ -347,6 +352,7 @@ $('#sound').onclick=()=>{soundOn=!soundOn;soundIcon()}
 $('#options').onclick=()=>{$('#wheel').hidden=true;$('#opts').hidden=!$('#opts').hidden}
 $('#large').onchange=e=>$('main').classList.toggle('larger',e.target.checked)
 $('#ambient').onchange=()=>ctx.clearRect(0,0,1672,941)
+document.addEventListener('click',e=>{if(crossing&&e.target.closest('button'))e.stopPropagation()},true)
 document.addEventListener('click',e=>{if(e.target.closest('button'))cue()})
 function bagOpen(on){
  if(on&&!$("#deck").hidden)endTape()
@@ -365,7 +371,7 @@ $('#mapKey').onclick=()=>mapOpen($('#world').hidden)
 $('#world aside').onclick=()=>mapOpen(false)
 $('#bag').onclick=()=>bagOpen(!$('#pouch').classList.contains('open'))
 $('#photo').onclick=()=>hall?move(x,()=>say(ben,'Sul vetro si legge una sigla al contrario. Il 24, invece, è dritto.')):move(7.5,photo)
-$('#tape').onclick=()=>evidence.spot?startTape(true):hall?move(x,()=>say(ben,'Il televisore è dall’altra parte. Torno al binario.')):move(9.08,()=>startTape(false))
+$('#tape').onclick=()=>evidence.spot?startTape(true):move(x,()=>say(ben,'Per ora ho registrato il treno che riparte. Il mio primo addio in stereo.'))
 const wheel=$('#wheel')
 function openWheel(item){
  choices();talkUntil=0;if(who)who.stop=t;
@@ -376,7 +382,6 @@ function openWheel(item){
  let list=hall?[['see',item.n,item.fn]]:[
  [['speak','Parla',converse],['see','Guarda',()=>say(ben,'Scommetto che sa già di chi sono figlio.')],['picture','Mostra foto',photo]],
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
- [['volume','Programmi',television],['picture','Volantino',poster],['record','Registra',()=>startTape(false)]],
  [['see','Leggi',item.fn],['map','Mappa',()=>mapOpen(true)]]
  ][index]
  wheel.hidden=false;positionWheel()
@@ -398,7 +403,7 @@ function positionWheel(){
  wheel.style.top=clamp(b,d/2+18,canvas.clientHeight-d/2-18)+'px'
 }
 window.onkeydown=e=>{
- if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+ if(crossing||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
  if($('#world').hidden&&$('#opts').hidden&&!$('#choices').hidden){
   if(e.code==='Space'&&nextLine){e.preventDefault();advance();return}
   if(/^[1-9]$/.test(e.key))$('#choices').children[Number(e.key)-1]?.click()
@@ -563,6 +568,6 @@ function tick(ms){
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
-const ready=Promise.all([gesti.decode(),passi.decode(),stand.decode()]).then(()=>requestAnimationFrame(tick)).catch(()=>{
+const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>requestAnimationFrame(tick)).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
 })
