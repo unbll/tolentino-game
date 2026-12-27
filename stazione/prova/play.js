@@ -74,6 +74,7 @@ function lip(x,y,side,age,k=1){
 function actors(){
  g.clearRect(0,0,1672,941)
  let u=x*143,y=hall?785:785-23*clamp((u-1190)/150),age=t-spoken
+ if(hall)departureBoards()
  Luce.scenery()
  if(!hall){
  shadow(1239,718,82,16,.68)
@@ -211,7 +212,8 @@ const hallItems=[
  {v:[839,354,56,56],n:'Orologio',x:5,fn:()=>say(ben,'Le quattro e dieci. In Canada è ancora stamattina. Ho tempo per sbagliare due volte.')},
  {v:[839,519,48,57],n:'Convalidatrice',x:5.1,fn:()=>say(ben,'Il biglietto è valido. Per il cognome devo ancora chiedere in giro.')},
  {v:[1080,519,197,164],n:'Info point',x:5.54,fn:browseRack,actions:[['see','Osserva',()=>browseRack(true)],['picture','Sfoglia',browseRack]]},
- ...[612].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. Io ho appena disfatto il jet lag.')})),
+ {v:[611,434,125,70],n:'Treni',x:5.48,fn:()=>say(ben,'Il treno ha cinque minuti di ritardo. Lo schermo è in perfetto orario.',5)},
+ {v:[418,456,48,62],n:'Autobus',x:4.08,fn:()=>chat([[ben,'Ho chiesto a Google a che ora passa il pullman.'],[ben,'Mi ha dato le indicazioni per arrivare a questo foglietto.']])},
  ...[598].map(u=>({v:[u,613,180,69],n:'Sedili',x:u/143,fn:()=>say(ben,'Otto ore seduto. Se mi piego ancora, mi imbarcano come bagaglio a mano.')}))
 ]
 function changeSide(on){
@@ -233,7 +235,7 @@ function enter(){cross(doorway.fn)}
 
 let items=platform
 let recording=null
-const slot=new URLSearchParams(location.search).get('prova'),trial=['27','36','40'].includes(slot)
+const slot=new URLSearchParams(location.search).get('prova'),trial=['27','36','40','42'].includes(slot)
 const slotSuffix=trial?'.prova'+slot:'',carry=trial?'&prova='+slot:''
 const landing='ben.banchina.22'+slotSuffix,chapterKey='ben.forestiero.12a'+slotSuffix
 let evidence={}
@@ -297,7 +299,7 @@ function tapeTick(){
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=41'+carry;return}
+ if(avenue&&i===0){location.href='./?v=42'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -305,15 +307,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=41&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=41&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=41&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=41&luogo=piazza'+carry
+  if(i===4){location.href='./?v=42&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=42&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=42&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=42&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=41&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=42&luogo=torre'+carry
   info.append(climb)
  }
 }

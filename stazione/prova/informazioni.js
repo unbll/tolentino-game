@@ -25,8 +25,8 @@ function browseRack(observe=false){
  #rack article strong{font:bold 1.13em/1.1 Georgia;margin:4% 0 6%}
  #rack article canvas{width:100%;height:50%;object-fit:cover;border:1px solid #ffe8ac}
  #rack article button strong{white-space:nowrap}
- #rack article button.pick canvas{height:34%}
- #rack .pick em{display:block;color:white;background:#154843;border-radius:4px;padding:.26em .4em;margin-top:3%;font:700 .82em system-ui}
+ #rack footer span{color:#ffe7b0;line-height:1.26}
+ #rack footer span:before{content:'Ben';display:block;font:700 .75em system-ui;text-transform:uppercase;letter-spacing:.14em;color:#e5b16b;margin-bottom:.18em}
 
  #rack footer{display:grid;grid-template-columns:1fr auto;gap:3%;align-items:center;padding:1.8% 3%;min-height:4.1em}
  #rack footer button{font:600 .85em system-ui;border:1px solid #c89759;padding:.5em .8em;border-radius:2em}
@@ -35,6 +35,9 @@ function browseRack(observe=false){
  <footer><span role="status"></span><button>Riordina</button></footer>`
  $('main').append(rack)
  const msg=rack.querySelector('span')
+ const intro='I dépliant sono tutti mescolati. Chissà se sotto c’è qualcosa di utile…'
+ const found='Un momento… Queste sembrano strade. Fammi vedere meglio.'
+ let discarded=0
  const night=document.createElement('button')
  night.className='night'
  night.ariaLabel='Nightlife e divertimento'
@@ -51,9 +54,9 @@ function browseRack(observe=false){
    night.querySelector('svg').animate([{rotate:'0deg'},{rotate:'7deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:540})
  }
  const piles=[
-  [['A tavola','Le sagre',925,526,'La sagra della lenticchia è stata rinviata. Mancava il secondo.'],['Specialità','Vincisgrassi',970,534,'«Digeribilità garantita». L’asterisco rimanda a un altro opuscolo.']],
-  [['In viaggio','Autolinee',1169,451,'«Orario provvisorio». È in vigore da quando è nato mio padre.'],['Comune','Deviazioni',1027,532,'Per raggiungere il centro seguire le indicazioni per il centro.'],['Centro storico','Tolentino',0,0,'']],
-  [['Weekend','Due notti',1084,532,'La seconda notte è gratis. La prima, a giudicare dal prezzo, comprende l’acquisto del palazzo.'],['In collina','Agriturismi',964,454,'«A un passo dalla stazione». In basso c’è la foto di un cavallo.']]
+  [['A tavola','Le sagre',925,526,'Questo no. Ho già mangiato.'],['Specialità','Vincisgrassi',970,534,'Questo neanche. Però adesso ho fame.']],
+  [['In viaggio','Autolinee',1169,451,'Questo no. È un abbonamento scaduto.'],['Comune','Deviazioni',1027,532,'Questo neanche… Aspetta, sotto c’è un foglio piegato.'],['Centro storico','Tolentino',0,0,'']],
+  [['Weekend','Due notti',1084,532,'Questo è per gli over 80. Mi mancano due coincidenze e ci sono.'],['In collina','Agriturismi',964,454,'«A un passo dalla stazione». C’è la foto di un cavallo.']]
  ]
  const front=evidence.piles??=[0,0,0]
  function take(){
@@ -61,7 +64,7 @@ function browseRack(observe=false){
   if(evidence.cartina)return say(ben,'Ne ho già una. Con due rischio di perdermi in stereofonia.',5)
   evidence.cartina=true;saveStation()
   if(!evidence.bar)stationAlert('Oggetto raccolto','Cartina di Tolentino')
-  say(ben,evidence.bar?'Eccolo. Viale Benadduci. Il primo posto di Tolentino dove conosco già una porta difettosa.':'Sulla carta è tutto qui. Possibile che non riconosca neanche un posto?',6)
+  chat([[ben,'Oh, questa sì che mi serve! Una cartina di Tolentino.'],[ben,evidence.bar?'Eccolo, viale Benadduci. Chissà se nella legenda c’è il simbolo per «porta che s’incastra».':'Nonno mi ha raccontato cosa succedeva in ogni vicolo. Si è scordato di dirmi come si chiamavano.']])
  }
  function render(){
   const tray=rack.querySelector('section');tray.replaceChildren()
@@ -71,27 +74,34 @@ function browseRack(observe=false){
    for(let j=stack.length-1;j>=front[i];j--){
     const [label,title,u,v,comment]=stack[j],map=!u
     const b=document.createElement('button');b.disabled=j!==front[i]
-    b.ariaLabel=map?(evidence.cartina?'Cartina di Tolentino':'Prendi la cartina'):'Sfoglia '+title
+    b.ariaLabel='Sfoglia '+title
     b.style.setProperty('--a',[-4,2,-2,3][(j+i)%4]+'deg')
     b.style.setProperty('--offset',j%2?'7%':'-5%')
     b.style.background=['#f9d38c','#f9efcc','#e9c4a4','#b9daca'][(j+i)%4]
     b.innerHTML='<small>'+label+'</small><strong>'+title+'</strong><canvas width="252" height="160"></canvas>'
-    if(map&&!b.disabled){
-     b.classList.add('pick')
-     b.insertAdjacentHTML('beforeend','<em>'+(evidence.cartina?'Già presa':'Prendi')+'</em>')
-    }
     const c=b.querySelector('canvas').getContext('2d')
-    if(map)c.drawImage($('#town'),130,90,600,380,0,0,252,160)
+    if(map){
+     c.drawImage($('#town'),130,90,600,380,0,0,252,160)
+     const fold=c.createLinearGradient(0,0,252,0)
+     fold.addColorStop(0,'#fff5cf11');fold.addColorStop(.33,'#fff9e558');fold.addColorStop(.34,'#48230855');fold.addColorStop(.66,'#fff6d831');fold.addColorStop(.67,'#4c1e0848');fold.addColorStop(1,'#fff6df22')
+     c.fillStyle=fold;c.fillRect(0,0,252,160)
+    }
     else c.drawImage(passage,u*passage.width/1672,v*passage.height/941,45*passage.width/1672,47*passage.height/941,0,0,252,160)
     pocket.append(b)
     if(b.disabled)continue
     let moving=false,first
     b.onpointerdown=e=>{first=e.clientY;b.setPointerCapture(e.pointerId)}
-    b.onpointerup=e=>{if(first-e.clientY>16&&!map)b.click()}
+    b.onpointerup=e=>{if(first-e.clientY>16)b.click()}
     b.onclick=()=>{
      if(moving)return
-     if(map){take();return}
-     moving=true;cue(360);msg.textContent=comment
+     moving=true;cue(360)
+     if(map){
+      const lift=b.animate([{translate:'0 0'},{translate:'0 -55%',opacity:0}],{duration:220,fill:'forwards'})
+      lift.finished.then(()=>{if(rack.open)take()})
+      return
+     }
+     discarded++
+     msg.textContent=!evidence.cartina&&discarded%4===0&&i!==1&&front[1]!==2?'Niente. Magari hanno infilato qualcosa dietro gli orari…':comment
      front[i]=(j+1)%stack.length;saveStation()
      b.animate([{translate:'0 -5%'},{translate:'0 -48%',opacity:0}],{duration:210,fill:'forwards'}).finished.then(()=>{if(rack.open){render();tray.children[i].querySelector('button:enabled').focus({preventScroll:true})}})
     }
@@ -99,10 +109,61 @@ function browseRack(observe=false){
   })
   tray.append(night)
  }
- function reset(){front.fill(0);saveStation();render();msg.textContent='Tocca un dépliant o sfilalo verso l’alto.'}
+ function reset(){front.fill(0);discarded=0;saveStation();render();msg.textContent=evidence.cartina?'Ecco. Adesso è tutto in disordine come prima.':intro}
  rack.querySelector('header button').onclick=()=>rack.close()
  rack.querySelector('footer button').onclick=reset
  rack.onclose=()=>rack.remove()
- msg.textContent=observe===true?'«I dépliant sono gratuiti. Anche la polvere, a quanto pare.»':'Sfoglia i dépliant o tocca uno scomparto.'
+ msg.textContent=evidence.cartina?'La cartina ce l’ho già. Vediamo se nel frattempo è arrivata la vita notturna.':front[1]===2?found:intro
  render();rack.showModal()
 }
+
+// Fictional departures. Only the monitor changes, with the station clock and furniture fixed.
+const departureBoards=(()=>{
+ const frames=[]
+ function paint(late){
+  const c=document.createElement('canvas');c.width=810;c.height=380
+  const p=c.getContext('2d');p.scale(2,2);p.translate(-350,-345)
+  function rect(x,y,w,h,color){p.fillStyle=color;p.fillRect(x,y,w,h)}
+  function write(txt,x,y,color,size=12,font='monospace'){
+   p.font='bold '+size+'px '+font;p.fillStyle=color;p.fillText(txt,x,y)
+  }
+  p.shadowColor='#492310ab';p.shadowBlur=14;p.shadowOffsetY=7
+  p.fillStyle='#25232a';p.beginPath();p.roundRect(489,367,245,135,6);p.fill()
+  p.shadowColor='transparent'
+  rect(492,370,239,128,'#44434a');rect(495,373,233,121,'#080e1a')
+  rect(498,376,227,23,'#20426d')
+  write('PARTENZE',504,392,'#fff6df',15,'sans-serif')
+  write('16:10',680,392,'#fff6df',13)
+  write('ORA   DESTINAZIONE    RIT. BIN',504,413,'#a5c1e1',11)
+  let i=0
+  for(const [h,where,delay,track] of [['16:14','MACERATA','+5','1'],['16:32','FABRIANO','','2'],['17:09','CIVITANOVA','','1']]){
+   const y=434+i++*24
+   rect(499,y-16,225,1,'#353342')
+   write(h,504,y,'#ffe395',13);write(where,550,y,'#ffc34a',13)
+   write(delay,654,y,late?'#ff925c':'#d48248',13);write(track,705,y,'#ffdf84',13)
+  }
+  for(let y=400;y<494;y+=3)rect(497,y,228,1,'#0e111638')
+  const glass=p.createLinearGradient(501,380,580,495)
+  glass.addColorStop(0,'#ffeed123');glass.addColorStop(1,'#75667700')
+  rect(495,373,233,121,glass)
+  p.save();p.translate(373,402);p.rotate(-.07)
+  p.shadowColor='#542e23a0';p.shadowBlur=7;p.shadowOffsetY=5
+  p.fillStyle='#fff3d4';p.beginPath();p.moveTo(0,0);p.lineTo(82,0);p.lineTo(82,101);p.lineTo(71,111);p.lineTo(0,111);p.fill()
+  p.shadowColor='transparent'
+  write('AUTOBUS',6,20,'#a23b22',14,'sans-serif')
+  rect(6,24,70,2,'#ac5934')
+  write('FERIALI',6,35,'#433634',7)
+  for(let j=0;j<9;j++){
+   rect(6,40+6*j,19,2,'#65554e');rect(30,40+6*j,29+j%4*4,1.4,'#886e57')
+  }
+  rect(3,62,76,1,'#d7c6a9')
+  p.fillStyle='#d5bc8a';p.beginPath();p.moveTo(71,111);p.lineTo(71,100);p.lineTo(82,101);p.fill()
+  p.translate(19,-6);p.rotate(.05);rect(0,0,41,12,'#e1c77cbf');rect(3,1,37,2,'#fff5ce80')
+  p.restore()
+  return c
+ }
+ return ()=>{
+  const i=+($('#ambient').checked&&t%2<1)
+  g.drawImage(frames[i]??=paint(i),350,345,405,190)
+ }
+})()
