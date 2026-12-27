@@ -23,7 +23,7 @@ let stairReady=Promise.all(['wall.webp','brick.webp','../passi.webp','stone.webp
  g=C.getContext('2d')
 })
 function project(a,r,y){return [640+sin(a)*r,y+(r*cos(a)-427)*.218]}
-function sprite(x,y,w,h,dx,dy,dw,dh){g.drawImage(sheetBen,370+x,y,w,h,dx,dy,dw,dh)}
+function limbSprite(x,y,w,h,dx,dy,dw,dh){g.drawImage(sheetBen,370+x,y,w,h,dx,dy,dw,dh)}
 let human=make(600,600),clock=0,light=.5,side=1
 function pose(q,pace){
  let t=q+.5,cycle=t%1,hip=base-99-pace*4.5*sin(cycle*P-.72)+1.4*sin(clock*3.5),swing=cos((t-.05)*PI)*pace
@@ -43,15 +43,15 @@ function pose(q,pace){
   g.restore()
  }
  limb(hx,hip,kx,ky,12,9.5);limb(kx,ky,ax,ay,9.4,7)
- g.save();g.translate(ax,ay);g.rotate(.26*sin(P*u)*sin(PI*u));sprite(186,336,74,43,-11,-3,44,26);g.restore()
- g.save();g.translate(ax,ay);g.rotate(-Math.atan2(ax-kx,ay-ky));sprite(189,322,31,16,-10,-10,20,10);g.restore()
+ g.save();g.translate(ax,ay);g.rotate(.26*sin(P*u)*sin(PI*u));limbSprite(186,336,74,43,-11,-3,44,26);g.restore()
+ g.save();g.translate(ax,ay);g.rotate(-Math.atan2(ax-kx,ay-ky));limbSprite(189,322,31,16,-10,-10,20,10);g.restore()
  }
  leg(0)
  g.globalCompositeOperation="source-atop";fill('#1a102e65',480,300,340,350);g.globalCompositeOperation="source-over"
  leg(1)
  g.save();g.translate(634,hip);g.scale(.612,.612);g.rotate(.104+.021*sin(P*cycle)*pace)
  g.translate(-174,-216)
- function clip(points){g.save();g.beginPath();for(let [x,y]of points)g.lineTo(x,y);g.closePath();g.clip();sprite(72,0,198,256,72,0,198,256);g.restore()}
+ function clip(points){g.save();g.beginPath();for(let [x,y]of points)g.lineTo(x,y);g.closePath();g.clip();limbSprite(72,0,198,256,72,0,198,256);g.restore()}
  g.save();g.translate(185,146);g.rotate(.29*swing-.13);g.translate(-185,-146)
  clip([[182,150],[199,152],[210,160],[264,157],[265,202],[192,201],[182,166]])
  g.restore()
@@ -168,10 +168,10 @@ function render(q,pace,tm,back){
 
 const state=evidence.tower??={room:0,step:0,weights:[1,1,1],wheels:[0,0,0,0],gear:0}
 const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contrappesi','Cella campanaria']
-const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bell')]
+const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('cella')]
 const save=()=>saveStation(),stairs=()=>state.room%2===0
 let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
-const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=31&luogo=piazza'+carry
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=32&luogo=piazza'+carry
 const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
 function stop(){dest=q;vel=0;pending=-1}
 function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
@@ -270,7 +270,7 @@ function lens(){
  if(state.seen)return talk('Nel riflesso del vetro un uomo tiene il cappello. Dietro di lui ci sono due ombre.')
  let slide=0
  function paint(){
- const b=$('#glass');b.style.backgroundPosition='82% 55%';$('#negative').style.transform='translateX('+slide*13+'px)'
+ const b=$('#glass');b.style.backgroundPosition='97% 50%';$('#negative').style.transform='translateX('+slide*13+'px)'
  }
  panel('Cannocchiale  ·  Lastra 7B','<div id=glass><div id=negative></div></div>',[['‹',()=>{slide=max(-5,slide-1);paint()}],['Sovrapponi',()=>{
  if(slide!==-2)return msg('Il profilo dei tetti si sdoppia.')
@@ -293,7 +293,7 @@ function chime(){
 }
 function ending(){
  state.end=true;save()
- const voice={stop:0,u:867,y:375}
+ const voice={stop:0,u:644,y:375}
  chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.']],()=>choices([
  ['Riascolta il nastro',()=>chat([[ben,'C’è una voce sotto quella di Ada. Prima non c’era.'],[voice,'Una città perfetta non ha bisogno di testimoni.'],[ben,'Bene. Allora sono qui in qualità di turista.']],()=>note('Fine della torre · La seconda ombra'))],
  ['Torna in piazza',exit]]))
@@ -313,11 +313,11 @@ function outside(){
  enterRoom(2,0)
  })])]
  return [
- obj('Botola',194,630,142,54,332,[use('Scendi',()=>enterRoom(2,32)),look(()=>talk('Dal basso sembrava meno alta.'))]),
- obj('Campana',861,211,144,167,726,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
- obj('Corda',1028,419,39,158,917,[use('Tira',strike),look(()=>talk('Un solo nodo, all’altezza della mia spalla.'))]),
- obj('Cannocchiale',1592,490,88,126,1440,[look(()=>talk('In fondo alle colline, la Rancia. Nonno la disegnava sempre troppo grande.')),use('Usa',lens)]),
- obj('Tetti di Tolentino',325,402,161,96,450,[look(()=>talk('Da qui le case sembrano tutte intere. Basta scendere per capire cosa manca.')),use('Ascolta',()=>talk('Uno scooter. Un cane. Qualcuno che gli dice di smettere. Non so a quale dei due.'))])]
+ obj('Botola',435,600,92,50,550,[use('Scendi',()=>ladderStart(-1)),look(()=>talk('Dal basso sembrava meno alta.'))]),
+ obj('Campana',644,239,164,188,548,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
+ obj('Corda',839,355,29,170,773,[use('Tira',strike),look(()=>talk('Un solo nodo, all’altezza della mia spalla.'))]),
+ obj('Cannocchiale',898,509,40,89,796,[look(()=>talk('In fondo alle colline, la Rancia. Nonno la disegnava sempre troppo grande.')),use('Usa',lens)]),
+ obj('Tetti di Tolentino',217,523,86,79,548,[look(()=>talk('Da qui le case sembrano tutte intere. Basta scendere per capire cosa manca.')),use('Ascolta',()=>talk('Uno scooter. Un cane. Qualcuno che gli dice di smettere. Non so a quale dei due.'))])]
 }
 function gate(){
  if(state.open)return enterRoom(3)
@@ -367,15 +367,46 @@ function travel(n){
  dest=up?route.find(k=>k>q+.04)??32:[...route].reverse().find(k=>k<q-.04)??0
  if(dest===q&&(q===0||q===32))machine(q?4:0)
 }
+let ladder=0,ladderAt=0,rung=-1
+function onLadder(){return ladder!==0}
+function ladderStart(direction){
+ ladder=direction;ladderAt=t;rung=-1;speed=0;turn=null;action=null
+ closeTalk();bagOpen(false);hideDiscovery();setTargets(false)
+ $('main').classList.add('ladder')
+}
+function ladderFrame(){
+ const k=clamp((t-ladderAt)/2.05),f=ladder>0?k:1-k
+ const climb=clamp(f/.64),stride=clamp((f-.64)/.36)
+ const smooth=v=>v*v*(3-2*v)
+ const step=climb*4,idx=floor(step)
+ if(idx!==rung){if(rung!==-1)cue(134+idx*9);rung=idx}
+ const lift=(idx+smooth(step-idx))/4
+ const u=429+10*lift+111*smooth(stride)+3*sin(step*pi)
+ const v=637+216*(1-lift)-7*stride-12*sin(pi*stride)
+ if(stride>.38)shadow(u,630,40,5,clamp((stride-.38)*1.3)*.65)
+ g.save()
+ // Clip the body against the near rim until the boots clear the opening.
+ g.beginPath();g.rect(0,0,vw,635);g.clip()
+ g.translate(u,v);g.scale(.83,.83)
+ if(stride>0)sprite(passi,Math.min(7,floor(stride*8)),0,0,ladder)
+ else sprite(passi,idx%2?5:1,0,0,ladder)
+ g.restore()
+ if(k===1){
+ const leave=ladder<0;ladder=0;$('main').classList.remove('ladder')
+ if(leave)enterRoom(2,32)
+ else{dir=1;arrived=t;note(titles[3])}
+ }
+}
 function enterRoom(id,step=0,right=false){
+ const emerge=id===3&&state.room===2
  stop();move(x);closeTalk();setTargets(false);turn=null;pending=-1
  state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
- catWidth=rooms[id]?rooms[id].width*724/rooms[id].height:vw
- x=target=(right?1500:336)/143;dir=right?-1:1
+ catWidth=id===3?vw:rooms[id]?rooms[id].width*724/rooms[id].height:vw
+ x=target=(id===3?550:right?1500:336)/143;dir=right?-1:1
  if(right)scrollXbar=catWidth-vw
  items=stairs()?[]:outside();labels.replaceChildren();lastLayout='';arrival=t
  canvas.ariaLabel=titles[id];document.title='Ben Detto · '+titles[id]
- note(titles[id])
+ if(emerge)ladderStart(1);else note(titles[id])
  $('#climb').hidden=!stairs()
  if(stairs()&&step===0)talk(id===0?'Nonno diceva che per salire bastava mettere un piede davanti all’altro. Ometteva il numero di volte.':'Sento le ruote che provano a partire.')
 }
@@ -404,7 +435,7 @@ function frame(dt){
  if(q!==was)lastLayout=''
  $('#climb span').textContent=state.room?'Scala II  ·  '+Math.round(q)+' / 32':'Scala I  ·  '+Math.round(q)+' / 32'
  }else{
- animate(dt);if(stairs())return
+ if(!onLadder())animate(dt);if(stairs())return
  const u=x*143
  scrollXbar+=(clamp(u-vw*.47,0,catWidth-vw)-scrollXbar)*(1-Math.exp(-dt*6))
  g.save();g.scale(canvas.width/vw,canvas.height/724);g.translate(-scrollXbar,0)
@@ -417,19 +448,23 @@ function frame(dt){
  chime();rings--;nextRing=t+(rings===1?2.1:.84)
  if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
  }
- shadow(u+25,657,85,7,.54);shadow(u,657,42,6,.72)
- g.save();g.translate(u,657);g.scale(.83,.83);drawBen(0,0);g.restore()
+ const floorY=state.room===3?630:657
+ if(onLadder())ladderFrame()
+ else{
+ shadow(u+25,floorY,85,7,.54);shadow(u,floorY,42,6,.72)
+ g.save();g.translate(u,floorY);g.scale(.83,.83);drawBen(0,0);g.restore()
+ }
  if(rings||state.room===3&&state.end){
  let dim=rings?(13-rings)*.042:.34
  fill('rgba(17,9,40,'+dim+')',0,0,catWidth,724)
- if(rings)glow(865,283,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
- if(state.end){g.save();g.translate(2*u+90,0);g.scale(-1,1);g.globalAlpha=.65;g.filter='brightness(0)';g.translate(u,657);g.transform(.7,.04,.4,.43,0,0);drawBen(0,0);g.restore()}
+ if(rings)glow(644,390,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
+ if(state.end){g.save();g.translate(2*u+43,0);g.scale(-1,1);g.globalAlpha=.65;g.filter='brightness(0)';g.translate(u,630);g.transform(.7,.04,.3,.43,0,0);drawBen(0,0);g.restore()}
  }
  g.restore();streetSound()
  }
  tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
- else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:867,stairs()?314:who===ben?426:351))
+ else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?426:351))
  if(!wheel.hidden)positionWheel()
 }
 async function init(){
@@ -450,5 +485,5 @@ async function init(){
  requestAnimationFrame(tick)
 }
 init().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Ricarica la torre.';$('#tip').style.animation='none'})
-return {frame,stairs,travel,stop,blocked:()=>!!rings}
+return {frame,stairs,travel,stop,onLadder,blocked:()=>!!rings||onLadder()}
 })():null
