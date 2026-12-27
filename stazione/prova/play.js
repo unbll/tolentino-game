@@ -323,6 +323,17 @@ function testRoutes(i,n){
  }
 }
 function route(i,n,desc){
+ if(i===5&&bridgeKnown()){
+  const info=$('#info');info.hidden=false;info.innerHTML='<b>Ponte del Diavolo</b>'
+  const views=['Sul ponte','Parco fluviale','Spiaggetta','Il riflesso']
+  views.forEach((name,j)=>{
+   if(!freeMap&&j>0&&!(j===1?evidence.ponte?.park:j===2?evidence.ponte?.beach:evidence.ponte?.water))return
+   const b=document.createElement('button');b.textContent=name;b.style.display='block';b.style.marginTop='.5em'
+   b.onclick=()=>{if(bridge){mapOpen(false);Ponte.visit(j)}else location.href='./?v=64&luogo=ponte&vista='+['ponte','parco','spiaggetta','riva'][j]+carry}
+   info.append(b)
+  })
+  return
+ }
  if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
  if(avenue&&i===0){location.href='./?v=61'+carry;return}
