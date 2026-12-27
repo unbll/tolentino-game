@@ -148,7 +148,7 @@ const Luce=(()=>{
  function finish(){
   if(!all&&!focus)return
   g.save()
-  if(avenue)g.setTransform(canvas.width/vw,0,0,canvas.height/724,-scrollXbar*canvas.width/vw,0)
+  if(avenue)g.setTransform(canvas.width/vw,0,0,canvas.height/viewHeight,-scrollXbar*canvas.width/vw,-viewTop*canvas.height/viewHeight)
   else g.setTransform(canvas.width/1672,0,0,canvas.height/941,0,0)
   scenery(true)
   g.restore()

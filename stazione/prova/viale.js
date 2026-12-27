@@ -1,5 +1,5 @@
 'use strict'
-const vw=1672*724/941
+const viewHeight=piazza?616:724,viewTop=piazza?85:0,vw=1672*viewHeight/941
 let scrollXbar=0,rideAt=4.5,rideStart=-100,origin=0,drone
 const locals=[
  {name:'Gino',u:342,h:149,f:4},{name:'Nello',u:457,h:148,f:5},{name:'Cesare',u:565,h:143,f:6},
@@ -19,10 +19,10 @@ function keyOut(im){
  }
  q.putImageData(data,0,0);return c
 }
-function streetPoint(u,v){return [(u-scrollXbar)/vw*canvas.clientWidth,v/724*canvas.clientHeight]}
+function streetPoint(u,v){return [(u-scrollXbar)/vw*canvas.clientWidth,(v-viewTop)/viewHeight*canvas.clientHeight]}
 function streetX(px){return px/canvas.clientWidth*vw+scrollXbar}
 function streetHit(px,py){
- let u=streetX(px),v=py/canvas.clientHeight*724
+ let u=streetX(px),v=py/canvas.clientHeight*viewHeight+viewTop
  return items.find(({v:[a,b,w,h]})=>Math.abs(a-u)<w&&Math.abs(v-b)<h)||Luce.edgeHit(u,v)
 }
 // Sprite registration in the 760-wide layout of the character sheet.
