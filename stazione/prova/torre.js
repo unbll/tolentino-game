@@ -166,6 +166,100 @@ function render(q,pace,tm,back){
 }
 
 
+const flightImage=img('rampa')
+let head=[0,0]
+function rampObjects(){
+ const z=q/2,pan=122.88*ease(z/14),rise=69.12*(1-ease(z/12))
+ function ease(a){a=clamp(a);return a*a*(3-2*a)}
+ const obj=(n,u,v,w,h,actions)=>({n,x:0,v:[(u*1.37-pan)*vw/1280,(v*1.37-rise)*724/720,w*1.37,h*1.37],actions})
+ return [
+ obj('Finestra',157,188,88,128,[look(()=>talk('Da qui si vede la panchina del Comune. E dalla panchina, a quanto pare, si vede me.'))]),
+ obj('Contrappesi',745,147,36,65,[look(()=>talk('Tre pesi appesi a una catena. Sotto ci hanno messo le scale. Mi fido tantissimo.'))]),
+ obj('Archivio',882,224,69,40,[use('Sali',()=>travel(1)),look(()=>talk('La polvere sui gradini finisce lassù. Qualcuno ci va ancora.'))]),
+ obj('Piazza',118,472,62,20,[use('Scendi',()=>travel(0))])]
+}
+const flight=((wall)=>{
+const {cos,sin,PI,hypot,sqrt,max,min,atan2}=Math
+const clamp=t=>max(0,min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
+function at(x,y,r,cb){g.save();g.translate(x,y);g.rotate(r);cb();g.restore()}
+function path(p,c){g.fillStyle=c;g.fill(new Path2D(p))}
+function part(x,y,p){const img=sheetBen;g.save();g.clip(new Path2D(p));g.drawImage(img,x,y);g.restore()}
+function body(s,b,lean,t,effort){
+at(0,0,lean,()=>{
+g.translate(-198,-217)
+at(216,130,-.04-.47*s,()=>{
+path('M-16 -5 Q12 -24 19 41 L-9 49Z','#654520')
+at(6,49,1.26-.73*effort-.44*s,()=>{
+g.translate(-233,-180)
+part(0,0,'M231 170 L244 168 300 150 305 201 231 192Z')
+})
+part(-720+57,-128,'M-12 -7 L12 -11 14 42 13 52 -15 53 -19 44Z')
+})
+path('M156 187 Q161 133 193 111 L219 124 200 203Z','#795a34')
+part(0,0,'M160 181 L175 144 194 108 208 95 220 100 243 110 236 146 222 173 219 205 210 211 189 222Z')
+at(209,101,.02*b-lean*.55,()=>{
+g.translate(-209,-101)
+part(0,0,'M149 0H270V104L228 100 220 114 196 97 155 94Z')
+})
+at(185,187,.058*s-.038*b,()=>{
+g.translate(-185,-187)
+part(0,0,'M135 227L147 202 156 190 175 156 215 174 200 204 181 249 156 249 131 237Z')
+})
+at(194+3*s,129,.58*s-.12+.27*(1-effort),()=>{
+at(-6,44,-.22*effort+.27*s+.04*b,()=>{
+g.translate(-158,-174)
+part(-720,0,'M145 174 Q158 168 168 175 L180 213 193 239 183 263 161 258 162 231Z')
+})
+g.translate(-164,-129)
+part(-720,0,'M143 165 Q141 111 164 115 Q190 119 173 166 L173 179 Q158 173 143 182Z')
+})
+})
+}
+function leg(f,n){
+const hx=n?3:-3,x=f.x,y=f.y,dx=x-hx,l=hypot(dx,y),k=sqrt(100+180*Math.log1p(Math.exp((77*77-l*l*.25-100)/180))),kx=hx+.5*dx+k*y/l,ky=.5*y-k*dx/l
+if(!n){g.save();g.filter='brightness(78%)'}
+at(kx,ky,-atan2(x-kx,y-ky),()=>{
+g.scale(1,hypot(x-kx,y-ky)/70)
+path('M-15 0 Q0 -29 15 0L12 69H-12Z','#493649')
+at(0,0,.49,()=>{g.translate(-233,-278);part(0,0,'M216 279 L237 261 277 328 250 344Z')})
+})
+at(x,y,f.r,()=>{g.translate(-164,-344);part(-720,0,'M150 335 H178 L216 361 215 380 H138Z')})
+at(hx,0,-atan2(kx-hx,ky),()=>{
+g.scale(1,hypot(kx-hx,ky)/71)
+path('M-18 0 Q-1 -33 17 0 L15 70 Q0 96 -15 70Z','#453345')
+at(0,0,.56,()=>{g.translate(-196,-217);part(0,0,'M184 238 L199 205 211 212 248 273 Q249 293 222 291Z')})
+})
+if(!n)g.restore()
+}
+const steps=[[44,477],[116,477],[181,448],[247,422],[316,399],[387,374],[461,348],[533,324],[607,300],[682,277],[751,253],[815,230],[871,208],[923,185],[973,162],[1025,139],[1080,116],[1135,93]]
+
+function scene(t,q,down){
+g.save();const sign=down?-1:1
+g.setTransform(1.37,0,0,1.37,-122.88*ease(q/14),-69.12*(1-ease(q/12)))
+g.drawImage(wall,0,0,1024,576)
+g.save();g.clip(new Path2D("M0 0 H976 V63 H973 V84 H977 V272 H973 V291 H976 V576 H0Z"))
+let i=min(16,Math.floor(q)),u=q-i,S=.515-.058*ease((q-9)/5),
+a=i?steps[i-1]:[64,477],b=steps[i],d=steps[i+1],
+eff=ease(q)*ease(17-q),m=u-.012*sin(2*PI*u),
+X=(1-m)*(a[0]+b[0])/2+m*(b[0]+d[0])/2+7,
+Y=b[1]-S*(162+6*sin(PI*u)**2*eff+23*(1-eff)+1.2*sin(t*3))+(a[1]-b[1])*.81*(1-ease(u*1.23))+(d[1]-b[1])*.19*ease(2*u-1)
+if(down){[a,d]=[d,a];u=1-u}
+let s=cos(PI*(i+u-.08))*eff,h=sin(PI*u),w=ease((u-.11)/.86)
+const rotate=down?.28*h-.13*sin(2*PI*u):.26*sin(2*PI*u)*h+.10*h
+let foot=(x,y,r,alpha)=>{
+g.fillStyle='rgba(35,12,8,'+alpha+')';g.beginPath();g.ellipse(x+sign*9,y,23,2,0,0,7);g.fill()
+return {x:sign*(x-X)/S,y:(y-Y)/S-34,r}}
+const still=foot(...b,0,.62),move=foot(a[0]+(d[0]-a[0])*w,a[1]+(d[1]-a[1])*(down?ease((u-.36)/.64):ease(u*1.4))-(10+11*eff)*h-(down?-4:12)*eff*sin(2*PI*u)*h,rotate,.54*(1-h)**5)
+at(X,Y,0,()=>{
+g.scale(sign*S,S)
+leg(i%2?move:still,false);leg(i%2?still:move,true)
+body(-s,.9*sin(2*PI*q)*eff+.2*sin(t*3),(down?.015:.11)*eff-.042+.017*cos(2*PI*q)*eff,t,eff)
+})
+g.restore();g.restore()
+return [(1.37*X-122.88*ease(q/14))/1280*vw,max(125,1.37*(Y-222*S)-69.12*(1-ease(q/12)))]
+}
+return scene
+})(flightImage)
 const state=evidence.tower??={room:0,step:0,weights:[1,1,1],wheels:[0,0,0,0],gear:0}
 const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contrappesi','Cella campanaria']
 const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bifora')]
@@ -301,7 +395,7 @@ function ending(){
 function goTo(n,fn){const item=items.find(i=>i.n===n);move(item.x,()=>faceItem(item,fn))}
 function outside(){
  const obj=(n,a,b,w,h,pos,act)=>({n,v:[a,b,w,h],x:pos/143,actions:act})
- const stair=(n,u,r,s)=>obj(n,u,430,92,137,u<500?232:1510,[use('Passa',()=>enterRoom(r,s)),look(()=>talk('Le scale. Sempre lì quando hai bisogno di un ascensore.'))])
+ const stair=(n,u,r,s)=>obj(n,u,430,92,137,u<500?232:1510,[use('Scendi',()=>enterRoom(r,s)),look(()=>talk('Le scale. Sempre lì quando hai bisogno di un ascensore.'))])
  if(state.room===1)return [
  stair('Scala inferiore',100,0,32),
  obj('Registro',623,409,110,58,495,[look(ledger),use('Leggi',ledger)]),
@@ -360,9 +454,14 @@ function fixtures(pos){
 }
 let pending=-1
 function travel(n){
- if(modal||rings)return
+ if(modal||rings||!$("#world").hidden)return
  move(x);pending=-1
- let up=n>.5
+ let up=state.room===0&&n>.1&&n<.9?n>head[0]/vw:n>.5
+ if(state.room===0){
+   if(q===0&&!up)return exit()
+   dest=up?32:0;pending=up?4:0
+   return
+ }
  let route=state.room?stops:[0,32]
  dest=up?route.find(k=>k>q+.04)??32:[...route].reverse().find(k=>k<q-.04)??0
  if(dest===q&&(q===0||q===32))machine(q?4:0)
@@ -400,7 +499,7 @@ function ladderFrame(){
 function enterRoom(id,step=0,right=false){
  const emerge=id===3&&state.room===2
  stop();move(x);closeTalk();setTargets(false);turn=null;pending=-1
- state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
+ if(id===0)step=step>=32?32:0;state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
  catWidth=id===3?vw:rooms[id]?rooms[id].width*724/rooms[id].height:vw
  x=target=(id===3?435:right?1500:336)/143;dir=right?-1:1
  if(right)scrollXbar=catWidth-vw
@@ -408,7 +507,8 @@ function enterRoom(id,step=0,right=false){
  canvas.ariaLabel=titles[id];document.title='Ben Detto · '+titles[id]
  if(emerge)ladderStart(1);else note(titles[id])
  $('#climb').hidden=!stairs()
- if(stairs()&&step===0)talk(id===0?'Nonno diceva che per salire bastava mettere un piede davanti all’altro. Ometteva il numero di volte.':'Sento le ruote che provano a partire.')
+ if(id===0&&step===32){dest=0;pending=0;descending=true}
+ if(stairs()&&step===0)talk(id===0?'Nonno diceva «sono due passi». Contava solo i pianerottoli.':'Sento le ruote che provano a partire.')
 }
 function notebookTower(){
  stop();move(x)
@@ -419,7 +519,25 @@ function notebookTower(){
 let lastStep=-1
 function frame(dt){
  if(modal||!wheel.hidden||showTargets)dt=0
- if(stairs()){
+ if(state.room===0){
+   if(!$('#opts').hidden||!$('#deck').hidden)dt=0
+   if(dt&&dest!==q){
+     descending=dest<q
+     const old=q
+     vel=min(vel+dt*21,descending?4.15:4.48)
+     q+=Math.sign(dest-q)*min(Math.abs(dest-q),vel*dt)
+     if(floor(q/2)!==floor(old/2))cue(115)
+   }
+   head=flight(t,q/2,descending)
+   items=rampObjects()
+   g.save();g.setTransform(canvas.width/vw,0,0,canvas.height/724,0,0);Luce.scenery();g.restore()
+   $('#climb span').textContent='Piazza  ·  Archivio'
+   if(q===dest&&pending>=0){
+     const n=pending;pending=-1;vel=0
+     if(n===0){state.step=0;save()}
+     machine(n);return
+   }
+ }else if(stairs()){
  let was=q,d=dest-q
  if(Math.abs(d)>.0001&&dt){
  descending=d<0;vel=min(vel+dt*13,3.8,Math.sqrt(Math.abs(d)*22));q+=Math.sign(d)*min(Math.abs(d),vel*dt)
@@ -466,6 +584,7 @@ function frame(dt){
  }
  tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
+ else if(who&&state.room===0)place($("#say"),...streetPoint(...head))
  else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?(state.room===3?296:426):185))
  if(!wheel.hidden)positionWheel()
 }
@@ -480,7 +599,7 @@ async function init(){
  $('#flyer').onclick=()=>{move(x);talk('La locandina della mostra. Una data, due fori e una quantità imbarazzante di domande.')}
  $('#tape').onclick=()=>{stop();menuTape()}
  inventory()
- await Promise.all([stairReady,ready,rooms[1].decode(),rooms[3].decode()])
+ await Promise.all([flightImage.decode(),stairReady,ready,rooms[1].decode(),rooms[3].decode()])
  canvas.width=1280;canvas.height=720
  if(atlasReady)paintMap()
  const floorChoice=freeMap?query.get('piano'):null
