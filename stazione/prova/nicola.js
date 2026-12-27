@@ -5,7 +5,61 @@ const Chiostro=cloister?(()=>{
  const obj=(n,v,pos,actions)=>({n,v,x:pos/143,get actions(){return actions()}})
  const mark=k=>{s[k]=true;saveStation();inventory()}
  const tell=(k,lines)=>chat(lines,()=>mark(k))
- let release=-10,dogHop=-10
+ let release=-10
+ // Bell in profile. The mouth is at the left, the seal slips under the paw.
+ const bellArt=new Image()
+ bellArt.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="128" viewBox="-20 -16 45 32">
+ <defs>
+ <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#b35821"/><stop offset=".15" stop-color="#ffd578"/><stop offset=".27" stop-color="#fff3b3"/><stop offset=".42" stop-color="#de8a32"/><stop offset=".62" stop-color="#ad5217"/><stop offset=".86" stop-color="#6c2c14"/><stop offset="1" stop-color="#f8a94b"/></linearGradient>
+ <radialGradient id="mouth"><stop stop-color="#260e12"/><stop offset=".72" stop-color="#58201a"/><stop offset="1" stop-color="#a44c22"/></radialGradient></defs>
+ <g stroke="#532417" stroke-linejoin="round" stroke-width="1.5" fill="url(#brass)">
+ <path d="M3 -3L19 -2.5V3H3Z"/><rect x="17" y="-4" width="5" height="9" rx="1.4"/>
+ <path d="M-12 -12C-6 -6 4 -11 6 -3V3C3 11 -5 6 -12 12Z"/>
+ <path d="M-6 -9Q0 0 -6 9M-4 -8Q1 0 -4 8" stroke-width=".8" fill="none"/>
+ <ellipse cx="-12" rx="5.6" ry="13"/><ellipse cx="-12" rx="4" ry="10.6" fill="url(#mouth)" stroke-width="1"/>
+ <path d="M-9 0L-15 2" stroke="#b77332" stroke-width="2"/><circle cx="-16" cy="2" r="2.7" stroke-width=".8"/>
+ <path d="M-16 -7Q-13 -15 -10 -10M-2 -5L2 -4" fill="none" stroke="#fff1b1" stroke-linecap="round"/></g></svg>`)
+ const rollTime=.76
+ let ringing=false,respondAt=-1,earUntil=-1
+ function companion(){
+  const elapsed=t-release,rolling=s.free&&elapsed>=0&&elapsed<rollTime
+  const p=s.free?clamp(elapsed/rollTime):0
+  const push=s.free?sin(pi*clamp((elapsed+.22)/.43)):0
+  const age=t-awake
+  // Keep the weight on the back legs. The forepaws reach forward as the last whistle ends.
+  shadow(551,641,84,10,.56);shadow(552,639,57,5,.76)
+  if(!s.bell){
+   const travel=1-(1-p)**2
+   const bx=493-54*travel,by=633+8*travel
+   const rock=sin(5*pi*p)*(1-p)*.28
+   shadow(bx+4,by+10,26,4,.46)
+   shadow(bx-11,by+9,9,2.4,.74)
+   shadow(bx+18,by+9,7,2,.56)
+   g.save();g.translate(bx,by-abs(rock)*11);g.rotate(.26+rock)
+   g.drawImage(bellArt,-20,-16,45,32)
+   g.restore()
+   if(!s.free||elapsed<0)shadow(505,638,9,3,.65)
+   if(rolling&&!ringing){ringing=true;cue(1130)}
+   if(respondAt>=0&&t>=respondAt){
+    if(spoken<release-.8&&clickTime<release-.8&&!nextLine&&wheel.hidden&&!$('#choices').childElementCount)
+     speak('Ha mollato la campanella. E adesso mi viene da correre verso casa.')
+    respondAt=-1
+   }
+   if(p===1&&wheel.hidden&&items[0].n!=='Campanella')refresh()
+  }
+  // Match the toes and rump across the four hand-drawn poses.
+  const alert=age<.13?1:age<.28?2:age<1.78?3:age<2.04?2:age<2.34?1:0
+  const pose=t<earUntil?1:alert||(t%8>7.38?1:0)
+  const breath=sin(t*2.7)*.009
+  g.save()
+  g.translate(605,640)
+  g.scale(1+push*.105,1+breath-.044*push)
+  g.translate(-57+[0,0,1,5][pose],[3,3,5,7][pose])
+  g.scale(1.34,1.34)
+  sprite(passi,8+pose,0,0)
+  g.restore()
+ }
+
  const waterVoice={stop:0}
  function inventory(){
   if(!$('#lastra7b')){
@@ -16,7 +70,7 @@ const Chiostro=cloister?(()=>{
   }
   if(!s.bell||$('#sigillo'))return
   const b=document.createElement('button');b.id='sigillo';b.ariaLabel=b.dataset.label='Campanella'
-  b.innerHTML='<svg viewBox="0 0 48 48"><path d="M21 19V6Q24 1 27 6V19Q36 21 36 31L42 38Q24 43 6 38L12 31Q12 21 21 19" fill="#dfa43b" stroke="#572a17" stroke-width="3"/><path d="M18 29L21 23M13 35H34" stroke="#fff1a7" stroke-width="3"/></svg>'
+  const icon=bellArt.cloneNode();icon.alt='';icon.style.cssText='width:100%;transform:rotate(-63deg)';b.append(icon)
   b.onclick=()=>{move(x);inspect()};$('#tray').append(b)
  }
  function inspect(){
@@ -118,11 +172,11 @@ const Chiostro=cloister?(()=>{
   if(!s.guard)return dog()
   if(!s.whistle)return speak('«Qua, bello!» Ha guardato dietro di sé. Che modestia.')
   menu(ben,'Vediamo se ricordo…',[
-   ['Un fischio lungo e due corti',()=>{whistle([.43,.12,.12]);speak('Ho ottenuto un orecchio. Siamo a metà strada.')}],
+   ['Un fischio lungo e due corti',()=>{earUntil=t+.95;awake=-5;whistle([.43,.12,.12]);speak('Ho ottenuto un orecchio. Siamo a metà strada.')}],
    ['Due fischi corti e uno lungo',()=>{
     whistle([.12,.12,.43])
     
-    release=t+.62;dogHop=t+.62;awake=t;mark('free');speak('Ha mollato la campanella. E adesso mi viene da correre verso casa.')
+    release=t+.81;respondAt=release+.46;awake=t;talkUntil=0;mark('free')
    }],bye])
  }
  function stamp(){
@@ -135,7 +189,7 @@ const Chiostro=cloister?(()=>{
  }
  function targets(){return [
  obj('Fra Mario',[1085,568,60,98],934,()=>[['speak','Parla',talk],look(()=>speak('Gli occhiali sono al collo. Mi ha già inquadrato benissimo.')), ...(s.met?[['picture','Mostra foto',photoHere]]:[])]),
- obj('Cane',[547,610,68,46],663,()=>[look(dog),['heart','Chiama',call]]),
+ obj('Cane',s.free?[547,610,68,46]:[539,613,79,49],663,()=>[look(dog),['heart','Chiama',call]]),
  obj('Pozzo',[901,500,108,68],751,()=>[look(()=>speak('Sul bordo ci sono due iniziali. A e D. La D è girata al contrario.')),use('Ascolta',listen),...(s.echoRule?[['volume','Fischia',well]]:[])]),
  obj('Gerani',[807,548,50,45],706,()=>[look(()=>speak('La terra è così morbida che si vede ancora l’impronta del pollice di Fra Mario.')),s.back?use('Premi il sigillo',stamp):use('Tocca',stamp)]),
  obj('Panchina',[440,488,90,35],341,()=>[look(()=>speak('Il legno è liscio solo alle estremità. Anche qui in mezzo si lascia posto a qualcuno.')),use('Riposa',()=>speak('Dopo quelle scale mi siedo e divento un bene immobile.'))]),
@@ -144,7 +198,8 @@ const Chiostro=cloister?(()=>{
  ]}
  function refresh(){
   items=targets()
-  if(s.free&&!s.bell)items.unshift(obj('Campanella',[442,643,39,35],358,()=>[look(()=>speak('Una campanella di ottone con un manico stranamente largo.')),use('Prendi',()=>{mark('bell');cue(740);refresh();speak('Presa. Il cane ha appena perso il suo unico bene mobile.')})]))
+  if(s.free&&!s.bell&&t-release>=rollTime)items.unshift(obj('Campanella',[441,641,39,35],358,()=>[look(()=>speak('Una campanella di ottone con un manico stranamente largo.')),use('Prendi',()=>{mark('bell');cue(740);refresh();speak('Presa. Il cane ha appena perso il suo unico bene mobile.')})]))
+  if(items[0]?.n==='Campanella')items[0].outline=new Path2D('M430 625Q437 631 446 639L462 642L460 652L444 646Q437 646 426 651Q417 646 430 625Z')
   labels.replaceChildren();lastLayout=''
  }
  function frame(dt){
@@ -161,15 +216,7 @@ const Chiostro=cloister?(()=>{
   g.save();g.translate(1085,654);if(u>1100)g.scale(-1,1)
   const h=172+sin(t*3)*.65,k=h/490,px=[254,757,1259,255,757,1262][i]
   Luce.actor('Fra Mario',friar,i%3*512,i>2?512:0,512,512,(i%3*512-px)*k,-502*k,512*k,512*k);g.restore()
-  const da=t-awake
-  shadow(548,640,58,6,.64)
-  g.save();const jump=sin(pi*clamp((t-dogHop)*1.8));g.translate(548+9*jump,643-9*jump);g.scale(1.34,1.34);sprite(passi,8+(da<.18?1:da<.4?2:da<2.1?3:da<2.5?2:t%8>7?1:0),0,0);g.restore()
-  if(!s.bell){
-   const f=s.free?clamp((t-release-.24)*2):0
-   if(f===1&&wheel.hidden&&items[0].n!=='Campanella')refresh()
-   g.save();g.translate(516-74*f,639-19*sin(pi*f));shadow(1,8,18,4,.65);g.rotate(-.75+f*6.28)
-   g.lineWidth=2;g.strokeStyle='#5b2c0f';g.fillStyle='#edac32';g.fill(new Path2D('M-3 -18H3V-8Q10 -7 10 2L15 7H-15L-10 2Q-10 -7 -3 -8Z'));g.stroke(new Path2D('M-3 -18H3V-8Q10 -7 10 2L15 7H-15L-10 2Q-10 -7 -3 -8Z'));g.fillStyle='#fff5a8';g.fillRect(-6,-4,3,7);g.restore()
-  }
+  companion()
   shadow(u+20,668,72,8,.47);shadow(u,668,32,5,.65)
   g.save();g.translate(u,668);g.scale(.8,.8);drawBen(0,0);g.restore();g.restore()
   streetSound()
@@ -185,7 +232,7 @@ const Chiostro=cloister?(()=>{
   $('#flyer').onclick=()=>{move(x);speak('La locandina della mostra. Ada ha lasciato due segni sul margine.')}
   $('main').classList.add('viale');$('#voices').parentElement.hidden=false
   canvas.ariaLabel=document.title='Ben Detto · Chiostro di San Nicola'
-  await Promise.all([ready,art.decode(),friar.decode()])
+  await Promise.all([ready,art.decode(),friar.decode(),bellArt.decode()])
   catWidth=art.width*724/art.height
   canvas.width=1440;canvas.height=810;stage.style.backgroundImage='none'
   if(atlasReady)paintMap()
