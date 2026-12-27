@@ -25,13 +25,13 @@ const threshold=1353,leftJamb=92,rightJamb=1584
 let crossing=false, avenue=false
 function cross(fn){
  if(crossing||tower&&Tower.blocked())return
- const right=fn===depart
+
  move(x)
- target=(!hall?threshold+85:right?rightJamb+125:leftJamb-125)/143
+ target=(!hall?threshold+85:leftJamb-125)/143
  crossing=true;clickTime=-1
  action=()=>{
   crossing=false
-  if(right){x=10.65;target=x;dir=-1;speed=0}
+
   fn()
  }
 }
@@ -181,7 +181,9 @@ function photo(){
  say(ben,'Mia zia Ada, nel ’94. Riconosce il posto?',3)
  nextLine=()=>{
   say(man,'Quello è il Chinatown, in viale Benadduci. La porta si incastra ancora.',7)
+  const fresh=!evidence.bar
   evidence.bar=true;saveStation()
+  if(fresh&&!evidence.cartina)stationAlert('Indirizzo scoperto','Viale Benadduci · Chinatown')
   choices([['Gira la foto',()=>{
    greet=0
    say(ben,'«Dove tutti parlano e nessuno ascolta.» La scrittura di nonno.',5)
@@ -198,42 +200,39 @@ const platform=[
 ]
 let hall=false
 const passage=new Image
-passage.src='passaggio.webp'
-const doorway={v:[1340,574,34,205],n:'Entra in stazione',x:9.27,fn:()=>changeSide(true),direct:true}
+passage.src='attesa.webp'
+const doorway={v:[1340,574,34,205],n:'Sala d’attesa',x:9.27,fn:()=>changeSide(true),direct:true}
 platform.push(doorway)
 const hallItems=[
  {v:[153,484,150,355],n:'Torna ai binari',x:.98,fn:()=>changeSide(false),direct:true},
- {v:[1519,484,150,355],n:'Esci verso Tolentino',x:10.65,fn:depart,direct:true},
+ {v:[1519,484,150,355],n:'Uscita',x:8.95,fn:depart,exitHall:true},
  {v:[839,354,56,56],n:'Orologio',x:5,fn:()=>say(ben,'Le quattro e dieci. In Canada è ancora stamattina. Ho tempo per sbagliare due volte.')},
  {v:[839,519,48,57],n:'Convalidatrice',x:5.1,fn:()=>say(ben,'Il biglietto è valido. Per il cognome devo ancora chiedere in giro.')},
- ...[612,1065].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. Io ho appena disfatto il jet lag.')})),
- ...[598,1066].map(u=>({v:[u,613,180,69],n:'Sedili',x:u/143,fn:()=>say(ben,'Otto ore seduto. Se mi piego ancora, mi imbarcano come bagaglio a mano.')}))
+ {v:[1080,519,197,164],n:'Info point',x:5.54,fn:browseRack,get actions(){return [['see','Osserva',()=>say(ben,'Informazioni turistiche. Tre ripiani, zero turisti. Finalmente sono il primo della fila.',5)],['exit',evidence.cartina?'Sfoglia':'Cerca',browseRack]]}},
+ ...[612].map(u=>({v:[u,432,128,73],n:'Orari',x:u/143-.85,fn:()=>say(ben,'Tutte le partenze di oggi. Io ho appena disfatto il jet lag.')})),
+ ...[598].map(u=>({v:[u,613,180,69],n:'Sedili',x:u/143,fn:()=>say(ben,'Otto ore seduto. Se mi piego ancora, mi imbarcano come bagaglio a mano.')}))
 ]
 function changeSide(on){
  hall=on;items=hall?hallItems:platform
  bagOpen(false);choices();talkUntil=0;nextLine=null;greet=0;entering=false
  action=null;turn=null;speed=phase=0;x=(on?leftJamb-115:threshold+75)/143;target=on?2.16:8.42;dir=on?1:-1;zoom=0;closer=false
  $('#closeup').hidden=on;$('#closeup').classList.remove('on');$('#closeup').setAttribute('aria-pressed','false');$('#closeup').title=$('#closeup').ariaLabel='Dettaglio'
- stage.style.backgroundImage=on?'url(passaggio.webp)':''
+ stage.style.backgroundImage=on?'url(attesa.webp)':''
  ctx.clearRect(0,0,1672,941);g.clearRect(0,0,1672,941)
  stage.animate([{opacity:.15},{opacity:1}],{duration:270})
  camera(0)
 
 }
 function depart(){
+ if(!evidence.cartina)return say(ben,evidence.bar?'Viale Benadduci. Perfetto. Se solo le strade avessero un indice.':'Mi serve una cartina. Ho già fatto ottomila chilometri a intuito.',5)
  mapOpen(true)
- if(!rightWay()&&!evidence.bar){
-  $('#info').hidden=false
-  $('#info').innerHTML='<b>Da dove comincio?</b><br>Ho una foto e neanche un indirizzo.<button id="backPlatform">Torna ai binari ←</button>'
-  $('#backPlatform').onclick=()=>{mapOpen(false);cross(()=>changeSide(false))}
- }
 }
 function enter(){cross(doorway.fn)}
 
 let items=platform
 let recording=null
-const trial=new URLSearchParams(location.search).get('prova')==='27'
-const slotSuffix=trial?'.prova27':'',carry=trial?'&prova=27':''
+const slot=new URLSearchParams(location.search).get('prova'),trial=slot==='27'||slot==='36'
+const slotSuffix=trial?'.prova'+slot:'',carry=trial?'&prova='+slot:''
 const landing='ben.banchina.22'+slotSuffix,chapterKey='ben.forestiero.12a'+slotSuffix
 let evidence={}
 try{evidence=JSON.parse(localStorage.getItem(landing))||{}}catch{}
@@ -245,18 +244,25 @@ if(!evidence.revision){
  else {delete evidence.time;delete evidence.fast}
  evidence.revision=27
 }
+// Migrate established journeys once. The pensionato alone supplies only an address.
+if(evidence.cartina===undefined){
+ evidence.cartina=!!(evidence.sites||evidence.negative||evidence.tower||evidence.bar&&['paper','glass','archive','leaf','spot','match','broadcast','tuned','time','poster'].some(k=>evidence[k]))
+ if(evidence.cartina)evidence.bar=true
+}
+const canTravel=()=>!!(evidence.cartina&&evidence.bar)
 function saveStation(){
+ $('#mapKey').hidden=!evidence.cartina
  updateSites()
  try{localStorage.setItem(landing,JSON.stringify(evidence))}catch{}
  $('#flyer').hidden=!evidence.poster
  $('#tape').dataset.label=evidence.spot?'Spot delle autolinee':'Registratore'
  $('#tape').classList.toggle('saved',!!evidence.spot)
 }
-const rightWay=()=>evidence.sites&&evidence.poster&&evidence.spot
+const rightWay=()=>canTravel()&&evidence.sites&&evidence.poster&&evidence.spot
 const cathedral=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='catervo'
 const piazza=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='piazza'
 const tower=!!(evidence.negative&&evidence.keyTower&&rightWay()&&new URLSearchParams(location.search).get('luogo')==='torre')
-const cloister=!!evidence.tower?.end&&new URLSearchParams(location.search).get('luogo')==='nicola'
+const cloister=canTravel()&&!!evidence.tower?.end&&new URLSearchParams(location.search).get('luogo')==='nicola'
 function pocketNote(){
  bagOpen(false)
  say(ben,'Mostra della radio. Catalogo a San Catervo e pianta in Piazza della Libertà.',6);evidence.sites=true;saveStation()
@@ -288,31 +294,24 @@ function tapeTick(){
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(avenue&&i===0){location.href='./?v=35'+carry;return}
+ if(!canTravel())return
+ if(avenue&&i===0){location.href='./?v=36'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
  info.innerHTML='<b>'+n+'</b><br>'+desc
- if(!avenue&&!hall){
-  let walk=document.createElement('button');walk.textContent='Entra in stazione →'
-  walk.onclick=()=>{mapOpen(false);enter()};info.append(walk);return
- }
- if(!avenue&&x<10.64){
-  let walk=document.createElement('button');walk.textContent='Vai all’uscita →'
-  walk.onclick=()=>{mapOpen(false);cross(depart)};info.append(walk);return
- }
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=35&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=35&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=35&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=35&luogo=piazza'+carry
+  if(i===4){location.href='./?v=36&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=36&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=36&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=36&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=35&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=36&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -397,11 +396,17 @@ function bagOpen(on){
  $('#choices').hidden=on
 }
 function mapOpen(on){
+ if(on&&(!evidence.cartina||crossing||$('#rack')?.open))return
+ if(on&&!avenue){move(x);$('#say').textContent=''}
  if(on)hideDiscovery();if(tower&&on)Tower.stop()
  if(avenue&&on&&drone)drone.disconnect()
  bagOpen(false);$('#world').hidden=!on;$('#info').hidden=true
  $('main').classList.toggle('map',on);$('#mapKey').ariaLabel=$('#mapKey').title=on?'Chiudi mappa':'Mappa'
  $('#hover').textContent=''
+ if(on&&!canTravel()){
+  $('#info').hidden=false
+  $('#info').innerHTML='<b>«Tutte queste case…»</b><br>Nonno conosceva perfino chi abitava al secondo piano. Io non riconosco neanche il posto della foto.'
+ }
 }
 $('#mapKey').onclick=()=>mapOpen($('#world').hidden)
 $('#world aside').onclick=()=>mapOpen(false)
@@ -425,6 +430,7 @@ function setTargets(on){
  if(on)layoutTargets()
 }
 function selectTarget(item){
+ if(item.exitHall){move(item.x,item.fn);return}
  if(item.direct)cross(item.fn)
  else openWheel(item)
 }
@@ -451,7 +457,7 @@ function layoutTargets(){
   if(avenue&&it.n==='Vicolo'){v=423;ry=42}
   if(it===doorway){u=1410;v=490;ry=40}
   if(it===platform[1]){u=1236;v=718;ry=14}
-  if(hall&&it.direct)ry=190
+  if(hall&&(it.direct||it.exitHall))ry=190
   if(hall&&it.n==='Convalidatrice')ry=20
   const project=(x,y)=>avenue?streetPoint(x,y):screenPoint(x/1672,y/941)
   const [a,mid]=project(u,v),bottom=project(u,v+ry)[1]
@@ -477,10 +483,10 @@ function openWheel(item){
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
  bagOpen(false);$('#hover').textContent=''
  wheel.replaceChildren();wheel.dataset.index=index
- let list=avenue?item.actions:hall?[['see',item.n,item.fn]]:[
+ let list=avenue?item.actions:hall?item.actions||[['see',item.n,item.fn]]:[
  [['speak','Parla',converse],['see','Guarda',()=>say(ben,'Scommetto che sa già di chi sono figlio.')],['picture','Mostra foto',photo]],
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
- [['see','Leggi',item.fn],['map','Mappa',()=>mapOpen(true)]]
+ [['see','Leggi',item.fn],...(evidence.cartina?[['map','Mappa',()=>mapOpen(true)]]:[['heart','Osserva',()=>say(ben,'Dice dove sono. Sul dove andare mantiene un certo riserbo.')]])]
  ][index]
  wheel.classList.toggle('three',list.length===3)
  wheel.setAttribute('aria-label',item.n)
@@ -507,6 +513,7 @@ function positionWheel(){
  wheel.style.top=clamp(piazza&&items[j].n==='Torre degli orologi'?canvas.clientHeight*.365:b,d/2+max(58,canvas.clientWidth*.055),canvas.clientHeight-d/2-20)+'px'
 }
 window.onkeydown=e=>{
+ if($("#rack")?.open)return
  if(tower&&Tower.onLadder())return
  if((tower||cathedral||piazza||cloister)&&$('#finder')?.open)return
  if(tower&&Tower.stairs()&&['ArrowLeft','ArrowRight'].includes(e.key)&&$('#world').hidden&&!nextLine&&$('#opts').hidden){Tower.travel(e.key==='ArrowRight'?.9:.1);return}
@@ -525,12 +532,12 @@ if(!document.fullscreenEnabled)$('#fs').hidden=true
 const atlas=new Image;atlas.src='atlante.webp'
 const sites=[
  [3542,-355,'Stazione',0,'La banchina dove sono sceso.',1],
- [3237,341,'Viale Benadduci',4,'Il Chinatown, il bar della foto.',1],
+ [3237,341,'Viale Benadduci',4,'Il Chinatown, il posto della foto.',1],
  [2924,905,'San Catervo',3,'La cattedrale a est del centro storico.',1],
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
  [2677,1273,'San Nicola',2,'Sul nastro Ada dice «Cerca Fra Mario, al pozzo».',1]
 ]
-const visibleSite=i=>i===4&&!!evidence.tower?.end||i===0||i===1&&!!evidence.bar||(i===2||i===3)&&!!rightWay()
+const visibleSite=i=>canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
 let known=null,atlasReady=false,hideTimer
 function hideDiscovery(){
  clearTimeout(hideTimer)
@@ -538,7 +545,7 @@ function hideDiscovery(){
 }
 function updateSites(){
  const current=sites.map((_,i)=>visibleSite(i))
- const fresh=known?sites.filter((_,i)=>current[i]&&!known[i]):[]
+ const fresh=known?sites.filter((_,i)=>i>0&&current[i]&&!known[i]):[]
  known=current
  if(!fresh.length)return
  if(atlasReady)paintMap()
@@ -551,7 +558,12 @@ function updateSites(){
  hideTimer=setTimeout(hideDiscovery,fresh.length===1?4200:5500)
  cue(895)
 }
-$('#discovery').onclick=()=>mapOpen(true)
+$('#discovery').onclick=()=>{hideDiscovery();if(evidence.cartina)mapOpen(true)}
+function stationAlert(title,name){
+ hideDiscovery()
+ $('#discoveryTitle').textContent=title;$('#discoveryName').textContent=name
+ $('#discovery').hidden=false;hideTimer=setTimeout(hideDiscovery,4100);cue(730)
+}
 saveStation()
 window.addEventListener('pageshow',e=>{
  if(!e.persisted)return
@@ -679,6 +691,6 @@ function tick(ms){
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
 }
-const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar))requestAnimationFrame(tick)}).catch(()=>{
+const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel()))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
 })

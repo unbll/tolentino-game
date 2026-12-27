@@ -314,7 +314,7 @@ function menuTape(){
  move(x)
  menu(ben,'La voce di Ada. E quei due colpi subito dopo.',[['Riascolta',()=>startTape(true)],['Riponi',closeTalk]])
 }
-if(new URLSearchParams(location.search).get('luogo')==='viale'&&evidence.bar)loadStreet().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Il viale non si è caricato. Ricarica la pagina.'})
+if(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel())loadStreet().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Il viale non si è caricato. Ricarica la pagina.'})
 
 // Compare the print to the live shopfront. The near mullion and the reflected
 // sign move at different speeds, as they do through an actual viewfinder.
