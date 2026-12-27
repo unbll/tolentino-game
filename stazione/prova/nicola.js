@@ -1,6 +1,6 @@
 'use strict'
 const Chiostro=cloister?(()=>{
- const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate57')
+ const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate58')
  const speak=str=>say(ben,str,5),look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
  const obj=(n,v,pos,actions)=>({n,v,x:pos/143,get actions(){return actions()}})
  const mark=k=>{s[k]=true;saveStation();inventory()}
@@ -159,7 +159,7 @@ const Chiostro=cloister?(()=>{
   const i=active?(a<.45?3:a<.93?2:a<1.6?(s.done?5:4):a%1<.48?2:0):t%4.8<.16?1:0
   shadow(1095,654,71,7,.54)
   g.save();g.translate(1085,654);if(u>1100)g.scale(-1,1)
-  const h=172+sin(t*3)*.65,k=h/484,px=[255,757,1260,255,757,1262][i]
+  const h=172+sin(t*3)*.65,k=h/490,px=[254,757,1259,255,757,1262][i]
   Luce.actor('Fra Mario',friar,i%3*512,i>2?512:0,512,512,(i%3*512-px)*k,-502*k,512*k,512*k);g.restore()
   const da=t-awake
   shadow(548,640,58,6,.64)
