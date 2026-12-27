@@ -323,7 +323,7 @@ function testRoutes(i,n){
 function route(i,n,desc){
  if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=44'+carry;return}
+ if(avenue&&i===0){location.href='./?v=45'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -331,15 +331,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=44&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=44&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=44&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=44&luogo=piazza'+carry
+  if(i===4){location.href='./?v=45&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=45&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=45&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=45&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=44&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=45&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -363,7 +363,10 @@ canvas.onpointermove=Luce.track
 canvas.onpointerleave=Luce.clear
 window.addEventListener('blur',Luce.clear)
 canvas.addEventListener('pointerdown',Luce.clear,true)
-function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza||cloister?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){
+ if(crossing)return
+ if(piazza&&q>parkingLimit){q=parkingLimit;fn=blockedStreet}
+ if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza||cloister?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  if(crossing||tower&&Tower.blocked())return
  const [a,b]=coords(e),it=hit(a,b)
@@ -460,6 +463,7 @@ function setTargets(on){
  if(on)layoutTargets()
 }
 function selectTarget(item){
+ if(item.onApproach){wheel.hidden=true;move(item.x,item.onApproach);return}
  if(item.exitHall){move(item.x,item.fn);return}
  if(item.direct)cross(item.fn)
  else openWheel(item)
@@ -484,7 +488,7 @@ function layoutTargets(){
   let [u,v,rx,ry]=it.v
   // Anchor the shop window on the free pane, away from the screen and sign.
   if(avenue&&it.n==='Vetrina'){u=838;v=452;ry=34}
-  if(avenue&&it.n==='Vicolo'){v=443;ry=42}
+  if(avenue&&it.n==='Vicolo'){v=453;ry=42}
   if(it===doorway){u=1410;v=490;ry=40}
   if(it===platform[1]){u=1236;v=718;ry=14}
   if(hall&&(it.direct||it.exitHall))ry=190

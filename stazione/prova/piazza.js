@@ -1,6 +1,17 @@
 'use strict'
 const lino={u:235,y:455},remo={u:310,y:446}
-let props,scaffold,roof=false,skyQuip=''
+const parkingLimit=2220/143
+let parkingComplaints=0
+function blockedStreet(){
+ const lines=[
+  'Scusate, dovrei passare a piedi. Dove si mette il disco orario?',
+  '«Torno subito». Pure nonno diceva così. È rimasto all’estero quarant’anni.',
+  'Piazza della Libertà. La mia finisce qui, all’altezza del paraurti.',
+  'Ci passerei di profilo. Peccato che sia già di profilo.'
+ ]
+ say(ben,lines[parkingComplaints++%lines.length],5.4)
+}
+let cars,props,scaffold,roof=false,skyQuip=''
 function portico(speaker){
  const routine=()=>chat([
   [ben,'Scusate, ma che c’è da vedere?'],
@@ -29,9 +40,9 @@ function parking(){
 }
 // Perspective lines converge into the right edge of the municipal portico.
 function buildScaffold(){
- const c=document.createElement('canvas');c.width=1350;c.height=1400
- const a=c.getContext('2d');a.scale(2,2);a.translate(0,120)
- const pt=(i,j)=>[48+743*i/(5+i), (535-156*j-442)*5/(5+i)+442]
+ const c=document.createElement('canvas');c.width=1350;c.height=2120
+ const a=c.getContext('2d');a.scale(2,2);a.translate(0,480)
+ const pt=(i,j)=>[-12+658*i*16/(9*(7+i)),430+(105-171*j)*14/(14+i)]
  function line([x,y],[u,v],w,color){
   a.beginPath();a.moveTo(x,y);a.lineTo(u,v);a.strokeStyle=color;a.lineWidth=w;a.stroke()
  }
@@ -41,12 +52,12 @@ function buildScaffold(){
  }
  for(let i=0;i<9;i++){
   const w=5/(5+i)
-  for(let j=0;j<4;j++){
+  for(let j=0;j<6;j++){
    const p=pt(i,j),q=pt(i+1,j),r=pt(i+1,j+1),s=pt(i,j+1)
    a.beginPath();for(const b of [p,q,r,s])a.lineTo(...b)
    a.closePath();a.fillStyle=j?'#38546053':'#554b42ed';a.fill()
    if(!j)for(let k=1;k<24;k++)line(pt(i+k/24,j),pt(i+k/24,j+1),w*2,k%2?'#ffffff24':'#1f1b1b66')
-   if(j===3)continue
+   
    tube(p,r,3*w);if(i%2===0)tube(q,s,3*w)
    tube(pt(i,j+.44),pt(i+1,j+.44),3*w)
    line(s,r,13*w,'#442e21');line(s,r,9*w,'#b08357')
@@ -59,8 +70,8 @@ function buildScaffold(){
  }
  for(let i=0;i<=9;i++){
   const w=5/(5+i)
-  tube(pt(i,0),pt(i,4),7*w)
-  for(let j=0;j<4;j++){
+  tube(pt(i,0),pt(i,6),7*w)
+  for(let j=0;j<=6;j++){
    const [u,v]=pt(i,j)
    a.fillStyle='#402d28';a.fillRect(u-6*w,v-6*w,12*w,12*w)
    a.fillStyle='#dca36d';a.fillRect(u-5*w,v-5*w,9*w,5*w)
@@ -71,16 +82,19 @@ function buildScaffold(){
 function squareProps(){
  if(scrollXbar<650){
   shadow(303,519,290,13,.24,-.085)
-  g.drawImage(scaffold,0,-120,675,700)
+  g.drawImage(scaffold,0,-480,675,1060)
   shadow(277,570,99,10,.48,-.11)
   Luce.actor('Lino e Remo',props,0,0,1024,393,116,466,299,115)
  }
  if(scrollXbar+vw>2100){
-  for(const a of [2235,2420,2610]){
-   shadow(a+12,558,134,28,.54)
-   shadow(a,571,96,10,.72)
+  for(const a of [2332,2470,2609,2751]){
+   shadow(a+14,539,112,18,.58)
+   shadow(a,546,77,9,.8)
   }
-  Luce.actor('Auto in sosta',props,0,394,1024,props.height-394,2148,416,560,158)
+  Luce.actor('Auto in sosta',cars,0,0,1024,239,2250,418,574,131)
+  for(const a of [2388,2657])shadow(a,652,175,20,.78)
+  for(const a of [2338,2454,2593,2754])shadow(a,656,37,8,.85)
+  Luce.actor('Doppia fila',cars,0,266,1024,246,2228,514,606,147)
  }
 }
 const mayor={u:1685,y:443},seated={u:1729,y:443},vera={u:1986,y:453}
@@ -182,10 +196,11 @@ function squareItems(){
  {n:'Promessamesi',x:1555/143,v:[1686,514,26,55],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
  {n:'Gino',x:1830/143,v:[1730,514,23,55],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
  {n:'Vera',x:1864/143,v:[1986,536,42,73],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
- {n:'Torre degli orologi',x:1100/143,v:[1209,119,83,35],get actions(){return [...(freeMap||evidence.keyTower?[['exit','Entra',()=>location.href='./?v=44&luogo=torre'+carry]]:[]),['see','Guarda in su',()=>tilt(true)],['heart','Commenta',()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)]]}},
+ {n:'Torre degli orologi',x:1100/143,v:[1209,119,83,35],get actions(){return [...(freeMap||evidence.keyTower?[['exit','Entra',()=>location.href='./?v=45&luogo=torre'+carry]]:[]),['see','Guarda in su',()=>tilt(true)],['heart','Commenta',()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)]]}},
  {n:'Lino e Remo',x:403/143,v:[266,523,86,59],actions:[talk(()=>portico(lino)),look(()=>say(ben,'Le sedie del bar hanno le gambe. Questi hanno le radici.')),['heart','Chiedi a Remo',()=>portico(remo)]]},
- {n:'Auto in sosta',x:2270/143,v:[2428,499,280,76],actions:[look(parking),['heart','Commenta',()=>chat([[ben,'Piazza della Libertà.'],[ben,'Per i pedoni è rimasto il corridoio centrale.']])]]},
- {n:'Ponteggio',x:390/143,v:[280,283,242,150],outline:new Path2D('M46 35L528 298V477L46 535Z'),actions:[look(()=>say(ben,'Il portico del Comune. Nonno ci veniva a ripararsi dalla pioggia.')),['heart','Ascolta',()=>say(ben,'Riesco a sentire un piccione che cammina. E sono le dieci di lunedì.')]]},
+ {n:'Doppia fila',x:parkingLimit,v:[2535,600,275,64],onApproach:blockedStreet},
+ {n:'Auto in sosta',x:parkingLimit,v:[2537,485,285,63],actions:[look(parking),['heart','Commenta',()=>chat([[ben,'Piazza della Libertà.'],[ben,'I pedoni sono pregati di proseguire a bordo di un’altra macchina.']])]]},
+ {n:'Ponteggio',x:390/143,v:[321,266,320,183],outline:new Path2D('M0 0H645V484L0 535Z'),actions:[look(()=>say(ben,'Il portico del Comune. Nonno ci veniva a ripararsi dalla pioggia.')),['heart','Ascolta',()=>say(ben,'Riesco a sentire un piccione che cammina. E sono le dieci di lunedì.')]]},
  {n:'Cartello dei lavori',x:651/143,v:[518,538,62,54],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
  ]
 }
@@ -203,7 +218,7 @@ const squareHeight=1194, rise=squareHeight-724, clockX=1209
 let lift=0,looking=false,upButton,downButton,enterClock
 function tilt(on,other=false){
  if(on&&(!$('#world').hidden||nextLine||!$('#deck').hidden||$('#finder')?.open))return
- if(on){roof=other;skyQuip=other?(folio.roofSeen?'Il piccione è ancora lì. Io, al posto suo, avrei già spostato la macchina.':'Tre macchine appena lavate. Capisco perché i piccioni si siano messi in fila.'):''}
+ if(on){roof=other;skyQuip=other?(folio.roofSeen?'Il piccione è ancora lì. Io, al posto suo, avrei già spostato la macchina.':'Sei macchine appena lavate. Capisco perché i piccioni si siano messi in fila.'):''}
  looking=on
  if(on){
   move(x);action=null;turn=null;speed=0;setTargets(false);hideDiscovery()
@@ -233,7 +248,7 @@ function squareControls(){
  enterClock=control('enterClock','Entra nella torre',false)
  enterClock.style.cssText='bottom:18%;left:50%;position:absolute;z-index:4;transform:translateX(-50%);border:1px solid #ffd587bd;background:#221c2ce6;color:#fff3ce;padding:.55em .9em;border-radius:2em;font:bold clamp(12px,1.14cqw,20px) Georgia'
  enterClock.textContent='Entra nella torre'
- enterClock.onclick=()=>location.href='./?v=44&luogo=torre'+carry
+ enterClock.onclick=()=>location.href='./?v=45&luogo=torre'+carry
  window.addEventListener('keydown',e=>{
   if(looking||lift>0){
    if(['Escape','ArrowDown','Enter',' '].includes(e.key))tilt(false)
@@ -320,8 +335,8 @@ async function loadSquare(){
  $('main').classList.add('viale')
  document.title='Ben Detto • Piazza della Libertà'
  catBackdrop=img('piazza');const sheet=img('troupe')
- props=img('sosta');scaffold=buildScaffold()
- await Promise.all([ready,catBackdrop.decode(),sheet.decode(),props.decode()])
+ cars=img('auto');props=img('sosta');scaffold=buildScaffold()
+ await Promise.all([ready,catBackdrop.decode(),sheet.decode(),props.decode(),cars.decode()])
  catWidth=catBackdrop.width*squareHeight/catBackdrop.height
  volunteer=keyOut(sheet)
  if(atlasReady)paintMap()
