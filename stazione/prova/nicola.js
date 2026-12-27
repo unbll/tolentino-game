@@ -1,6 +1,6 @@
 'use strict'
 const Chiostro=cloister?(()=>{
- const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate58')
+ const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate59')
  const speak=str=>say(ben,str,5),look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
  const obj=(n,v,pos,actions)=>({n,v,x:pos/143,get actions(){return actions()}})
  const mark=k=>{s[k]=true;saveStation();inventory()}
