@@ -171,7 +171,7 @@ const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contra
 const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bifora')]
 const save=()=>saveStation(),stairs=()=>state.room%2===0
 let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
-const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=42&luogo=piazza'+carry
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=43&luogo=piazza'+carry
 const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
 function stop(){dest=q;vel=0;pending=-1}
 function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
@@ -483,7 +483,11 @@ async function init(){
  await Promise.all([stairReady,ready,rooms[1].decode(),rooms[3].decode()])
  canvas.width=1280;canvas.height=720
  if(atlasReady)paintMap()
- enterRoom(state.room,state.step)
+ const floorChoice=freeMap?query.get('piano'):null
+ if(floorChoice!==null&&/^[0-3]$/.test(floorChoice)){
+  state.room=Number(floorChoice)
+  enterRoom(state.room,0)
+ }else enterRoom(state.room,state.step)
  requestAnimationFrame(tick)
 }
 init().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Ricarica la torre.';$('#tip').style.animation='none'})

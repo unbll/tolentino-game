@@ -228,7 +228,7 @@ function changeSide(on){
 
 }
 function depart(){
- if(!evidence.cartina)return say(ben,evidence.bar?'Viale Benadduci. Perfetto. Se solo le strade avessero un indice.':'Mi serve una cartina. Ho già fatto ottomila chilometri a intuito.',5)
+ if(!freeMap&&!evidence.cartina)return say(ben,evidence.bar?'Viale Benadduci. Perfetto. Se solo le strade avessero un indice.':'Mi serve una cartina. Ho già fatto ottomila chilometri a intuito.',5)
  mapOpen(true)
 }
 function enter(){cross(doorway.fn)}
@@ -236,7 +236,10 @@ function enter(){cross(doorway.fn)}
 let items=platform
 let recording=null
 const slot=new URLSearchParams(location.search).get('prova'),trial=['27','36','40','42'].includes(slot)
-const slotSuffix=trial?'.prova'+slot:'',carry=trial?'&prova='+slot:''
+const query=new URLSearchParams(location.search)
+const mode=['storia','test'].includes(query.get('modo'))?query.get('modo'):''
+const freeMap=mode==='test'
+const slotSuffix=mode?'.'+mode:trial?'.prova'+slot:'',carry=mode?'&modo='+mode:trial?'&prova='+slot:''
 const landing='ben.banchina.22'+slotSuffix,chapterKey='ben.forestiero.12a'+slotSuffix
 let evidence={}
 try{evidence=JSON.parse(localStorage.getItem(landing))||{}}catch{}
@@ -253,20 +256,20 @@ if(evidence.cartina===undefined){
  evidence.cartina=!!(evidence.sites||evidence.negative||evidence.tower||evidence.bar&&['paper','glass','archive','leaf','spot','match','broadcast','tuned','time','poster'].some(k=>evidence[k]))
  if(evidence.cartina)evidence.bar=true
 }
-const canTravel=()=>!!(evidence.cartina&&evidence.bar)
+const canTravel=()=>freeMap||!!(evidence.cartina&&evidence.bar)
 function saveStation(){
- $('#mapKey').hidden=!evidence.cartina
+ $('#mapKey').hidden=!(freeMap||evidence.cartina)
  updateSites()
  try{localStorage.setItem(landing,JSON.stringify(evidence))}catch{}
  $('#flyer').hidden=!evidence.poster
  $('#tape').dataset.label=evidence.spot?'Spot delle autolinee':'Registratore'
  $('#tape').classList.toggle('saved',!!evidence.spot)
 }
-const rightWay=()=>canTravel()&&evidence.sites&&evidence.poster&&evidence.spot
+const rightWay=()=>freeMap||canTravel()&&evidence.sites&&evidence.poster&&evidence.spot
 const cathedral=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='catervo'
 const piazza=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='piazza'
-const tower=!!(evidence.negative&&evidence.keyTower&&rightWay()&&new URLSearchParams(location.search).get('luogo')==='torre')
-const cloister=canTravel()&&!!evidence.tower?.end&&new URLSearchParams(location.search).get('luogo')==='nicola'
+const tower=!!((freeMap||evidence.negative&&evidence.keyTower&&rightWay())&&new URLSearchParams(location.search).get('luogo')==='torre')
+const cloister=(freeMap||canTravel()&&!!evidence.tower?.end)&&new URLSearchParams(location.search).get('luogo')==='nicola'
 function pocketNote(){
  bagOpen(false)
  say(ben,'Mostra della radio. Catalogo a San Catervo e pianta in Piazza della Libertà.',6);evidence.sites=true;saveStation()
@@ -297,9 +300,30 @@ function tapeTick(){
  endTape();if(avenue&&!replay)cutTape()
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
+// Test travel bypasses location gates only. Clues and inventory still belong to the player.
+function testRoutes(i,n){
+ const info=$('#info')
+ info.hidden=false
+ info.replaceChildren()
+ const heading=document.createElement('b')
+ heading.textContent=n
+ info.append(heading)
+ const jump=(title,dest)=>{
+  const button=document.createElement('button')
+  button.textContent=title
+  button.onclick=()=>location.href='./?modo=test&luogo='+dest
+  info.append(button)
+ }
+ if(i===0){jump('Banchina','binari');jump('Sala d’attesa','attesa')}
+ if(i===3){
+  jump('Piazza','piazza')
+  ;['Prima scala','Archivio','Scala degli ingranaggi','Cella campanaria'].forEach((title,k)=>jump(title,'torre&piano='+k))
+ }
+}
 function route(i,n,desc){
+ if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=42'+carry;return}
+ if(avenue&&i===0){location.href='./?v=43'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -307,15 +331,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=42&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=42&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=42&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=42&luogo=piazza'+carry
+  if(i===4){location.href='./?v=43&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=43&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=43&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=43&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=42&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=43&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -402,7 +426,7 @@ function bagOpen(on){
  $('#choices').hidden=on
 }
 function mapOpen(on){
- if(on&&(!evidence.cartina||crossing||$('#rack')?.open))return
+ if(on&&(!freeMap&&!evidence.cartina||crossing||$('#rack')?.open))return
  if(on&&!avenue){move(x);$('#say').textContent=''}
  if(on)hideDiscovery();if(tower&&on)Tower.stop()
  if(avenue&&on&&drone)drone.disconnect()
@@ -460,7 +484,7 @@ function layoutTargets(){
   let [u,v,rx,ry]=it.v
   // Anchor the shop window on the free pane, away from the screen and sign.
   if(avenue&&it.n==='Vetrina'){u=838;v=452;ry=34}
-  if(avenue&&it.n==='Vicolo'){v=423;ry=42}
+  if(avenue&&it.n==='Vicolo'){v=433;ry=42}
   if(it===doorway){u=1410;v=490;ry=40}
   if(it===platform[1]){u=1236;v=718;ry=14}
   if(hall&&(it.direct||it.exitHall))ry=190
@@ -543,7 +567,12 @@ const sites=[
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
  [2677,1273,'San Nicola',2,'Sul nastro Ada dice «Cerca Fra Mario, al pozzo».',1]
 ]
-const visibleSite=i=>canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
+if(freeMap){
+ $('#world').classList.add('freeMap')
+ $('#world small').textContent='Test · Mappa libera'
+ sites[4][4]='Il chiostro di San Nicola.'
+}
+const visibleSite=i=>freeMap||canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
 let known=null,atlasReady=false,hideTimer
 function hideDiscovery(){
  clearTimeout(hideTimer)
@@ -711,4 +740,9 @@ function stationFrame(dt){
 }
 const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel()))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
+})
+
+if(freeMap)ready.then(()=>{
+ if(!query.has('luogo'))mapOpen(true)
+ else if(query.get('luogo')==='attesa')changeSide(true)
 })

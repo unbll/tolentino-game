@@ -22,3 +22,10 @@ Per un profilo preciso impostare outline con un Path2D nelle coordinate della sc
 ## Verifica
 
 Dalla radice del progetto eseguire `python tests/interazioni.py` con Playwright e Chromium installati. Il test usa un browser isolato e un server locale. Verifica le scene esistenti e una scena di prova senza grafica dedicata. Aggiungere i nuovi luoghi al percorso di test.
+
+## Link permanenti per ogni aggiornamento
+
+- Storia da condividere — https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia
+- Test con mappa libera — https://unbll.github.io/tolentino-game/stazione/prova/?modo=test
+
+Mantenere separati i salvataggi e conservare il parametro modo nei trasferimenti. Ogni nuovo luogo deve essere raggiungibile in test senza indizi preliminari. Aggiungere i sottoambienti alla scelta del rispettivo luogo, come per Stazione e Piazza della Libertà. Gli enigmi restano giocabili.
