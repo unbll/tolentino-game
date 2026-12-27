@@ -297,7 +297,7 @@ function tapeTick(){
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=38'+carry;return}
+ if(avenue&&i===0){location.href='./?v=39'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -305,15 +305,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=38&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=38&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=38&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=38&luogo=piazza'+carry
+  if(i===4){location.href='./?v=39&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=39&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=39&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=39&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=38&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=39&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -441,7 +441,7 @@ function selectTarget(item){
 function layoutTargets(){
  if(!showTargets)return
  const w=canvas.clientWidth,h=canvas.clientHeight
- const key=[w,h,avenue?Math.round(scrollXbar*2):scale.toFixed(3),hall].join('/')
+ const key=[w,h,avenue?Math.round(scrollXbar*2):scale.toFixed(3),hall,...items.map(it=>it.n+':'+it.v.join(','))].join('/')
  if(key===lastLayout)return
  lastLayout=key
  if(labels.childElementCount!==items.length||items.some((it,i)=>labels.children[i].textContent!==it.n)){
@@ -487,11 +487,11 @@ function openWheel(item){
  if(!wheel.hidden&&wheel.dataset.index==index){wheel.hidden=true;return}
  bagOpen(false);$('#hover').textContent=''
  wheel.replaceChildren();wheel.dataset.index=index
- let list=avenue?item.actions:hall?item.actions||[['see',item.n,item.fn]]:[
+ let list=item.actions??(hall?[['see',item.n,item.fn]]:[
  [['speak','Parla',converse],['see','Guarda',()=>say(ben,'Scommetto che sa già di chi sono figlio.')],['picture','Mostra foto',photo]],
  [['see','Guarda',item.fn],['heart','Saluta',()=>{awake=t;say(ben,'Ciao. Finalmente qualcuno che non mi chiede di chi sono figlio.')}]],
  [['see','Leggi',item.fn],...(evidence.cartina?[['map','Mappa',()=>mapOpen(true)]]:[['heart','Osserva',()=>say(ben,'Dice dove sono. Sul dove andare mantiene un certo riserbo.')]])]
- ][index]
+ ][index])
  wheel.classList.toggle('three',list.length===3)
  wheel.setAttribute('aria-label',item.n)
  const title=document.createElement('strong')
@@ -690,11 +690,22 @@ function tick(ms){
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
  Luce.frame()
- if(avenue){cloister?Chiostro.frame(dt):tower?Tower.frame(dt):piazza?squareFrame(dt):cathedral?catFrame(dt):streetFrame(dt);layoutTargets();requestAnimationFrame(tick);return}
- camera(dt);animate(dt);actors();tapeTick();layoutTargets()
+ if(avenue){
+  if(cloister)Chiostro.frame(dt)
+  else if(tower)Tower.frame(dt)
+  else if(piazza)squareFrame(dt)
+  else if(cathedral)catFrame(dt)
+  else streetFrame(dt)
+ }else stationFrame(dt)
+ Luce.finish()
+ layoutTargets()
+ requestAnimationFrame(tick)
+}
+function stationFrame(dt){
+ camera(dt);animate(dt);actors();tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
- if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t);requestAnimationFrame(tick)
+ if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t)
 }
 const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel()))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'

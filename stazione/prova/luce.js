@@ -32,10 +32,12 @@ const Luce=(()=>{
  'Scala inferiore':'M20 582V236Q87 122 163 236V566Z',
  'Scala superiore':'M1563 563V253Q1563 187 1641 113Q1715 184 1715 247V570Z'
  }
- const people=new Set(['Pensionato','Cane','Promessamesi','Gino','Vera','Elsa','Nello','Cesare','Mariuccio','Ivo','Aldo','Fra Mario'])
+ const painted=new Set(),actors=new Set()
+ let selected=null
  function track(e){mouse=e.pointerType==='mouse'?[e.clientX,e.clientY]:null}
  function clear(){mouse=null;focus='';$('#hover').textContent='';canvas.style.cursor=''}
  function frame(){
+  painted.clear();actors.clear();selected=null
   const blocked=crossing||nextLine||!wheel.hidden||!$('#deck').hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')||$('main').classList.contains('sky')||tower&&Tower.blocked()||$('#rack')?.open||$('#finder')?.open
   all=showTargets&&!blocked
   focus=''
@@ -44,7 +46,7 @@ const Luce=(()=>{
    const r=canvas.getBoundingClientRect(),px=mouse[0]-r.left,py=mouse[1]-r.top
    const it=hit(px,py)
    if(it){
-    focus=it.n
+    selected=it;focus=it.n
     const [u,v,,h]=it.v
     let [a,b]=avenue?streetPoint(u,v-h):screenPoint(u/1672,(v-h)/941)
     if(tag.textContent!==focus)tag.textContent=focus
@@ -60,6 +62,8 @@ const Luce=(()=>{
  function actor(n,im,sx,sy,sw,sh,x,y,w,h){
   g.drawImage(im,sx,sy,sw,sh,x,y,w,h)
   if(!lit(n)&&!(n==='Promessamesi'&&lit('Gino')))return
+  actors.add(n)
+  if(n==='Promessamesi'&&piazza)actors.add('Gino')
   let cache=masks.get(im)
   if(!cache){cache=new Map();masks.set(im,cache)}
   const key=[sx,sy,sw,sh].join('/')
@@ -78,7 +82,7 @@ const Luce=(()=>{
    c=mask;cache.set(key,c)
   }
   g.save()
-  if(!all&&n==='Promessamesi'){
+  if(!all&&piazza&&n==='Promessamesi'){
    g.beginPath();g.rect(focus==='Gino'?x+w*.5:x-10,y-10,w*.5+10,h+20);g.clip()
   }
   g.globalAlpha=all?.86:.98
@@ -86,37 +90,48 @@ const Luce=(()=>{
   g.restore()
  }
  const geometry=new Map(),probe=document.createElement('canvas').getContext('2d')
- function outline(n){
+ function fits(p,it){
+  const [u,v,w,h]=it.v
+  return [[0,0],[.5,0],[-.5,0],[0,.5],[0,-.5]].some(([a,b])=>probe.isPointInPath(p,u+a*w,v+b*h))
+ }
+ function outline(it){
+  if(it.outline!==undefined)return it.outline
+  const n=it.n
   const key=cloister&&n==='Panchina'?'Panca del chiostro':n
-  if(geometry.has(key))return geometry.get(key)
+  if(geometry.has(key))return fits(geometry.get(key),it)?geometry.get(key):null
   const shape=key==='Panca del chiostro'?[395,466,144,56,4]:vector[n]
   if(!shape)return null
   const p=typeof shape==='string'?new Path2D(shape):new Path2D()
   if(Array.isArray(shape))p.roundRect(...shape)
   geometry.set(key,p)
-  return p
+  return fits(p,it)?p:null
  }
  function edgeHit(x,y){
   if(tower&&Tower.stairs())return
   return items.find(it=>{
-   const p=outline(it.n)
+   const p=outline(it)
    return p&&probe.isPointInPath(p,x,y)
   })
  }
- function scenery(){
+ function scenery(finalPass=false){
   if(!all&&!focus)return
   g.save();g.lineJoin='round'
-  for(const {n,v:[u,v,w,h]} of items){
-   if(!lit(n)||people.has(n))continue
+  for(const it of items){
+   const {n,v:[u,v,w,h]}=it
+   if(painted.has(it)||actors.has(n)||(!all&&it!==selected&&!(tower&&Tower.stairs()&&n===focus)))continue
    if(avenue&&(u+w<scrollXbar||u-w>scrollXbar+vw))continue
-   const shape=outline(n),p=shape||new Path2D()
+   const shape=outline(it)
+   if(!finalPass&&!shape&&n!=='Orologio'&&!(tower&&Tower.stairs()))continue
+   painted.add(it)
+   const p=shape||new Path2D()
    if(!shape){
-    if(n==='Orologio')p.arc(u,v,47,0,2*pi)
+    if(hall&&n==='Orologio')p.arc(u,v,47,0,2*pi)
     else if(tower&&Tower.stairs())p.roundRect(u-w,v-h,w*2,h*2,4)
     else{
-     const r=g.createRadialGradient(u,v,0,u,v,max(w,h)*1.3)
+     g.save();g.translate(u,v);g.scale(max(1,w),max(1,h))
+     const r=g.createRadialGradient(0,0,0,0,0,1.3)
      r.addColorStop(0,'#fff6a2a3');r.addColorStop(.58,'#ffd34155');r.addColorStop(1,'#ffb43200')
-     g.fillStyle=r;g.fillRect(u-1.4*w,v-1.4*h,2.8*w,2.8*h);continue
+     g.fillStyle=r;g.fillRect(-1.4,-1.4,2.8,2.8);g.restore();continue
     }
    }
    g.save()
@@ -129,5 +144,14 @@ const Luce=(()=>{
   }
   g.restore()
  }
- return {track,clear,frame,actor,scenery,edgeHit}
+ // Every scene, including ones with no custom art pass, shares this fallback.
+ function finish(){
+  if(!all&&!focus)return
+  g.save()
+  if(avenue)g.setTransform(canvas.width/vw,0,0,canvas.height/724,-scrollXbar*canvas.width/vw,0)
+  else g.setTransform(canvas.width/1672,0,0,canvas.height/941,0,0)
+  scenery(true)
+  g.restore()
+ }
+ return {track,clear,frame,finish,actor,scenery,edgeHit}
 })()
