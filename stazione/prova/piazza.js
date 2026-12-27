@@ -252,6 +252,38 @@ function squareInventory(){
  }
  b.ariaLabel=b.dataset.label=plan()?'Pianta':'Prova di stampa'
 }
+// Coordinates in the centre tile, normalized to a 1560px-wide drawing.
+function drawFacadeDials(left,width){
+ g.save();g.translate(left,-rise);g.scale(width/1560,squareHeight/(1788*1560/1430))
+ const circle=(r,color,x=0,y=0)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+ const hand=(angle,r,w)=>{g.save();g.rotate(angle);g.strokeStyle='#342632';g.lineWidth=w;g.beginPath();g.moveTo(0,9);g.lineTo(0,-r);g.stroke();g.restore()}
+ for(let i of [0,1,3]){
+  g.save();g.translate([409,410,410,411][i],[601,718,836,957][i])
+  if(i===3){g.beginPath();g.rect(-60,-58,120,90);g.clip()}
+  const paper=g.createRadialGradient(-13,-16,3,0,0,49)
+  paper.addColorStop(0,'#fff6dc');paper.addColorStop(.83,'#f5dfbd');paper.addColorStop(1,'#c59869')
+  circle(50,paper)
+  if(i===0){
+   circle(35,'#59422e');circle(33,'#293040');circle(26,'#edc775');circle(25,'#293040',-12,-4)
+  }else{
+   const count=i===1?6:31
+   g.textAlign='center';g.textBaseline='middle'
+   for(let j=0;j<count;j++){
+    const a=2*Math.PI*j/count
+    g.fillStyle='#37272a';g.font=i===1?'bold 17px Georgia':'bold 8px Georgia'
+    g.fillText(i===1?['VI','I','II','III','IV','V'][j]:j+1,39*Math.sin(a),-39*Math.cos(a))
+   }
+   if(i===3){
+    for(let j=0;j<7;j++){const a=j*Math.PI*2/7;g.fillText('DLMMGVS'[j],23*Math.sin(a),-23*Math.cos(a))}
+    hand(1.75,37,2);hand(-1,23,3)
+   }else hand(2.56,35,3)
+   circle(4,'#352623')
+  }
+  g.restore()
+ }
+ g.restore()
+}
+
 const squareHeight=809*2.24, rise=643*2.24-438, clockX=1838, centerLeft=653*2.24
 let lift=0,looking=false,upButton,downButton,enterClock
 function tilt(on,other=false){
@@ -284,7 +316,7 @@ function squareControls(){
  upButton=control('liftView','Guarda in su',true)
  downButton=control('dropView','Torna in piazza',false)
  enterClock=control('enterClock','Entra nella torre',false)
- enterClock.style.cssText='bottom:18%;left:50%;position:absolute;z-index:4;transform:translateX(-50%);border:1px solid #ffd587bd;background:#221c2ce6;color:#fff3ce;padding:.55em .9em;border-radius:2em;font:bold clamp(12px,1.14cqw,20px) Georgia'
+ enterClock.style.cssText='bottom:18%;left:76%;position:absolute;z-index:4;transform:translateX(-50%);border:1px solid #ffd587bd;background:#221c2ce6;color:#fff3ce;padding:.55em .9em;border-radius:2em;font:bold clamp(12px,1.14cqw,20px) Georgia'
  enterClock.textContent='Entra nella torre'
  enterClock.onclick=()=>location.href='./?v=47&luogo=torre'+carry
  window.addEventListener('keydown',e=>{
@@ -325,13 +357,14 @@ function squareFrame(dt){
  upButton.hidden=!!(looking||lift||nextLine||showTargets||!wheel.hidden||!$('#world').hidden||!$('#choices').hidden&&$('#choices').childElementCount||!$('#deck').hidden||$('#pouch').classList.contains('open')||!$('#discovery').hidden||!$('#opts').hidden)
  upButton.style.left=right?'50%':clamp(rel+(rel<.44?.21:-.21),.22,.72)*100+'%'
  enterClock.hidden=!(looking&&!roof&&lift===1&&(freeMap||evidence.keyTower))
- downButton.hidden=!looking
+ downButton.hidden=!looking;downButton.style.left=roof?'50%':'76%'
  g.save();g.scale(1672/span,941/wide);g.translate(-cam,eased*rise-viewTop*(1-eased))
  // Register all three HD strips against one source panorama in world coordinates.
  let edge=0
  for(const tile of squareTiles){
   const w=tile.width*catWidth/4292
   if(edge<cam+span&&edge+w>cam)g.drawImage(tile,edge,-rise,w+.5,squareHeight)
+  if(tile===squareTiles[1]&&lift>0)drawFacadeDials(edge,w+.5)
   edge+=w
  }
  drawSquareGround()

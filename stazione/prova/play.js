@@ -317,7 +317,7 @@ function testRoutes(i,n){
  if(i===0){jump('Banchina','binari');jump('Sala d’attesa','attesa')}
  if(i===3){
   jump('Piazza','piazza')
-  ;['Prima scala','Archivio','Scala degli ingranaggi','Cella campanaria'].forEach((title,k)=>jump(title,'torre&piano='+k))
+  ;['Prima scala','Archivio','Scala dei quadranti','Cella campanaria'].forEach((title,k)=>jump(title,'torre&piano='+k))
  }
 }
 function route(i,n,desc){
