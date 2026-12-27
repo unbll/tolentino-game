@@ -1,5 +1,5 @@
 'use strict'
-const viewHeight=piazza?616:724,viewTop=piazza?85:0,vw=1672*viewHeight/941
+const viewHeight=724,viewTop=0,vw=1672*viewHeight/941
 let scrollXbar=0,rideAt=4.5,rideStart=-100,origin=0,drone
 const locals=[
  {name:'Gino',u:342,h:149,f:4},{name:'Nello',u:457,h:148,f:5},{name:'Cesare',u:565,h:143,f:6},
