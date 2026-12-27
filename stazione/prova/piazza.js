@@ -1,5 +1,5 @@
 'use strict'
-const mayor={u:936,y:413},seated={u:1010,y:413},vera={u:1380,y:397}
+const mayor={u:1687,y:454},seated={u:1727,y:454},vera={u:1986,y:453}
 const scrap=()=>folio.bag.includes('Scarto'),plan=()=>folio.done.includes(3)
 function collectSquare(k){
  if(!folio.bag.includes(k))folio.bag.push(k)
@@ -95,11 +95,11 @@ function squareItems(){
  const look=f=>['see','Guarda',f]
  const talk=f=>['speak','Parla',f]
  return [
- {n:'Promessamesi',x:763/143,v:[936,512,44,87],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
- {n:'Gino',x:1145/143,v:[1019,512,38,86],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
- {n:'Vera',x:1220/143,v:[1380,514,55,98],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
- {n:'Torre degli orologi',x:576/143,v:[730,230,54,190],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=34&luogo=torre'+carry]]:[]),look(()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)),['map','Mappa',()=>mapOpen(true)]]}},
- {n:'Cartello dei lavori',x:456/143,v:[305,539,76,71],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
+ {n:'Promessamesi',x:1555/143,v:[1686,514,26,55],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
+ {n:'Gino',x:1830/143,v:[1730,514,23,55],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
+ {n:'Vera',x:1864/143,v:[1986,536,42,73],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
+ {n:'Torre degli orologi',x:1100/143,v:[1209,101,83,60],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=35&luogo=torre'+carry]]:[]),['see','Guarda in su',()=>tilt(true)],['heart','Commenta',()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)]]}},
+ {n:'Cartello dei lavori',x:651/143,v:[518,538,62,54],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
  ]
 }
 function squareInventory(){
@@ -112,20 +112,77 @@ function squareInventory(){
  }
  b.ariaLabel=b.dataset.label=plan()?'Pianta':'Prova di stampa'
 }
+const squareHeight=1194, rise=squareHeight-724, clockX=1209
+let lift=0,looking=false,upButton,downButton
+function tilt(on){
+ if(on&&(!$('#world').hidden||nextLine||!$('#deck').hidden||$('#finder')?.open))return
+ looking=on
+ if(on){
+  move(x);action=null;turn=null;speed=0;setTargets(false);hideDiscovery()
+  $('#hover').textContent='';$('#say').textContent=''
+  $('main').classList.add('sky')
+ }
+}
+function squareControls(){
+ canvas.addEventListener("touchstart",e=>e.preventDefault(),{passive:false})
+ const style=document.createElement('style')
+ style.textContent=`
+ .sky :is(#tools,#wheel,#pouch,#mapKey,#targets,#hover,#say,#choices){visibility:hidden}
+ #liftView,#dropView{position:absolute;z-index:4;transform:translateX(-50%);color:#fff3ce;background:#221c2ce6;border:1px solid #ffd587bd;box-shadow:0 2px 6px #32170e54;font:bold clamp(12px,1.14cqw,20px) Georgia;display:flex;align-items:center;gap:.45em;padding:.5em .9em;border-radius:2em;min-height:32px}
+ #liftView{top:3%}#dropView{bottom:4%;left:50%}
+ #liftView:hover,#dropView:hover{background:#ffdf95;color:#2d2030}
+ #liftView svg,#dropView svg{width:1em;height:1em}
+ #dropView svg{transform:rotate(180deg)}
+ `
+ document.head.append(style)
+ function control(id,name,on){
+  let b=document.createElement('button');b.id=id;b.hidden=true
+  b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L8 6L14 12M4 6L8 2L12 6"/></svg>'+name
+  b.onclick=()=>tilt(on);$('main').append(b);return b
+ }
+ upButton=control('liftView','Guarda in su',true)
+ downButton=control('dropView','Torna in piazza',false)
+ window.addEventListener('keydown',e=>{
+  if(looking||lift>0){
+   if(['Escape','ArrowDown','Enter',' '].includes(e.key))tilt(false)
+   e.preventDefault();e.stopImmediatePropagation()
+  }else if(e.key==='ArrowUp'&&!upButton.hidden){e.preventDefault();tilt(true)}
+ },true)
+ canvas.addEventListener('pointerdown',e=>{
+  if(looking||lift>0){e.stopImmediatePropagation();tilt(false)}
+ },true)
+ canvas.addEventListener('wheel',e=>{
+  if(e.deltaY<-8&&!upButton.hidden)tilt(true)
+  else if(e.deltaY>8&&looking)tilt(false)
+ },{passive:true})
+}
 function squareFrame(dt){
- animate(dt)
+ if(!looking&&!lift)animate(dt)
  const u=x*143
- scrollXbar+=(clamp(u-vw*.47,0,catWidth-vw)-scrollXbar)*(1-Math.exp(-dt*6))
- g.save();g.scale(1672/vw,941/724);g.translate(-scrollXbar,0)
- g.drawImage(catBackdrop,0,0,catWidth,724)
+ lift=clamp(lift+(looking?1:-1)*dt*(matchMedia('(prefers-reduced-motion: reduce)').matches?80:1.04))
+ const eased=lift*lift*(3-2*lift)
+ if(!looking&&!lift)$('main').classList.remove('sky')
+ const lateral=clamp(u-vw*.47,0,catWidth-vw)
+ scrollXbar+=(lateral-scrollXbar)*(1-Math.exp(-dt*6))
+ const cam=scrollXbar+(clockX-vw/2-scrollXbar)*eased
+ const rel=(clockX-scrollXbar)/vw
+ upButton.hidden=!!(looking||lift||rel<.09||rel>.89||nextLine||showTargets||!wheel.hidden||!$('#world').hidden||!$('#choices').hidden&&$('#choices').childElementCount||!$('#deck').hidden||$('#pouch').classList.contains('open')||!$('#discovery').hidden||!$('#opts').hidden)
+ upButton.style.left=(rel+(rel<.26?.16:-.16))*100+'%'
+ downButton.hidden=!looking
+ g.save();g.scale(1672/vw,941/724);g.translate(-cam,eased*rise)
+ g.drawImage(catBackdrop,0,-rise,catWidth,squareHeight)
  if($('#ambient').checked){
   for(let i=0;i<42;i++){
    g.fillStyle='rgba(255,239,181,'+(.35+.25*sin(i+t*2))+')'
    g.fillRect((i*71+11*t)%catWidth,235+i*61%361+9*sin(i+t),2,2)
   }
+  for(let j=0;j<3;j++){
+   const a=620+(t*51+j*43)%1090,b=-322+j*22+14*sin(t+j),w=5*sin(9*t+j)
+   g.strokeStyle='#483c39';g.lineWidth=1.6;g.beginPath();g.moveTo(a-9,b+w);g.quadraticCurveTo(a-4,b-4,a,b);g.quadraticCurveTo(a+4,b-4,a+9,b+w);g.stroke()
+  }
  }
- shadow(313,609,91,7,.38)
- g.save();g.translate(304,526);g.rotate(-.035)
+ shadow(525,586,62,5,.44)
+ g.save();g.translate(518,525);g.scale(.74,.74);g.rotate(-.035)
  for(const j of [-55,55]){g.fillStyle='#452e26';g.fillRect(j,-39,8,121);g.fillStyle='#bf8661';g.fillRect(j,-39,4,119)}
  g.fillStyle='#412c23';g.fillRect(-75,-41,150,84);g.fillStyle='#f6d79d';g.fillRect(-72,-38,144,76)
  g.textAlign='center';g.fillStyle='#982e19';g.font='bold 17px Georgia';g.fillText('LAVORI',0,-14)
@@ -135,20 +192,21 @@ function squareFrame(dt){
  const m=who===mayor&&mayor.stop>t?1:who===seated&&seated.stop>t?2:0
  const v=who===vera&&vera.stop>t&&folio.printSeen&&!scrap()?2:folio.printSeen||m===2?1:0
  const k=volunteer.width/750
- shadow(990,606,127,9,.56)
- g.drawImage(volunteer,m*250*k,270*k,250*k,230*k,868,405,217,200)
- shadow(1388,612,50,5,.59)
- g.drawImage(volunteer,v*250*k,0,250*k,266*k,1274,404+sin(t*3),202,215)
- shadow(u+25,659,79,7,.46);shadow(u,660,38,5,.66)
- g.save();g.translate(u,660);g.scale(.83,.83);drawBen(0,0);g.restore();g.restore()
+ // Scene depth follows foot contact. The bench is behind the camera operator.
+ shadow(1730,567,81,8,.38,.07);shadow(1711,563,58,5,.69)
+ g.drawImage(volunteer,m*250*k,270*k,250*k,230*k,1655,470,104,96)
+ shadow(2023,604,53,5,.33,.11);shadow(1986,601,23,4,.62)
+ g.drawImage(volunteer,v*250*k,0,250*k,266*k,1924,472+sin(t*3)*.5,124,132)
+ shadow(u+19,654,61,6,.42);shadow(u,655,26,4,.67)
+ g.save();g.translate(u,655);g.scale(.6,.6);drawBen(0,0);g.restore();g.restore()
  tapeTick();streetSound()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
- else if(who)place($('#say'),...streetPoint(who===ben?u:who.u,who===ben?429:who.y))
+ else if(who)place($('#say'),...streetPoint(who===ben?u:who.u,who===ben?485:who.y))
  if(!wheel.hidden)positionWheel()
 }
 async function loadSquare(){
  restoreExhibit(2)
- avenue=true;entering=false;x=target=780/143;scrollXbar=175;items=squareItems()
+ avenue=true;entering=false;x=target=1410/143;scrollXbar=805;items=squareItems()
  $('#closeup').hidden=true;$('#noteBook').hidden=false
  $('#noteBook').onclick=()=>squareNotes()
  $('#photo').onclick=()=>{move(x);say(ben,'Ada davanti al Chinatown. Nonno sul retro ha scritto «Dove tutti parlano e nessuno ascolta».',6)}
@@ -159,12 +217,12 @@ async function loadSquare(){
  document.title='Ben Detto • Piazza della Libertà'
  catBackdrop=img('piazza');const sheet=img('troupe')
  await Promise.all([ready,catBackdrop.decode(),sheet.decode()])
- catWidth=catBackdrop.width*724/catBackdrop.height
+ catWidth=catBackdrop.width*squareHeight/catBackdrop.height
  volunteer=keyOut(sheet)
  if(atlasReady)paintMap()
  canvas.width=1440;canvas.height=810;g.setTransform(1440/1672,0,0,810/941,0,0)
  $('#voices').parentElement.hidden=false
  stage.style.backgroundImage='none'
- requestAnimationFrame(tick)
+ squareControls();requestAnimationFrame(tick)
 }
 if(piazza)loadSquare().catch(err=>{console.error(err);$('#tip').hidden=false;$('#tip').textContent='Ricarica la piazza.'})
