@@ -98,7 +98,7 @@ function squareItems(){
  {n:'Promessamesi',x:1555/143,v:[1686,514,26,55],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
  {n:'Gino',x:1830/143,v:[1730,514,23,55],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
  {n:'Vera',x:1864/143,v:[1986,536,42,73],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
- {n:'Torre degli orologi',x:1100/143,v:[1209,101,83,60],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=37&luogo=torre'+carry]]:[]),['see','Guarda in su',()=>tilt(true)],['heart','Commenta',()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)]]}},
+ {n:'Torre degli orologi',x:1100/143,v:[1209,101,83,60],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=38&luogo=torre'+carry]]:[]),['see','Guarda in su',()=>tilt(true)],['heart','Commenta',()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)]]}},
  {n:'Cartello dei lavori',x:651/143,v:[518,538,62,54],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
  ]
 }
@@ -189,14 +189,15 @@ function squareFrame(dt){
  g.fillStyle='#312634';g.font='bold 10px sans-serif';g.fillText('PIAZZA DELLA LIBERTÀ',0,3)
  for(let j=0;j<3;j++)g.fillRect(-51,12+j*6,101-j*9,2)
  g.restore()
+ if(!lift)Luce.scenery()
  const m=who===mayor&&mayor.stop>t?1:who===seated&&seated.stop>t?2:0
  const v=who===vera&&vera.stop>t&&folio.printSeen&&!scrap()?2:folio.printSeen||m===2?1:0
  const k=volunteer.width/750
  // Scene depth follows foot contact. The bench is behind the camera operator.
  shadow(1730,567,81,8,.38,.07);shadow(1711,563,58,5,.69)
- g.drawImage(volunteer,m*250*k,270*k,250*k,230*k,1655,470,104,96)
+ Luce.actor('Promessamesi',volunteer,m*250*k,270*k,250*k,230*k,1655,470,104,96)
  shadow(2023,604,53,5,.33,.11);shadow(1986,601,23,4,.62)
- g.drawImage(volunteer,v*250*k,0,250*k,266*k,1924,472+sin(t*3)*.5,124,132)
+ Luce.actor('Vera',volunteer,v*250*k,0,250*k,266*k,1924,472+sin(t*3)*.5,124,132)
  shadow(u+19,654,61,6,.42);shadow(u,655,26,4,.67)
  g.save();g.translate(u,655);g.scale(.6,.6);drawBen(0,0);g.restore();g.restore()
  tapeTick();streetSound()

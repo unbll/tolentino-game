@@ -90,7 +90,7 @@ function catFrame(dt){
    g.fillRect(584+(i%2?1:-1)*(i%4<2?27:48), (i%4<2?386:455)+(t*86+17*i)%48,1.3,4)
   }
  }
- drawElsa()
+ Luce.scenery();drawElsa()
  shadow(u+25,643,85,7,.45);shadow(u,644,40,5,.65)
  g.save();g.translate(u,644);g.scale(.83,.83);drawBen(0,0);g.restore();g.restore()
  tapeTick();streetSound()
@@ -133,5 +133,5 @@ function drawElsa(){
  const scale=volunteer.width/700
  shadow(1290,619,60,6,.45);shadow(1270,620,28,5,.65)
  const h=206+1.3*sin(3*t)
- g.drawImage(volunteer,left[pose]*scale,0,(left[pose+1]-left[pose])*scale,volunteer.height,1270+(left[pose]-anchor)*h/350,620-339*h/350,(left[pose+1]-left[pose])*h/350,h)
+ Luce.actor('Elsa',volunteer,left[pose]*scale,0,(left[pose+1]-left[pose])*scale,volunteer.height,1270+(left[pose]-anchor)*h/350,620-339*h/350,(left[pose+1]-left[pose])*h/350,h)
 }

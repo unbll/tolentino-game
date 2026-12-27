@@ -23,7 +23,7 @@ function streetPoint(u,v){return [(u-scrollXbar)/vw*canvas.clientWidth,v/724*can
 function streetX(px){return px/canvas.clientWidth*vw+scrollXbar}
 function streetHit(px,py){
  let u=streetX(px),v=py/canvas.clientHeight*724
- return items.find(({v:[a,b,w,h]})=>Math.abs(a-u)<w&&Math.abs(v-b)<h)
+ return items.find(({v:[a,b,w,h]})=>Math.abs(a-u)<w&&Math.abs(v-b)<h)||Luce.edgeHit(u,v)
 }
 // Sprite registration in the 760-wide layout of the character sheet.
 const poses=[[94,177,106,91,36],[284,177,112,280,36],[473,177,118,471,36],[666,177,104,660,36],
@@ -42,7 +42,7 @@ function drawLocal(n,i){
  g.save();g.translate(n.u,n.y);shadow(-10,-2,65,8,.64);shadow(0,-2,42,4,.72)
  g.scale(f*flip,f*(1+breath));g.rotate(lean)
  let start=k%4*190
- g.drawImage(alt?secondPlate:peoplePlate,start*1120/760,(190-sy)*1120/760,280,280,start-cx,190-sy-foot,190,190)
+ Luce.actor(n.name,alt?secondPlate:peoplePlate,start*1120/760,(190-sy)*1120/760,280,280,start-cx,190-sy-foot,190,190)
  if(active){
   const mx=alt?[102,287,469,668,98,287,473,677]:[102,291,481,672,102,286,469,675]
   const my=alt?[55,53,56,60,245,245,245,246]:[43,44,43,43,247,246,247,244]
@@ -88,6 +88,7 @@ function streetFrame(dt){
   for(let j=0;j<32;j++){g.fillStyle='rgba(255,235,151,.55)';g.fillRect((j*301+t*9)%2172,245+(j*53)%331+sin(t+j)*8,2,2)}
   for(let j=0;j<60;j++){g.fillStyle='#442a4811';g.beginPath();g.ellipse((j*171)%2172+6*sin(t+j),569+j*41%145,23,5,.3*cos(j+t),0,pi*2);g.fill()}
  }
+ Luce.scenery()
  locals.forEach(drawLocal)
  let u=x*143
  if(t-clickTime<.45&&speed){g.strokeStyle='#ffd98d';g.lineWidth=2;g.beginPath();g.ellipse(target*143,585,12,4,0,0,pi*2);g.stroke()}

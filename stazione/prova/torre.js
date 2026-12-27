@@ -171,7 +171,7 @@ const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contra
 const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bifora')]
 const save=()=>saveStation(),stairs=()=>state.room%2===0
 let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
-const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=37&luogo=piazza'+carry
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=38&luogo=piazza'+carry
 const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
 function stop(){dest=q;vel=0;pending=-1}
 function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
@@ -432,6 +432,7 @@ function frame(dt){
  }
  render(q+.5,vel/3.8,t,descending)
  items=toolsAt
+ g.save();g.setTransform(canvas.width/vw,0,0,canvas.height/724,0,0);Luce.scenery();g.restore()
  if(q!==was)lastLayout=''
  $('#climb span').textContent=state.room?'Scala II  ·  '+Math.round(q)+' / 32':'Scala I  ·  '+Math.round(q)+' / 32'
  }else{
@@ -448,6 +449,7 @@ function frame(dt){
  chime();rings--;nextRing=t+(rings===1?2.1:.84)
  if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
  }
+ Luce.scenery()
  const floorY=state.room===3?527:657
  if(onLadder())ladderFrame()
  else{

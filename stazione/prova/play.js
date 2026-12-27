@@ -56,7 +56,8 @@ function animate(dt){
 function sprite(sheet,i,u,v,side=1){
  let [l,top,r,b,p,k]=(sheet===gesti?still:steps)[i]
  g.save();g.translate(u,v);g.scale(side,1)
- g.drawImage(sheet,l,top,r-l,b-top,(l-p)*k,(top-b)*k,(r-l)*k,(b-top)*k)
+ if(i>=8)Luce.actor(sheet===gesti?'Pensionato':'Cane',sheet,l,top,r-l,b-top,(l-p)*k,(top-b)*k,(r-l)*k,(b-top)*k)
+ else g.drawImage(sheet,l,top,r-l,b-top,(l-p)*k,(top-b)*k,(r-l)*k,(b-top)*k)
  g.restore()
 }
 function shadow(u,v,w,h,opacity,angle=0){
@@ -73,6 +74,7 @@ function lip(x,y,side,age,k=1){
 function actors(){
  g.clearRect(0,0,1672,941)
  let u=x*143,y=hall?785:785-23*clamp((u-1190)/150),age=t-spoken
+ Luce.scenery()
  if(!hall){
  shadow(1239,718,82,16,.68)
  let reaction=0
@@ -295,7 +297,7 @@ function tapeTick(){
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=37'+carry;return}
+ if(avenue&&i===0){location.href='./?v=38'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -303,15 +305,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=37&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=37&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=37&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=37&luogo=piazza'+carry
+  if(i===4){location.href='./?v=38&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=38&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=38&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=38&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=37&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=38&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -328,11 +330,13 @@ function hit(px,py){
  let [u,v,w,h]=it.v,[a,b]=screenPoint(u/1672,v/941),unit=canvas.clientWidth*scale/1672
  let val=Math.hypot((px-a)/max(15,unit*w),(py-b)/max(14,unit*h))
  if(val<score){score=val;best=it}
- }return best
+ }return best||Luce.edgeHit(U,V)
 }
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it&&wheel.hidden&&!showTargets&&!nextLine&&$('#deck').hidden?it.n:'';place($('#hover'),a,b-11)}
-canvas.onpointerleave=()=>$('#hover').textContent=''
+canvas.onpointermove=Luce.track
+canvas.onpointerleave=Luce.clear
+window.addEventListener('blur',Luce.clear)
+canvas.addEventListener('pointerdown',Luce.clear,true)
 function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza||cloister?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  if(crossing||tower&&Tower.blocked())return
@@ -418,11 +422,11 @@ let showTargets=false,lastLayout=''
 eye.innerHTML=glyph('see')
 eye.onclick=()=>setTargets(!showTargets)
 function setTargets(on){
- if(on&&(!$('#world').hidden||crossing||!$('#deck').hidden||nextLine||($('#finder')&&!$('#finder').hidden)))return
- if(on)bagOpen(false)
+ if(on&&(tower&&Tower.blocked()||!$('#world').hidden||crossing||!$('#deck').hidden||nextLine||($('#finder')&&!$('#finder').hidden)))return
+ if(on){bagOpen(false);Luce.clear();hideDiscovery()}
  showTargets=on;$('main').classList.toggle('scanning',on)
  eye.setAttribute('aria-pressed',String(on))
- eye.ariaLabel=on?'Nascondi punti interattivi':'Mostra punti interattivi'
+ eye.ariaLabel=on?'Nascondi oggetti e personaggi':'Illumina oggetti e personaggi'
  eye.title=eye.ariaLabel+' (H)'
  $('#hover').textContent=''
  labels.hidden=!on
@@ -440,7 +444,7 @@ function layoutTargets(){
  const key=[w,h,avenue?Math.round(scrollXbar*2):scale.toFixed(3),hall].join('/')
  if(key===lastLayout)return
  lastLayout=key
- if(labels.childElementCount!==items.length){
+ if(labels.childElementCount!==items.length||items.some((it,i)=>labels.children[i].textContent!==it.n)){
   labels.replaceChildren()
   for(const [targetIndex,item] of items.entries()){
    const b=document.createElement('button')
@@ -685,6 +689,7 @@ function tick(ms){
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
+ Luce.frame()
  if(avenue){cloister?Chiostro.frame(dt):tower?Tower.frame(dt):piazza?squareFrame(dt):cathedral?catFrame(dt):streetFrame(dt);layoutTargets();requestAnimationFrame(tick);return}
  camera(dt);animate(dt);actors();tapeTick();layoutTargets()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''

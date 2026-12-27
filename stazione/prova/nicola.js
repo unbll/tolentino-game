@@ -78,12 +78,13 @@ const Chiostro=cloister?(()=>{
   g.save();g.scale(canvas.width/vw,canvas.height/724);g.translate(-scrollXbar,0)
   g.drawImage(art,0,0,catWidth,724)
   if($('#ambient').checked)for(let j=0;j<52;j++){g.fillStyle='rgba(255,244,171,'+(.34+.25*sin(t*2+j))+')';g.fillRect((j*71+t*12)%catWidth,216+j*67%401+sin(t+j)*8,2,2)}
+  Luce.scenery()
   const active=who===fr&&fr.stop>t,a=t-spoken
   const i=active?(a<.45?3:a<.93?2:a<1.6?(s.done?5:4):a%1<.48?2:0):t%4.8<.16?1:0
   shadow(1095,654,71,7,.54)
   g.save();g.translate(1085,654);if(u>1100)g.scale(-1,1)
   const h=172+sin(t*3)*.65
-  g.drawImage(friar,i%3*512,i>2?512:0,512,512,-[282,256,225,295,270,240][i]*h/490,-h-4,512*h/490,512*h/490);g.restore()
+  Luce.actor('Fra Mario',friar,i%3*512,i>2?512:0,512,512,-[282,256,225,295,270,240][i]*h/490,-h-4,512*h/490,512*h/490);g.restore()
   const da=t-awake
   shadow(548,640,58,6,.64)
   g.save();g.translate(548,643);g.scale(1.34,1.34);sprite(passi,8+(da<.18?1:da<.4?2:da<2.1?3:da<2.5?2:t%8>7?1:0),0,0);g.restore()

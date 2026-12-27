@@ -1,0 +1,133 @@
+'use strict'
+// Geometry in each backdrop's own drawing coordinates. Hit padding stays generous for touch.
+const Luce=(()=>{
+ let mouse=null,focus='',all=false
+ const masks=new WeakMap()
+ const vector={
+ 'Cartello':[880,302,332,85,9],
+ 'Sala d’attesa':'M1310 304L1358 286V758L1311 739Z',
+ 'Torna ai binari':'M76 245L324 337V688L76 828Z',
+ 'Uscita':'M1347 334L1597 246V824L1347 687Z',
+ 'Convalidatrice':[814,475,48,85,9],
+ 'Info point':'M885 677L884 591L913 453L959 444L1022 453L1116 452L1115 443L1162 443L1162 451L1231 449L1274 592V677Z M945 370H1200V416H945Z',
+ 'Orari':[493,369,237,131,5],
+ 'Sedili':'M440 611L458 556Q460 549 470 549H746Q757 549 758 561L769 619H738V676H715V620H493V676H470V620H440Z',
+ 'Televisore':[978,401,69,60,8],'Vetrina':[794,345,167,173,2],
+ 'Bar Gaia':[268,241,140,68,10],'Chinatown':'M762 247L998 263V331L762 318Z',
+ 'Bar dell’Angolo':[1751,327,82,80,2],'Vicolo':'M687 274H726V445L755 541H652L687 446Z',
+ 'Torre degli orologi':'M1129 0V139H1290V0',
+ 'Cartello dei lavori':'M461 497L573 492L575 555L463 560Z',
+ 'Panchina':[832,515,130,67,6],'Bacheca':[1387,389,143,190,7],
+ 'Fontana':'M579 353H590L591 374H622Q618 388 592 393V445H643Q640 460 600 466L616 523H549L566 466Q526 457 524 445H575V393Q548 390 546 374H578Z',
+ 'San Catervo':'M500 172L865 18L1232 172V189H1199V487H536V189H500Z',
+ 'Pozzo':'M790 450H1007V469L998 470V558Q899 575 801 558V469H790Z',
+ 'Campanella':'M423 630L430 624L439 632Q447 628 458 637L439 655Q427 645 433 640Z',
+ 'Botola':'M199 425L272 376L297 461L386 461L367 548H243Z',
+ 'Campana':'M525 164Q511 277 445 344Q464 386 562 382Q559 414 580 414Q600 413 598 382Q697 385 718 344Q651 277 636 164Q580 134 525 164Z',
+ 'Corda':'M812 155Q808 305 799 449Q773 479 806 498Q842 489 811 449L827 155Z',
+ 'Cannocchiale':'M901 493L980 466L990 484L918 516Z',
+ 'Registro':'M557 391Q587 380 623 393Q655 380 683 391L699 438Q650 429 623 440Q599 429 542 438Z',
+ 'Disegno tecnico':[1150,144,297,186,5],'Cassettiera':[813,181,292,286,3],
+ 'Banco degli attrezzi':[1137,352,374,108,5],
+ 'Scala inferiore':'M20 582V236Q87 122 163 236V566Z',
+ 'Scala superiore':'M1563 563V253Q1563 187 1641 113Q1715 184 1715 247V570Z'
+ }
+ const people=new Set(['Pensionato','Cane','Promessamesi','Gino','Vera','Elsa','Nello','Cesare','Mariuccio','Ivo','Aldo','Fra Mario'])
+ function track(e){mouse=e.pointerType==='mouse'?[e.clientX,e.clientY]:null}
+ function clear(){mouse=null;focus='';$('#hover').textContent='';canvas.style.cursor=''}
+ function frame(){
+  const blocked=crossing||nextLine||!wheel.hidden||!$('#deck').hidden||!$('#opts').hidden||$('#pouch').classList.contains('open')||$('main').classList.contains('sky')||tower&&Tower.blocked()||$('#rack')?.open||$('#finder')?.open
+  all=showTargets&&!blocked
+  focus=''
+  const tag=$('#hover')
+  if(mouse&&!blocked&&!all){
+   const r=canvas.getBoundingClientRect(),px=mouse[0]-r.left,py=mouse[1]-r.top
+   const it=hit(px,py)
+   if(it){
+    focus=it.n
+    const [u,v,,h]=it.v
+    let [a,b]=avenue?streetPoint(u,v-h):screenPoint(u/1672,(v-h)/941)
+    if(tag.textContent!==focus)tag.textContent=focus
+    if(b<tag.offsetHeight+12||a<0||a>canvas.clientWidth){a=px;b=py>55?py:py+tag.offsetHeight+32}
+    place(tag,a,b-9)
+   }
+  }
+  if(!focus&&tag.textContent)tag.textContent=''
+  canvas.style.cursor=focus?'pointer':''
+ }
+ function lit(n){return all||focus===n}
+ // Cache a thin rim from each sprite's alpha, including transparent hair and clothing.
+ function actor(n,im,sx,sy,sw,sh,x,y,w,h){
+  g.drawImage(im,sx,sy,sw,sh,x,y,w,h)
+  if(!lit(n)&&!(n==='Promessamesi'&&lit('Gino')))return
+  let cache=masks.get(im)
+  if(!cache){cache=new Map();masks.set(im,cache)}
+  const key=[sx,sy,sw,sh].join('/')
+  let c=cache.get(key)
+  if(!c){
+   c=document.createElement('canvas');c.width=256;c.height=256
+   const a=c.getContext('2d')
+   a.drawImage(im,sx,sy,sw,sh,16,16,224,224)
+   a.globalCompositeOperation='source-in';a.fillStyle='#ffbc42';a.fillRect(0,0,256,256)
+   const mask=document.createElement('canvas');mask.width=mask.height=256
+   const b=mask.getContext('2d')
+   b.shadowColor='#ffac2d';b.shadowBlur=10;b.drawImage(c,0,0)
+   a.globalCompositeOperation='source-in';a.fillStyle='#fff4a8';a.fillRect(0,0,256,256)
+   for(let j=0;j<8;j++)b.drawImage(c,3*cos(j*pi/4),3*sin(j*pi/4))
+   b.globalCompositeOperation='destination-out';b.globalAlpha=.84;b.drawImage(c,0,0)
+   c=mask;cache.set(key,c)
+  }
+  g.save()
+  if(!all&&n==='Promessamesi'){
+   g.beginPath();g.rect(focus==='Gino'?x+w*.5:x-10,y-10,w*.5+10,h+20);g.clip()
+  }
+  g.globalAlpha=all?.86:.98
+  g.drawImage(c,x-w/14,y-h/14,w*256/224,h*256/224)
+  g.restore()
+ }
+ const geometry=new Map(),probe=document.createElement('canvas').getContext('2d')
+ function outline(n){
+  const key=cloister&&n==='Panchina'?'Panca del chiostro':n
+  if(geometry.has(key))return geometry.get(key)
+  const shape=key==='Panca del chiostro'?[395,466,144,56,4]:vector[n]
+  if(!shape)return null
+  const p=typeof shape==='string'?new Path2D(shape):new Path2D()
+  if(Array.isArray(shape))p.roundRect(...shape)
+  geometry.set(key,p)
+  return p
+ }
+ function edgeHit(x,y){
+  if(tower&&Tower.stairs())return
+  return items.find(it=>{
+   const p=outline(it.n)
+   return p&&probe.isPointInPath(p,x,y)
+  })
+ }
+ function scenery(){
+  if(!all&&!focus)return
+  g.save();g.lineJoin='round'
+  for(const {n,v:[u,v,w,h]} of items){
+   if(!lit(n)||people.has(n))continue
+   if(avenue&&(u+w<scrollXbar||u-w>scrollXbar+vw))continue
+   const shape=outline(n),p=shape||new Path2D()
+   if(!shape){
+    if(n==='Orologio')p.arc(u,v,47,0,2*pi)
+    else if(tower&&Tower.stairs())p.roundRect(u-w,v-h,w*2,h*2,4)
+    else{
+     const r=g.createRadialGradient(u,v,0,u,v,max(w,h)*1.3)
+     r.addColorStop(0,'#fff6a2a3');r.addColorStop(.58,'#ffd34155');r.addColorStop(1,'#ffb43200')
+     g.fillStyle=r;g.fillRect(u-1.4*w,v-1.4*h,2.8*w,2.8*h);continue
+    }
+   }
+   g.save()
+   g.fillStyle=all?'#ffdc6b23':'#ffe68136';g.fill(p)
+   const px=avenue?2.45:3
+   g.shadowColor='#ffaf18';g.shadowBlur=10
+   g.lineWidth=px*2;g.strokeStyle='#ffac286b';g.stroke(p)
+   g.lineWidth=px;g.strokeStyle='#fff6b8';g.stroke(p)
+   g.restore()
+  }
+  g.restore()
+ }
+ return {track,clear,frame,actor,scenery,edgeHit}
+})()
