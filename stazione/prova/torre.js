@@ -171,7 +171,7 @@ const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contra
 const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bifora')]
 const save=()=>saveStation(),stairs=()=>state.room%2===0
 let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
-const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=33&luogo=piazza'+carry
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=34&luogo=piazza'+carry
 const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
 function stop(){dest=q;vel=0;pending=-1}
 function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
@@ -294,7 +294,7 @@ function chime(){
 function ending(){
  state.end=true;save()
  const voice={stop:0,u:644,y:375}
- chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.']],()=>choices([
+ chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.'],[ben,'Il nastro è ripartito da solo. È Ada.'],[voice,'«Se senti anche il tredicesimo, cerca Fra Mario. San Nicola, al pozzo.»']],()=>choices([
  ['Riascolta il nastro',()=>chat([[ben,'C’è una voce sotto quella di Ada. Prima non c’era.'],[voice,'Una città perfetta non ha bisogno di testimoni.'],[ben,'Bene. Allora sono qui in qualità di turista.']],()=>note('Fine della torre · La seconda ombra'))],
  ['Torna in piazza',exit]]))
 }
