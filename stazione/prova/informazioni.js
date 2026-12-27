@@ -11,20 +11,39 @@ function browseRack(){
  #rack header button{font:500 1.65em/1 system-ui;width:1.5em;height:1.5em}
  #rack section{overflow:hidden;position:relative;display:flex;justify-content:space-evenly;padding:5% 0 0;background:linear-gradient(#1b101989,#64361c77),repeating-linear-gradient(2deg,#8b5030,#9a633d 4px,#985b34 9px);box-shadow:inset 0 5px 16px #281313ba}
  #rack section:after{content:'';position:absolute;inset:auto 0 0;height:9%;background:linear-gradient(#ffc27a,#a45c2b 18%,#75401e 68%,#412010);box-shadow:0 -4px 12px #37170480;pointer-events:none}
- #rack article{width:24%;position:relative;aspect-ratio:4/5}
+ #rack article{width:20%;position:relative;aspect-ratio:4/5}
+ #rack .night{position:relative;width:21%;border:2px solid #aa7342;border-bottom:none;border-radius:4px 4px 0 0;background:linear-gradient(#240d08a8,#3e1c0c44);box-shadow:inset 0 4px 14px #2c1109;display:grid;align-content:end;padding:0 1% 4%}
+ #rack .night b{display:block;color:#ffedbb;background:#17323a;border:1px solid #d5ab61;border-radius:3px;padding:.4em .1em;box-shadow:0 2px 3px #241008;font:700 .94em/1.1 Georgia}
+ #rack .night svg{position:absolute;inset:0 auto auto 0;width:52%;opacity:.48}
+ #rack .night:hover b,#rack .night:focus-visible b{background:#ffdf91;color:#302029}
  #rack article button{position:absolute;inset:0;background:#ffeac4;color:#442325;display:flex;align-items:center;flex-direction:column;padding:7% 5%;box-shadow:0 2px 6px #260b0cbd,inset 0 0 0 1px #fff5d5;transform:rotate(var(--a));border-radius:1px;touch-action:none}
  #rack article button:hover,#rack article button:focus-visible{translate:0 -4%;outline:2px solid #ffe2a6}
  #rack article button:disabled{pointer-events:none;translate:var(--offset) -5%;filter:brightness(.85)}
  #rack article small{font:700 .62em system-ui;letter-spacing:.12em;text-transform:uppercase}
- #rack article strong{font:bold 1.3em/1.1 Georgia;margin:4% 0 6%}
+ #rack article strong{font:bold 1.13em/1.1 Georgia;margin:4% 0 6%}
  #rack article canvas{width:100%;height:50%;object-fit:cover;border:1px solid #ffe8ac}
  #rack footer{display:grid;grid-template-columns:1fr auto;gap:3%;align-items:center;padding:1.8% 3%;min-height:4.1em}
  #rack footer button{font:600 .85em system-ui;border:1px solid #c89759;padding:.5em .8em;border-radius:2em}
- @media(max-height:460px){#rack{width:min(80cqw,120dvh);font-size:clamp(11px,3.2dvh,15px)}#rack article strong{font-size:1.08em}}
+ @media(max-height:460px){#rack{width:min(84cqw,134dvh);font-size:clamp(11px,3.2dvh,15px)}#rack article strong{font-size:1em}}
  </style><header>Informazioni turistiche<button aria-label="Chiudi">×</button></header><section></section>
  <footer><span role="status"></span><button>Riordina</button></footer>`
  $('main').append(rack)
  const msg=rack.querySelector('span')
+ const night=document.createElement('button')
+ night.className='night'
+ night.ariaLabel='Nightlife e divertimento'
+ night.innerHTML='<svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#fff1d2" stroke-width=".8"><path d="M0 0L42 18M0 0L19 44M0 0L31 31M0 12Q5 9 6 13Q9 9 11 11Q10 6 14 6Q10 4 12 0M0 26Q8 21 11 25Q15 17 20 20Q18 14 25 11Q20 7 28 0M0 44Q14 36 19 44Q21 30 31 31Q30 20 42 18Q35 11 48 0"/></svg><b>Nightlife<br>e divertimento</b>'
+ const jokes=[
+  'A Tolentino l’unico che fa le tre in piazza è l’orologio.',
+  'Su Facebook, invece, la movida c’è. Sono le due e stanno ancora litigando per il rumore che farebbe.',
+  'Ah, ecco. Il programma del sabato sera è sul retro degli orari per Civitanova.'
+ ]
+ let joke=0
+ night.onclick=()=>{
+  msg.textContent=jokes[joke++%jokes.length]
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   night.querySelector('svg').animate([{rotate:'0deg'},{rotate:'7deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:540})
+ }
  const piles=[
   [['A tavola','Le sagre',925,526,'La sagra della lenticchia è stata rinviata. Mancava il secondo.'],['Specialità','Vincisgrassi',970,534,'«Digeribilità garantita». L’asterisco rimanda a un altro opuscolo.']],
   [['In viaggio','Autolinee',1169,451,'«Orario provvisorio». È in vigore da quando è nato mio padre.'],['Comune','Deviazioni',1027,532,'Per raggiungere il centro seguire le indicazioni per il centro.'],['Centro storico','Tolentino',0,0,'']],
@@ -67,6 +86,7 @@ function browseRack(){
     }
    }
   })
+  tray.append(night)
  }
  function reset(){front.fill(0);saveStation();render();msg.textContent='Tocca un dépliant o sfilalo verso l’alto.'}
  rack.querySelector('header button').onclick=()=>rack.close()

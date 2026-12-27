@@ -295,7 +295,7 @@ function tapeTick(){
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=36'+carry;return}
+ if(avenue&&i===0){location.href='./?v=37'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -303,15 +303,15 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=36&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=36&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=36&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=36&luogo=piazza'+carry
+  if(i===4){location.href='./?v=37&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=37&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=37&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=37&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=36&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=37&luogo=torre'+carry
   info.append(climb)
  }
 }
