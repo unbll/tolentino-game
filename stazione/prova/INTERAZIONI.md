@@ -2,6 +2,7 @@
 
 In ogni livello, presente e futuro, gli elementi interattivi del mondo condividono questi comportamenti.
 
+- La luce di interazione è diffusa e color avorio, con bordi sfumati anche sulle sagome animate.
 - Con il mouse, il soggetto sotto il puntatore si illumina e mostra il nome.
 - Con il pulsante dell’occhio o il tasto H, tutti i soggetti interattivi in vista si illuminano. I nomi sono selezionabili. Premere di nuovo spegne la modalità.
 - Selezionare un soggetto apre il menu radiale, salvo i passaggi diretti. La luce segue la camera e sparisce durante i menu e le transizioni bloccanti.

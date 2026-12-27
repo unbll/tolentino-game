@@ -72,20 +72,20 @@ const Luce=(()=>{
    c=document.createElement('canvas');c.width=256;c.height=256
    const a=c.getContext('2d')
    a.drawImage(im,sx,sy,sw,sh,16,16,224,224)
-   a.globalCompositeOperation='source-in';a.fillStyle='#ffbc42';a.fillRect(0,0,256,256)
+   a.globalCompositeOperation='source-in';a.fillStyle='#fff9f0';a.fillRect(0,0,256,256)
    const mask=document.createElement('canvas');mask.width=mask.height=256
    const b=mask.getContext('2d')
-   b.shadowColor='#ffac2d';b.shadowBlur=10;b.drawImage(c,0,0)
-   a.globalCompositeOperation='source-in';a.fillStyle='#fff4a8';a.fillRect(0,0,256,256)
-   for(let j=0;j<8;j++)b.drawImage(c,3*cos(j*pi/4),3*sin(j*pi/4))
-   b.globalCompositeOperation='destination-out';b.globalAlpha=.84;b.drawImage(c,0,0)
+   // Diffused ivory rim. Cut the silhouette back out, leaving its colours intact.
+   b.shadowColor='#fffaf1';b.shadowBlur=15;b.drawImage(c,0,0)
+   b.shadowBlur=6;b.drawImage(c,0,0)
+   b.shadowBlur=0;b.globalCompositeOperation='destination-out';b.globalAlpha=.92;b.drawImage(c,0,0)
    c=mask;cache.set(key,c)
   }
   g.save()
   if(!all&&piazza&&n==='Promessamesi'){
    g.beginPath();g.rect(focus==='Gino'?x+w*.5:x-10,y-10,w*.5+10,h+20);g.clip()
   }
-  g.globalAlpha=all?.86:.98
+  g.globalAlpha=all?.84:.88
   g.drawImage(c,x-w/14,y-h/14,w*256/224,h*256/224)
   g.restore()
  }
@@ -130,16 +130,16 @@ const Luce=(()=>{
     else{
      g.save();g.translate(u,v);g.scale(max(1,w),max(1,h))
      const r=g.createRadialGradient(0,0,0,0,0,1.3)
-     r.addColorStop(0,'#fff6a2a3');r.addColorStop(.58,'#ffd34155');r.addColorStop(1,'#ffb43200')
+     r.addColorStop(0,'#fffaf182');r.addColorStop(.58,'#fff7ef4c');r.addColorStop(1,'#fff5e900')
      g.fillStyle=r;g.fillRect(-1.4,-1.4,2.8,2.8);g.restore();continue
     }
    }
    g.save()
-   g.fillStyle=all?'#ffdc6b23':'#ffe68136';g.fill(p)
-   const px=avenue?2.45:3
-   g.shadowColor='#ffaf18';g.shadowBlur=10
-   g.lineWidth=px*2;g.strokeStyle='#ffac286b';g.stroke(p)
-   g.lineWidth=px;g.strokeStyle='#fff6b8';g.stroke(p)
+   g.fillStyle=all?'#fff9ee18':'#fff9ee21';g.fill(p)
+   const px=avenue?1.8:2.35
+   g.shadowColor='#fff9ee';g.shadowBlur=12
+   g.lineWidth=px*4;g.strokeStyle='#fffbf52b';g.stroke(p)
+   g.shadowBlur=6;g.lineWidth=px*2;g.strokeStyle='#fffcf648';g.stroke(p)
    g.restore()
   }
   g.restore()

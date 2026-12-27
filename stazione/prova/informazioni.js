@@ -1,5 +1,5 @@
 'use strict'
-function browseRack(){
+function browseRack(observe=false){
  if(!hall||$('#rack')?.open)return
  hideDiscovery();closeTalk();bagOpen(false)
  const rack=document.createElement('dialog')
@@ -22,6 +22,10 @@ function browseRack(){
  #rack article small{font:700 .62em system-ui;letter-spacing:.12em;text-transform:uppercase}
  #rack article strong{font:bold 1.13em/1.1 Georgia;margin:4% 0 6%}
  #rack article canvas{width:100%;height:50%;object-fit:cover;border:1px solid #ffe8ac}
+ #rack article button strong{white-space:nowrap}
+ #rack article button.pick canvas{height:37%}
+ #rack .pick em{display:block;color:white;background:#154843;border-radius:4px;padding:.26em .4em;margin-top:3%;font:700 .82em system-ui}
+ #rack .night b{position:relative;bottom:.22em}
  #rack footer{display:grid;grid-template-columns:1fr auto;gap:3%;align-items:center;padding:1.8% 3%;min-height:4.1em}
  #rack footer button{font:600 .85em system-ui;border:1px solid #c89759;padding:.5em .8em;border-radius:2em}
  @media(max-height:460px){#rack{width:min(84cqw,134dvh);font-size:clamp(11px,3.2dvh,15px)}#rack article strong{font-size:1em}}
@@ -69,6 +73,10 @@ function browseRack(){
     b.style.setProperty('--offset',j%2?'7%':'-5%')
     b.style.background=['#f9d38c','#f9efcc','#e9c4a4','#b9daca'][(j+i)%4]
     b.innerHTML='<small>'+label+'</small><strong>'+title+'</strong><canvas width="252" height="160"></canvas>'
+    if(map&&!b.disabled){
+     b.classList.add('pick')
+     b.insertAdjacentHTML('beforeend','<em>'+(evidence.cartina?'Già presa':'Prendi la cartina')+'</em>')
+    }
     const c=b.querySelector('canvas').getContext('2d')
     if(map)c.drawImage($('#town'),130,90,600,380,0,0,252,160)
     else c.drawImage(passage,u*passage.width/1672,v*passage.height/941,45*passage.width/1672,47*passage.height/941,0,0,252,160)
@@ -92,6 +100,6 @@ function browseRack(){
  rack.querySelector('header button').onclick=()=>rack.close()
  rack.querySelector('footer button').onclick=reset
  rack.onclose=()=>rack.remove()
- msg.textContent='Tocca un dépliant o sfilalo verso l’alto.'
+ msg.textContent=observe===true?'«Informazioni turistiche. Quattro scomparti e uno solo con la ragnatela.»':'Sfoglia i dépliant o tocca uno scomparto.'
  render();rack.showModal()
 }
