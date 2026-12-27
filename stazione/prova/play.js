@@ -395,7 +395,34 @@ function cue(freq=610){
  v.gain.setValueAtTime(.034,now);v.gain.exponentialRampToValueAtTime(.0001,now+.08)
  s.connect(v).connect(ac.destination);s.start();s.stop(now+.085)
 }
+// Shared by all radial menus. Keep the action callback and its routing independent of the drawing.
+const verbIcons={
+ Prendi:'take',Apri:'open',Entra:'enter',Esci:'exit',Uscita:'exit',Sali:'up',Scendi:'down',
+ Guarda:'see',Osserva:'zoom',Leggi:'read','Leggi avviso':'read',Sfoglia:'read',Giornale:'read',
+ Copia:'copy',Ascolta:'listen',Suona:'bell',Tira:'pull',Usa:'use',Tocca:'touch',
+ Siediti:'seat',Riposa:'seat',Annusa:'smell','Fotografa la panchina':'camera',Solleva:'lift',
+ 'Premi il sigillo':'stamp',Commenta:'speak','Chiedi a Remo':'ask',Chiama:'volume'
+}
 const icons={
+ take:'M9 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v6q0 8-7 8-4 0-7-4l-4-6q1-3 4 0l2 2Z',
+ open:'M3 12h18v9H3zM3 12 1.8 8 18 2l1.5 4-16 6M10 15h4',
+ enter:'M10 3h11v18H10M2 12h13l-5-5m5 5-5 5',
+ up:'M2 21h7v-6h6V9h7M3 12l9-9M5 3h7v7',
+ down:'M2 3h7v6h6v6h7M12 21l-9-9m0 9h9v-9',
+ read:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+ copy:'M9 8h12v14H9zM15 5V2H3v14h3',
+ listen:'M5 9a7 7 0 1 1 12 5q-2 2-2 4a4 4 0 0 1-8 0M9 9a3 3 0 1 1 5 2l-3 3',
+ bell:'M3 17q3-3 3-8a6 6 0 0 1 12 0q0 5 3 8ZM10 21h4M12 1v2',
+ pull:'M6 3v16m-4-4 4 5 4-5M17 2v12q-7 8 0 8t0-8',
+ use:'M14 5a6 6 0 0 0-1 6L3 19l3 3 9-10a6 6 0 0 0 7-7l-4 4-3-3 4-4q-3-1-5 3Z',
+ touch:'M9 13V5a2 2 0 0 1 4 0v5l7 2v5l-2 5h-8l-6-8q0-3 5 0M4 5l-2-2m16 2 2-2',
+ seat:'M4 14V5h16v9M2 14h20v4H2ZM5 18v4m14-4v4M8 6v7m8-7v7',
+ smell:'M4 19q5-2 1-6T6 4m5 16q5-2 1-7t1-10m5 16q5-2 1-6t1-9',
+ camera:'M2 7h5l2-4h6l2 4h5v14H2ZM16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ lift:'M12 17V3L5 10m7-7 7 7M3 21h18',
+ stamp:'M4 17v-4h6L8 6a4 4 0 1 1 8 0l-2 7h6v4ZM4 21h16',
+ ask:'M3 20V6q0-3 3-3h12q3 0 3 3v9q0 3-3 3H8l-5 3ZM10 8a2 2 0 1 1 3 2l-1 1m0 3h.1',
+
  exit:'M12 3H3v18h9M8 12h14l-5-5m5 5-5 5',record:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  speak:'M4 17 2 22l8-3h3a9 8 0 1 0-3-16 9 8 0 0 0-6 14ZM8 11h.2m3.7 0h.2m3.7 0h.2',
  see:'M1 12Q12 -3 23 12 12 27 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
@@ -532,7 +559,7 @@ function openWheel(item){
  list.forEach(([icon,name,fn],i)=>{
   let b=document.createElement('button'),a=list.length===3?[-90,155,25][i]:[180,0][i]
   b.style.left=(50+50*cos(a*pi/180))+'%';b.style.top=(50+50*sin(a*pi/180))+'%'
-  b.ariaLabel=name;b.innerHTML=glyph(icon)
+  b.ariaLabel=name;b.innerHTML=glyph(verbIcons[name]??icon)
   if($('#names').checked)b.dataset.label=icon==='speak'?'Parla':name
   b.onclick=()=>{wheel.hidden=true;if(icon==='map'||tower&&Tower.stairs())fn();else move(item.x,avenue?()=>faceItem(item,fn):fn)}
   wheel.append(b)
