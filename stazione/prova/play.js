@@ -287,7 +287,7 @@ function tapeTick(){
 }
 function endTape(){recording=null;$('#deck').hidden=true;choices()}
 function route(i,n,desc){
- if(avenue&&i===0){location.href='./?v=32'+carry;return}
+ if(avenue&&i===0){location.href='./?v=33'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -303,14 +303,14 @@ function route(i,n,desc){
  let go=document.createElement('button')
  go.textContent=i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===2){location.href='./?v=32&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=32&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=32&luogo=piazza'+carry
+  if(i===2){location.href='./?v=33&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=33&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=33&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=32&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=33&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -332,7 +332,7 @@ function hit(px,py){
 function coords(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 canvas.onpointermove=e=>{if(e.pointerType!=='mouse')return;let [a,b]=coords(e),it=hit(a,b);canvas.style.cursor=it?'pointer':'default';$('#hover').textContent=it&&wheel.hidden&&!showTargets&&!nextLine&&$('#deck').hidden?it.n:'';place($('#hover'),a,b-11)}
 canvas.onpointerleave=()=>$('#hover').textContent=''
-function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,546/143,796/143):avenue?clamp(q,128/143,(tower||cathedral||piazza?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+function move(q,fn){if(crossing)return;if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  if(crossing||tower&&Tower.blocked())return
  const [a,b]=coords(e),it=hit(a,b)

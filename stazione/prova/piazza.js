@@ -98,7 +98,7 @@ function squareItems(){
  {n:'Promessamesi',x:763/143,v:[936,512,44,87],get actions(){return [talk(mayorTalk),look(()=>say(ben,'Sopra, l’impero austroungarico. Sotto, un metro da falegname.')), ...(folio.inspected?[['picture','Fotografa la panchina',()=>{collectSquare('Panchina');say(ben,'Un sindaco che per un attimo si è scordato della foto. Questa la tengo.',5)}]]:[])]}},
  {n:'Gino',x:1145/143,v:[1019,512,38,86],actions:[talk(ginoSquare),look(()=>say(ben,'È quello del Gaia. Lo riconoscerei seduto fra mille.'))]},
  {n:'Vera',x:1220/143,v:[1380,514,55,98],get actions(){return [talk(talkVera),look(()=>say(ben,folio.printSeen?'Una griglia sul retro del foglio.':'Riprende il sindaco. Ogni tanto controlla che ci sia ancora.')), ...(scrap()?[['picture',plan()?'Pianta':'Confronta',comparePrints]]:[])]}},
- {n:'Torre degli orologi',x:576/143,v:[730,230,54,190],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=32&luogo=torre'+carry]]:[]),look(()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)),['map','Mappa',()=>mapOpen(true)]]}},
+ {n:'Torre degli orologi',x:576/143,v:[730,230,54,190],get actions(){return [...(evidence.keyTower?[['exit','Entra',()=>location.href='./?v=33&luogo=torre'+carry]]:[]),look(()=>say(ben,'Quattro quadranti e nonno riusciva a essere in ritardo su tutti e quattro.',6)),['map','Mappa',()=>mapOpen(true)]]}},
  {n:'Cartello dei lavori',x:456/143,v:[305,539,76,71],actions:[look(()=>chat([[ben,'«Fine lavori prevista entro la rimozione del presente cartello.»'],[ben,'Per ora sono in perfetto orario.']])),['heart','Solleva',()=>say(ben,'Se lo tolgo inauguro qualcosa. Preferisco avere un avvocato presente.',5)]]}
  ]
 }

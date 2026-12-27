@@ -168,10 +168,10 @@ function render(q,pace,tm,back){
 
 const state=evidence.tower??={room:0,step:0,weights:[1,1,1],wheels:[0,0,0,0],gear:0}
 const titles=['Scala della torre','Archivio dell’orologiaio','Scala dei contrappesi','Cella campanaria']
-const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('cella')]
+const stops=[0,7,15,23,32],rooms=[null,img('archive'),null,img('bifora')]
 const save=()=>saveStation(),stairs=()=>state.room%2===0
 let q=0,dest=0,vel=0,descending=false,toolsAt=[],arrival=0,rings=0,nextRing=0,modal=null
-const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=32&luogo=piazza'+carry
+const talk=str=>say(ben,str,5),exit=()=>location.href='./?v=33&luogo=piazza'+carry
 const look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
 function stop(){dest=q;vel=0;pending=-1}
 function note(txt){$('#discoveryTitle').textContent='Torre degli orologi';$('#discoveryName').textContent=txt;$('#discovery').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(hideDiscovery,2700)}
@@ -313,11 +313,11 @@ function outside(){
  enterRoom(2,0)
  })])]
  return [
- obj('Botola',435,600,92,50,550,[use('Scendi',()=>ladderStart(-1)),look(()=>talk('Dal basso sembrava meno alta.'))]),
- obj('Campana',644,239,164,188,548,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
- obj('Corda',839,355,29,170,773,[use('Tira',strike),look(()=>talk('Un solo nodo, all’altezza della mia spalla.'))]),
- obj('Cannocchiale',898,509,40,89,796,[look(()=>talk('In fondo alle colline, la Rancia. Nonno la disegnava sempre troppo grande.')),use('Usa',lens)]),
- obj('Tetti di Tolentino',217,523,86,79,548,[look(()=>talk('Da qui le case sembrano tutte intere. Basta scendere per capire cosa manca.')),use('Ascolta',()=>talk('Uno scooter. Un cane. Qualcuno che gli dice di smettere. Non so a quale dei due.'))])]
+ obj('Botola',309,501,76,51,435,[use('Scendi',()=>ladderStart(-1)),look(()=>talk('Dal basso sembrava meno alta.'))]),
+ obj('Campana',580,269,138,154,504,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
+ obj('Corda',810,325,31,168,751,[use('Tira',strike),look(()=>talk('Un nodo da marinaio. Quassù qualcuno temeva l’alta marea.'))]),
+ obj('Cannocchiale',949,498,61,44,883,[look(()=>talk('In fondo alle colline, la Rancia. Nonno la disegnava sempre troppo grande.')),use('Usa',lens)]),
+ obj('Tetti di Tolentino',104,469,87,102,435,[look(()=>talk('Da qui le case sembrano tutte intere. Basta scendere per capire cosa manca.')),use('Ascolta',()=>talk('Uno scooter. Un cane. Qualcuno che gli dice di smettere. Non so a quale dei due.'))])]
 }
 function gate(){
  if(state.open)return enterRoom(3)
@@ -381,12 +381,12 @@ function ladderFrame(){
  const step=climb*4,idx=floor(step)
  if(idx!==rung){if(rung!==-1)cue(134+idx*9);rung=idx}
  const lift=(idx+smooth(step-idx))/4
- const u=429+10*lift+111*smooth(stride)+3*sin(step*pi)
- const v=637+216*(1-lift)-7*stride-12*sin(pi*stride)
- if(stride>.38)shadow(u,630,40,5,clamp((stride-.38)*1.3)*.65)
+ const u=315+10*lift+110*smooth(stride)+3*sin(step*pi)
+ const v=539+216*(1-lift)-12*stride-12*sin(pi*stride)
+ if(stride>.38)shadow(u,527,40,5,clamp((stride-.38)*1.3)*.65)
  g.save()
  // Clip the body against the near rim until the boots clear the opening.
- g.beginPath();g.rect(0,0,vw,635);g.clip()
+ g.beginPath();g.rect(0,0,vw,542);g.clip()
  g.translate(u,v);g.scale(.83,.83)
  if(stride>0)sprite(passi,Math.min(7,floor(stride*8)),0,0,ladder)
  else sprite(passi,idx%2?5:1,0,0,ladder)
@@ -402,7 +402,7 @@ function enterRoom(id,step=0,right=false){
  stop();move(x);closeTalk();setTargets(false);turn=null;pending=-1
  state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
  catWidth=id===3?vw:rooms[id]?rooms[id].width*724/rooms[id].height:vw
- x=target=(id===3?550:right?1500:336)/143;dir=right?-1:1
+ x=target=(id===3?435:right?1500:336)/143;dir=right?-1:1
  if(right)scrollXbar=catWidth-vw
  items=stairs()?[]:outside();labels.replaceChildren();lastLayout='';arrival=t
  canvas.ariaLabel=titles[id];document.title='Ben Detto · '+titles[id]
@@ -448,7 +448,7 @@ function frame(dt){
  chime();rings--;nextRing=t+(rings===1?2.1:.84)
  if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
  }
- const floorY=state.room===3?630:657
+ const floorY=state.room===3?527:657
  if(onLadder())ladderFrame()
  else{
  shadow(u+25,floorY,85,7,.54);shadow(u,floorY,42,6,.72)
@@ -457,14 +457,14 @@ function frame(dt){
  if(rings||state.room===3&&state.end){
  let dim=rings?(13-rings)*.042:.34
  fill('rgba(17,9,40,'+dim+')',0,0,catWidth,724)
- if(rings)glow(644,390,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
- if(state.end){g.save();g.translate(2*u+43,0);g.scale(-1,1);g.globalAlpha=.65;g.filter='brightness(0)';g.translate(u,630);g.transform(.7,.04,.3,.43,0,0);drawBen(0,0);g.restore()}
+ if(rings)glow(580,335,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
+ if(state.end&&!onLadder()){g.save();g.translate(223+(u-435)*.22,407-(u-435)*.18);g.transform(-.53,.39,0,.81,0,0);g.globalAlpha=.58;g.filter='brightness(0)';drawBen(0,0);g.restore()}
  }
  g.restore();streetSound()
  }
  tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
- else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?426:351))
+ else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?(state.room===3?296:426):185))
  if(!wheel.hidden)positionWheel()
 }
 async function init(){
