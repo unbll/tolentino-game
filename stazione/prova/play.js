@@ -625,7 +625,7 @@ function updateSites(){
  hideTimer=setTimeout(hideDiscovery,fresh.length===1?4200:5500)
  cue(895)
 }
-$('#discovery').onclick=()=>{hideDiscovery();if(evidence.cartina)mapOpen(true)}
+$('#discovery').onclick=()=>{hideDiscovery();if(freeMap||evidence.cartina)mapOpen(true)}
 function stationAlert(title,name){
  hideDiscovery()
  $('#discoveryTitle').textContent=title;$('#discoveryName').textContent=name

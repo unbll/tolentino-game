@@ -229,22 +229,62 @@ function ledger(){
 }
 function lens(){
  if(!state.plate)return talk('Sul tubo c’è una guida sottile. Sembra fatta per un vetrino.')
- if(state.seen)return talk('Nel riflesso del vetro un uomo tiene il cappello. Dietro di lui ci sono due ombre.')
- let slide=0
+ if(state.seen)return revealPlate()
+ let dx=12,dy=-8,drag=null
  function paint(){
- const b=$('#glass');b.style.backgroundPosition='97% 50%';$('#negative').style.transform='translateX('+slide*13+'px)'
+   film.style.transform='translate('+dx+'%,'+dy+'%)'
+   frame.classList.toggle('sharp',!dx&&!dy)
  }
- panel('Cannocchiale  ·  Lastra 7B','<div id=glass><div id=negative></div></div>',[['‹',()=>{slide=max(-5,slide-1);paint()}],['Sovrapponi',()=>{
- if(slide!==-2)return msg('Il profilo dei tetti si sdoppia.')
- shut();state.seen=true;save()
- chat([[ben,'La veduta di Ada combacia. Ma nel vetro della corriera…'],[ben,'Nonno. Lo riconosco da come tiene il cappello.'],[ben,'Una persona sola. Due ombre.'],[ben,'Sul bordo ha inciso una campana. Con tredici tacche.']])
- }],['›',()=>{slide=min(5,slide+1);paint()}]])
- paint()
+ function shift(x,y){
+   dx=clamp(x,-16,16);dy=clamp(y,-16,16)
+   paint();msg('')
+ }
+ function check(){
+   if(dx||dy)return msg(dx&&dy?'Vedo due castelli. Il secondo dev’essere abusivo.':dx?'Le torri sono alla stessa altezza. Il ponte però si sdoppia.':'Il ponte è in asse. I merli sono su due file.')
+   state.seen=true;save();cue(590);revealPlate()
+ }
+ panel('Cannocchiale  ·  Lastra 7B','<div id="view55" aria-label="Allinea la lastra trascinandola sul castello"><div id="film55"></div></div>',[
+ ['←',()=>shift(dx-4,dy)],['→',()=>shift(dx+4,dy)],['↑',()=>shift(dx,dy-4)],['↓',()=>shift(dx,dy+4)],['Sovrapponi',check]])
+ const frame=$('#view55'),film=$('#film55')
+ const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
+ modal.querySelectorAll('footer button').forEach((b,i)=>{if(i<4)b.ariaLabel=['Sinistra','Destra','Su','Giù'][i]})
+ modal.onkeydown=e=>{let i=keys.indexOf(e.key);if(i>=0){e.preventDefault();modal.querySelectorAll('footer button')[i].click()}}
+ frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy]}
+ frame.onpointermove=e=>{if(!drag)return
+  const [x,y,a,b]=drag
+  shift(a+4*Math.round(25*(e.clientX-x)/frame.clientWidth),b+4*Math.round(25*(e.clientY-y)/frame.clientHeight))
+ }
+ frame.onlostpointercapture=()=>drag=null
+ paint();msg('Trascina il vetro oppure usa le frecce.')
+}
+function revealPlate(){
+ panel('7B  ·  Il rovescio della lastra','<img id="proof55" src="ombre55.webp" alt="Il nonno col cappello in mano. Dai suoi piedi partono due ombre."><div id="marks55" aria-label="Una campana e tredici incisioni">'+glyph('bell')+'<i></i>'.repeat(13)+'</div>',[
+ ['Guarda le ombre',()=>msg('Una è sua. L’altra ha le corna.')],
+ ['Riponi la lastra',()=>{shut();chat([[ben,'Nonno si toglieva il cappello solo in chiesa. E quando parlava con nonna.'],[ben,'Qui a chi lo sta togliendo?'],[ben,'Sul bordo, una campana. Dodici tacche vicine e una più in là.']])}]
+ ])
+ msg('È nonno. Riconoscerei quel cappello anche al buio.')
 }
 function strike(){
  if(!state.seen)return talk('Una campana in pieno centro. Forse prima di tirare è il caso di avere un’ottima ragione.')
+ if(state.echo)return ending()
  if(state.end)return talk('Tredici. Ho ricontato. E adesso lassù non c’è più nessuno.')
- rings=13;nextRing=t;stop();move(x);hideDiscovery()
+ if(Math.abs(x*143-751)>12)return goTo('Corda',strike)
+ rings=13;nextRing=t+.45;stop();move(x);hideDiscovery()
+}
+function swingClapper(){
+ const im=rooms[3],w=catWidth
+ const age=t-nextRing+(rings===1?2.1:.84)
+ const angle=.29*sin(age*PI/.84)*Math.exp(-max(0,age-1))
+ g.save()
+ g.beginPath();g.rect(551,382,58,39);g.clip()
+ g.drawImage(im,0,-38,w,724)
+ fill(grad(0,382,0,421,['#190904cc','#36110b08']),551,382,58,39)
+ g.restore()
+ g.save();g.beginPath();g.rect(492,382,176,62);g.clip()
+ g.translate(580,272);g.rotate(angle);g.translate(-580,-272)
+ g.clip(new Path2D('M565 376H595L598 396Q598 408 588 412L586 419H574L572 412Q562 408 562 396Z'))
+ g.drawImage(im,0,0,w,724)
+ g.restore()
 }
 function chime(){
  if(!soundOn||!ac)return
@@ -254,11 +294,16 @@ function chime(){
  }
 }
 function ending(){
- state.end=true;save()
  const voice={stop:0,u:644,y:375}
- chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.'],[ben,'Il nastro è ripartito da solo. È Ada.'],[voice,'«Se senti anche il tredicesimo, cerca Fra Mario. San Nicola, al pozzo.»']],()=>choices([
- ['Riascolta il nastro',()=>chat([[ben,'C’è una voce sotto quella di Ada. Prima non c’era.'],[voice,'Una città perfetta non ha bisogno di testimoni.'],[ben,'Bene. Allora sono qui in qualità di turista.']],()=>note('Fine della torre · La seconda ombra'))],
- ['Torna in piazza',exit]]))
+ state.echo=true;save()
+ function finish(){
+   state.end=true;state.echo=false;save()
+   if(freeMap)stationAlert('Indizio sul nastro','San Nicola · Il pozzo')
+   choices([
+    ['Riascolta il nastro',()=>chat([[ben,'Sotto la voce di Ada ce n’è un’altra.'],[voice,'Una città perfetta non ha bisogno di testimoni.'],[ben,'Bene. Allora sono qui in qualità di turista.']],()=>choices([['Apri la mappa',()=>mapOpen(true)],['Resta qui',closeTalk]]))],
+    ['Apri la mappa',()=>mapOpen(true)],['Resta sulla torre',closeTalk]])
+ }
+ chat([[voice,'Tredici.'],[ben,'Nonno?'],[voice,'Tuo nonno mi chiese di lasciarti fuori.'],[ben,'Fuori da cosa?'],[voice,'Dalla fotografia.'],[ben,'Il registratore… Non ho premuto niente.'],[voice,'«Ben, sono Ada. Se senti anche il tredicesimo, cerca Fra Mario. San Nicola, al pozzo.»']],finish)
 }
 function goTo(n,fn){const item=items.find(i=>i.n===n);move(item.x,()=>faceItem(item,fn))}
 // Same transform for the furniture, walk targets, lights and hit areas.
@@ -405,9 +450,10 @@ function frame(dt){
  for(let j=0;j<68;j++){g.fillStyle='rgba(255,244,198,'+(.35+.25*sin(j+t*2))+')';g.fillRect((j*71+11*t)%catWidth,145+j*61%481+9*sin(j+t),2,2)}
  if(state.room===1)for(let a of [211,516,1483])glow(a*archiveScale,archiveTop+archiveScale*(a===516?364:147),95+sin(t*12)*4,'#ffb63458')
  }
+ if(rings&&$('#ambient').checked)swingClapper()
  if(rings&&t>=nextRing){
  chime();rings--;nextRing=t+(rings===1?2.1:.84)
- if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
+ if(rings===1)say(ben,"Dodici. Ho lasciato la corda.",1.95);if(!rings)ending()
  }
  Luce.scenery()
  const floorY=state.room===3?527:archiveFloor, size=state.room===1?archiveBen:.83
@@ -416,11 +462,13 @@ function frame(dt){
  shadow(u+25,floorY,85,7,.54);shadow(u,floorY,42,6,.72)
  g.save();g.translate(u,floorY);g.scale(size,size);drawBen(0,0);g.restore()
  }
- if(rings||state.room===3&&state.end){
+ if(rings||state.room===3&&(state.end||state.echo)){
  let dim=rings?(13-rings)*.042:.34
  fill('rgba(17,9,40,'+dim+')',0,0,catWidth,724)
  if(rings)glow(580,335,390,'rgba(255,180,73,'+clamp((nextRing-t-.45)*.55)+')')
- if(state.end&&!onLadder()){g.save();g.translate(223+(u-435)*.22,407-(u-435)*.18);g.transform(-.53,.39,0,.81,0,0);g.globalAlpha=.58;g.filter='brightness(0)';drawBen(0,0);g.restore()}
+ if((state.end||state.echo||rings===1)&&!onLadder()){
+  g.save();g.translate(u,527);g.transform(-.59,0,.72,.24,0,0);g.globalAlpha=.52;g.filter='brightness(0)';drawBen(0,0);g.restore()
+ }
  }
  g.restore();streetSound()
  }
@@ -439,7 +487,7 @@ async function init(){
  $('#noteBook').hidden=false;$('#noteBook').onclick=notebookTower
  $('#photo').onclick=()=>{move(x);talk('7B. Il segno è sul bordo della fotografia.')}
  $('#flyer').onclick=()=>{move(x);talk('La locandina della mostra. Una data, due fori e una quantità imbarazzante di domande.')}
- $('#tape').onclick=()=>{stop();menuTape()}
+ $('#tape').onclick=()=>{if(rings)return;stop();if(state.room===3&&state.echo)ending();else menuTape()}
  inventory()
  await Promise.all([flightImage.decode(),upper.decode(),ready,rooms[1].decode(),rooms[3].decode()])
  canvas.width=1280;canvas.height=720
@@ -447,6 +495,7 @@ async function init(){
  const floorChoice=freeMap?query.get('piano'):null
  if(floorChoice!==null&&/^[0-3]$/.test(floorChoice)){
   state.room=Number(floorChoice)
+  if(state.room===3){Object.assign(state,{plate:true,plan:true,crank:true,book:true,sync:true,open:true});memory.done=4;memory.level=3;memory.values=answers.slice();inventory()}
   if(state.room===2){if(!memory.done)memory.values[0]=2;Object.assign(state,{plan:true,plate:true,book:true,crank:true});memory.done=max(1,memory.done);memory.level=1;inventory()}
   enterRoom(state.room,0)
  }else enterRoom(state.room,state.step)
