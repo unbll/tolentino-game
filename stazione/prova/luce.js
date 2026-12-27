@@ -153,5 +153,5 @@ const Luce=(()=>{
   scenery(true)
   g.restore()
  }
- return {track,clear,frame,finish,actor,scenery,edgeHit}
+ return {track,clear,frame,finish,actor,scenery,edgeHit,outline}
 })()

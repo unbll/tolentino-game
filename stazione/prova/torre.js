@@ -393,6 +393,28 @@ function ending(){
  ['Torna in piazza',exit]]))
 }
 function goTo(n,fn){const item=items.find(i=>i.n===n);move(item.x,()=>faceItem(item,fn))}
+// Same transform for the furniture, walk targets, lights and hit areas.
+// Only the ceiling and the bare floor extend beyond the room's scale.
+const archiveScale=.84, archiveTop=66, archiveBen=1.09, archiveFloor=611
+function archiveItem(it){
+ const shape=Luce.outline(it),k=archiveScale
+ if(shape){
+   it.outline=new Path2D()
+   it.outline.addPath(shape,new DOMMatrix([k,0,0,k,0,archiveTop]))
+ }
+ const [a,b,w,h]=it.v
+ it.v=[a*k,b*k+archiveTop,w*k,h*k]
+ it.x*=k
+ return it
+}
+function drawArchive(){
+ const im=rooms[1],k=archiveScale
+ const strip=(a,b,y,z)=>g.drawImage(im,0,a*im.height/724,im.width,(b-a)*im.height/724,0,y,catWidth,z-y)
+ const top=archiveTop+56*k, bottom=archiveTop+588*k
+ strip(0,56,0,top)
+ strip(56,588,top,bottom)
+ strip(588,724,bottom,724)
+}
 function outside(){
  const obj=(n,a,b,w,h,pos,act)=>({n,v:[a,b,w,h],x:pos/143,actions:act})
  const stair=(n,u,r,s)=>obj(n,u,430,92,137,u<500?232:1510,[use('Scendi',()=>enterRoom(r,s)),look(()=>talk('Le scale. Sempre lì quando hai bisogno di un ascensore.'))])
@@ -405,7 +427,7 @@ function outside(){
  obj('Scala superiore',1630,406,90,182,1515,[look(()=>talk('Sento un tic. Il tac deve essere in pausa.')),use('Sali',()=>{
  if(!state.crank||!state.plan)return talk('Una targa sul cancello. «Portare la manovella e una copia della tavola IV».')
  enterRoom(2,0)
- })])]
+ })])].map(archiveItem)
  return [
  obj('Botola',309,501,76,51,435,[use('Scendi',()=>ladderStart(-1)),look(()=>talk('Dal basso sembrava meno alta.'))]),
  obj('Campana',580,269,138,154,504,[look(()=>talk('Il bronzo è consumato all’interno. A forza di battere persino le ore lasciano un segno.')),use('Suona',strike)]),
@@ -501,7 +523,8 @@ function enterRoom(id,step=0,right=false){
  stop();move(x);closeTalk();setTargets(false);turn=null;pending=-1
  if(id===0)step=step>=32?32:0;state.room=id;state.step=step;save();q=dest=step;scrollXbar=0;descending=false
  catWidth=id===3?vw:rooms[id]?rooms[id].width*724/rooms[id].height:vw
- x=target=(id===3?435:right?1500:336)/143;dir=right?-1:1
+ if(id===1)catWidth*=archiveScale
+ x=target=(id===3?435:id===1?(right?1500:336)*archiveScale:336)/143;dir=right?-1:1
  if(right)scrollXbar=catWidth-vw
  items=stairs()?[]:outside();labels.replaceChildren();lastLayout='';arrival=t
  canvas.ariaLabel=titles[id];document.title='Ben Detto · '+titles[id]
@@ -558,21 +581,21 @@ function frame(dt){
  const u=x*143
  scrollXbar+=(clamp(u-vw*.47,0,catWidth-vw)-scrollXbar)*(1-Math.exp(-dt*6))
  g.save();g.scale(canvas.width/vw,canvas.height/724);g.translate(-scrollXbar,0)
- g.drawImage(rooms[state.room],0,0,catWidth,724)
+ if(state.room===1)drawArchive();else g.drawImage(rooms[state.room],0,0,catWidth,724)
  if($('#ambient').checked){
  for(let j=0;j<68;j++){g.fillStyle='rgba(255,244,198,'+(.35+.25*sin(j+t*2))+')';g.fillRect((j*71+11*t)%catWidth,145+j*61%481+9*sin(j+t),2,2)}
- if(state.room===1)for(let a of [211,516,1483])glow(a,a===516?364:147,95+sin(t*12)*4,'#ffb63458')
+ if(state.room===1)for(let a of [211,516,1483])glow(a*archiveScale,archiveTop+archiveScale*(a===516?364:147),95+sin(t*12)*4,'#ffb63458')
  }
  if(rings&&t>=nextRing){
  chime();rings--;nextRing=t+(rings===1?2.1:.84)
  if(rings===1)say(ben,"Dodici.",1.8);if(!rings)ending()
  }
  Luce.scenery()
- const floorY=state.room===3?527:657
+ const floorY=state.room===3?527:archiveFloor, size=state.room===1?archiveBen:.83
  if(onLadder())ladderFrame()
  else{
  shadow(u+25,floorY,85,7,.54);shadow(u,floorY,42,6,.72)
- g.save();g.translate(u,floorY);g.scale(.83,.83);drawBen(0,0);g.restore()
+ g.save();g.translate(u,floorY);g.scale(size,size);drawBen(0,0);g.restore()
  }
  if(rings||state.room===3&&state.end){
  let dim=rings?(13-rings)*.042:.34
@@ -585,7 +608,7 @@ function frame(dt){
  tapeTick()
  if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
  else if(who&&state.room===0)place($("#say"),...streetPoint(...head))
- else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?(state.room===3?296:426):185))
+ else if(who)place($('#say'),...streetPoint(stairs()?vw/2:who===ben?x*143:644,stairs()?314:who===ben?(state.room===3?296:archiveFloor-260*archiveBen-12):185))
  if(!wheel.hidden)positionWheel()
 }
 async function init(){
