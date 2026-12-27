@@ -270,6 +270,8 @@ const cathedral=!!rightWay()&&new URLSearchParams(location.search).get('luogo')=
 const piazza=!!rightWay()&&new URLSearchParams(location.search).get('luogo')==='piazza'
 const tower=!!((freeMap||evidence.negative&&evidence.keyTower&&rightWay())&&new URLSearchParams(location.search).get('luogo')==='torre')
 const cloister=(freeMap||canTravel()&&!!evidence.tower?.end)&&new URLSearchParams(location.search).get('luogo')==='nicola'
+const bridgeKnown=()=>freeMap||canTravel()&&!!evidence.chiostro?.bridgeClue
+const bridge=bridgeKnown()&&query.get('luogo')==='ponte'
 function pocketNote(){
  bagOpen(false)
  say(ben,'Mostra della radio. Catalogo a San Catervo e pianta in Piazza della Libertà.',6);evidence.sites=true;saveStation()
@@ -323,23 +325,24 @@ function testRoutes(i,n){
 function route(i,n,desc){
  if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=47'+carry;return}
- if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
+ if(avenue&&i===0){location.href='./?v=61'+carry;return}
+ if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(bridge?5:cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
  info.innerHTML='<b>'+n+'</b><br>'+desc
  let go=document.createElement('button')
- go.textContent=i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
+ go.textContent=i===5?'Vai al Ponte del Diavolo →':i===4?'Vai a San Nicola →':i===1?'Vai in viale Benadduci →':i===2?'Vai a San Catervo →':'Vai in Piazza della Libertà →'
  go.onclick=()=>{
-  if(i===4){location.href='./?v=47&luogo=nicola'+carry;return}
-  if(i===2){location.href='./?v=47&luogo=catervo'+carry;return}
-  if(i===1){location.href='./?v=47&luogo=viale'+carry;return}
-  if(i===3)location.href='./?v=47&luogo=piazza'+carry
+  if(i===5){location.href='./?v=61&luogo=ponte'+carry;return}
+  if(i===4){location.href='./?v=61&luogo=nicola'+carry;return}
+  if(i===2){location.href='./?v=61&luogo=catervo'+carry;return}
+  if(i===1){location.href='./?v=61&luogo=viale'+carry;return}
+  if(i===3)location.href='./?v=61&luogo=piazza'+carry
  }
  info.append(go)
  if(i===3&&evidence.keyTower&&!tower){
   const climb=document.createElement('button');climb.textContent='Entra nella torre →'
-  climb.onclick=()=>location.href='./?v=47&luogo=torre'+carry
+  climb.onclick=()=>location.href='./?v=61&luogo=torre'+carry
   info.append(climb)
  }
 }
@@ -367,7 +370,7 @@ function move(q,fn){
  if(crossing)return
  if(piazza&&q>parkingLimit){q=parkingLimit;fn=blockedStreet}
  if(piazza&&q<siteLimit){q=siteLimit;fn=()=>say(ben,"Lavori in corso. Per passare devo aspettare il prossimo mandato.")}
- if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza||cloister?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
+ if(!$("#deck").hidden)endTape();nextLine=null;entering=false;target=tower&&evidence.tower.room===3?clamp(q,435/143,883/143):avenue?clamp(q,128/143,(tower||cathedral||piazza||cloister||bridge?catWidth-95:2080)/143):clamp(q,hall?.98:lo,hall?10.65:hi);action=fn;clickTime=t;bagOpen(false);$('#hover').textContent='';choices();talkUntil=0;greet=0;if(who)who.stop=0}
 canvas.onpointerdown=e=>{
  if(crossing||tower&&Tower.blocked())return
  const [a,b]=coords(e),it=hit(a,b)
@@ -577,7 +580,7 @@ function positionWheel(){
 window.onkeydown=e=>{
  if($("#rack")?.open)return
  if(tower&&Tower.onLadder())return
- if((tower||cathedral||piazza||cloister)&&$('#finder')?.open)return
+ if((tower||cathedral||piazza||cloister||bridge)&&$('#finder')?.open)return
  if(tower&&Tower.stairs()&&['ArrowLeft','ArrowRight'].includes(e.key)&&$('#world').hidden&&!nextLine&&$('#opts').hidden){Tower.travel(e.key==='ArrowRight'?.9:.1);return}
  if(avenue&&$('#finder')&&!$('#finder').hidden){if(e.key==='Escape')$('#finder').hidden=true;return}
  if(crossing||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
@@ -597,14 +600,15 @@ const sites=[
  [3237,341,'Viale Benadduci',4,'Il Chinatown, il posto della foto.',1],
  [2924,905,'San Catervo',3,'La cattedrale a est del centro storico.',1],
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
- [2677,1273,'San Nicola',2,'Sul nastro Ada dice «Cerca Fra Mario, al pozzo».',1]
+ [2677,1273,'San Nicola',2,'Sul nastro Ada dice «Cerca Fra Mario, al pozzo».',1],
+ [2755,1960,'Ponte del Diavolo',12,'Il Chienti, sotto le cinque arcate.',1]
 ]
 if(freeMap){
  $('#world').classList.add('freeMap')
  $('#world small').textContent='Test · Mappa libera'
  sites[4][4]='Il chiostro di San Nicola.'
 }
-const visibleSite=i=>freeMap||canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
+const visibleSite=i=>i===5?bridgeKnown():freeMap||canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
 let known=null,atlasReady=false,hideTimer
 function hideDiscovery(){
  clearTimeout(hideTimer)
@@ -638,12 +642,21 @@ window.addEventListener('pageshow',e=>{
  if(avenue){rideAt=t+4.5;rideStart=-100;last=0}
  hideDiscovery();known=null;saveStation();if(atlasReady)paintMap()
 })
-const X=v=>(v-300)*.16875,Y=v=>(v+1120)*.16875
+const mapY=()=>bridgeKnown()?.14:.16875
+const X=v=>(v-300)*.16875,Y=v=>(v+1120)*mapY()
 function paintMap(){
  const c=$('#town').getContext('2d')
  let seed=341,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
  function icon(i,x,y,w){
+  if(i===12){
+   c.save();c.translate(Math.round(x),Math.round(y))
+   rect(-35,-8,70,7,'#427c91');rect(-33,-21,66,14,'#713c30');rect(-33,-19,66,12,'#da8b50')
+   for(let j=-26;j<=26;j+=13){rect(j-5,-11,10,5,'#305269');rect(j-3,-14,6,6,'#305269')}
+   rect(-33,-19,66,2,'#ffdea2');rect(-31,-39,18,19,'#713c30');rect(-29,-37,14,16,'#e99e58')
+   for(let j=-31;j<-12;j+=7)rect(j,-43,5,5,'#9b5031')
+   rect(-25,-30,6,10,'#4e302e');rect(-24,-32,4,4,'#4e302e');c.restore();return
+  }
   let j=i%4,top=i<4?0:i<8?397:728
   c.drawImage(atlas,j*362,top,362,i<4?393:i<8?326:358,Math.round(x-w/2),Math.round(y-w),w,w)
  }
@@ -653,7 +666,7 @@ function paintMap(){
   rect(a,b,3+~~(rand()*10),1+~~(rand()*4),rand()>.5?'#b4c778':'#90ad69')
  }
  let path=(id,fill,stroke,width,dash=[])=>{
-  c.save();c.scale(.16875,.16875);c.translate(-300,1120)
+  c.save();c.scale(.16875,mapY());c.translate(-300,1120)
   let p=new Path2D(streets[id]);c.lineJoin='round';c.lineCap='round'
   if(fill){c.fillStyle=fill;c.fill(p)}
   if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.setLineDash(dash);c.stroke(p)}
@@ -663,6 +676,14 @@ function paintMap(){
  path('water','#5fa8ad')
  path('house','#ddae76','#e4bc85',42)
  for(let k of ['main','road']){let w=k==='main'?52:31;path(k,null,'#ae805e',w+10);path(k,null,'#f9d99d',w)}
+ if(bridgeKnown()){
+  c.save();c.scale(.16875,mapY());c.translate(-300,1120)
+  const river=new Path2D('M0 2370 Q1560 2260 2755 1960 T5600 1650')
+  for(const [color,width] of [['#788e62',156],['#578998',111],['#71b9b8',86],['#a0d4c5',8]]){
+   c.strokeStyle=color;c.lineWidth=width;c.stroke(river)
+  }
+  c.restore()
+ }
  path('rail',null,'#624843',31)
  path('rail',null,'#d7c49c',16,[3,21])
  let dots=[]
@@ -702,7 +723,7 @@ function paintMap(){
  $('#places').replaceChildren()
  sites.forEach(([u,v,n,id,desc,s],i)=>{
   if(!visibleSite(i))return
-  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(cloister?4:(tower||piazza)?3:cathedral?2:avenue?1:0)?' here':'')
+  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(bridge?5:cloister?4:(tower||piazza)?3:cathedral?2:avenue?1:0)?' here':'')
   b.style.left=X(u)/8.64+'%';b.style.top=Y(v)/4.86+'%'
   b.innerHTML='<i></i><span>'+n+'</span>'
   b.onclick=()=>{route(i,n,desc)}
@@ -754,7 +775,8 @@ function tick(ms){
  if(t>=talkUntil&&nextLine)advance()
  Luce.frame()
  if(avenue){
-  if(cloister)Chiostro.frame(dt)
+  if(bridge)Ponte.frame(dt)
+  else if(cloister)Chiostro.frame(dt)
   else if(tower)Tower.frame(dt)
   else if(piazza)squareFrame(dt)
   else if(cathedral)catFrame(dt)
@@ -770,7 +792,7 @@ function stationFrame(dt){
  else if(who){let [a,b]=who===ben?screenPoint(x*143/1672,(hall?368:514)/941):screenPoint(1248/1672,508/941);place($('#say'),a,b)}
  if(!wheel.hidden)positionWheel();if($("#ambient").checked)air(t)
 }
-const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel()))requestAnimationFrame(tick)}).catch(()=>{
+const ready=Promise.all([gesti.decode(),passi.decode(),passage.decode()]).then(()=>{if(!bridge&&!cloister&&!tower&&!piazza&&!cathedral&&!(new URLSearchParams(location.search).get('luogo')==='viale'&&canTravel()))requestAnimationFrame(tick)}).catch(()=>{
  $('#tip').textContent='Immagini non caricate. Ricarica la stazione.';$('#tip').style.animation='none'
 })
 

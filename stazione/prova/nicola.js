@@ -1,14 +1,6 @@
 'use strict'
-const Chiostro=cloister?(()=>{
- const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate59')
- const speak=str=>say(ben,str,5),look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
- const obj=(n,v,pos,actions)=>({n,v,x:pos/143,get actions(){return actions()}})
- const mark=k=>{s[k]=true;saveStation();inventory()}
- const tell=(k,lines)=>chat(lines,()=>mark(k))
- let release=-10
- // Bell in profile. The mouth is at the left, the seal slips under the paw.
- const bellArt=new Image()
- bellArt.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="128" viewBox="-20 -16 45 32">
+ const bell61=new Image()
+ bell61.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="128" viewBox="-20 -16 45 32">
  <defs>
  <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#b35821"/><stop offset=".15" stop-color="#ffd578"/><stop offset=".27" stop-color="#fff3b3"/><stop offset=".42" stop-color="#de8a32"/><stop offset=".62" stop-color="#ad5217"/><stop offset=".86" stop-color="#6c2c14"/><stop offset="1" stop-color="#f8a94b"/></linearGradient>
  <radialGradient id="mouth"><stop stop-color="#260e12"/><stop offset=".72" stop-color="#58201a"/><stop offset="1" stop-color="#a44c22"/></radialGradient></defs>
@@ -19,6 +11,15 @@ const Chiostro=cloister?(()=>{
  <ellipse cx="-12" rx="5.6" ry="13"/><ellipse cx="-12" rx="4" ry="10.6" fill="url(#mouth)" stroke-width="1"/>
  <path d="M-9 0L-15 2" stroke="#b77332" stroke-width="2"/><circle cx="-16" cy="2" r="2.7" stroke-width=".8"/>
  <path d="M-16 -7Q-13 -15 -10 -10M-2 -5L2 -4" fill="none" stroke="#fff1b1" stroke-linecap="round"/></g></svg>`)
+const Chiostro=cloister?(()=>{
+ const s=evidence.chiostro??={},fr={stop:0},art=img('nicola'),friar=img('frate59')
+ const speak=str=>say(ben,str,5),look=fn=>['see','Guarda',fn],use=(n,fn)=>['exit',n,fn]
+ const obj=(n,v,pos,actions)=>({n,v,x:pos/143,get actions(){return actions()}})
+ const mark=k=>{s[k]=true;saveStation();inventory()}
+ const tell=(k,lines)=>chat(lines,()=>mark(k))
+ let release=-10
+ // Bell in profile. The mouth is at the left, the seal slips under the paw.
+ const bellArt=bell61
  const rollTime=.76
  let ringing=false,respondAt=-1,earUntil=-1
  function companion(){
@@ -74,8 +75,11 @@ const Chiostro=cloister?(()=>{
   b.onclick=()=>{move(x);inspect()};$('#tray').append(b)
  }
  function inspect(){
-  if(s.stamp)return speak('Sul manico c’è il sigillo della biblioteca. Registro dei prestiti, volume II.')
-  tell('back',[[ben,'Il manico finisce con una piastrina. Lettere in rilievo, tutte al contrario.'],[ben,'O è un timbro o è il primo caso di dislessia del bronzo.']])
+  cue(1130)
+  speak(s.history?'Prima due fischi corti e uno lungo. Poi toccava al cane.':'Sotto il bordo c’è una A incisa. Come sulla foto di Ada. Chissà se Fra Mario la riconosce.')
+ }
+ function history(){
+  tell('history',[[fr,'Ancora ce l’ha…'],[ben,'La riconosce?'],[fr,'Era al collo del cane di tuo nonno. Lui fischiava nel pozzo. Quando il richiamo tornava indietro, il cane scuoteva la testa.'],[ben,'E rispondeva con la campanella. Quanti anni avrebbe questo cane?'],[fr,'Troppi.'],[fr,'Ada la volle il giorno che ci fotografarono al bar. Ce l’hai ancora quella foto?']])
  }
  function plate(){
   if(!s.met)return speak('Sulla lastra siamo in due a guardare nonno. Io e qualcosa che ha le corna.')
@@ -83,6 +87,8 @@ const Chiostro=cloister?(()=>{
   tell('confession',[[ben,'Questa è la Rancia. Nonno è lì da solo. Di chi è la seconda ombra?'],[fr,'Ada la chiamava il Notaio. Ogni volta che qualcuno faceva una promessa, lui era presente.'],[ben,'Un diavolo che si occupa di contratti?'],[fr,'Il diavolo. Per i contratti aveva già il Comune.'],[ben,'Che cosa gli ha promesso nonno?'],[fr,'Di non tornare più a Tolentino. In cambio il tuo nome doveva sparire dal registro.']])
  }
  function listen(){
+  if(s.bell&&!s.history&&!s.done)return speak('Il suono rimbalza fino a Fra Mario. Ha alzato la testa appena ha sentito la campanella.')
+  if(s.history&&!s.done)return speak('Ada aveva la campanella al bar. Cosa avrà visto Fra Mario in quella foto?')
   if(!s.done)return chat([[ben,'C’è nessuno?'],[ben,'…Nessuno.'],[ben,'Una risposta più chiara di quella dell’ufficio tecnico.']])
   if(!s.confession)return speak('Due firme di nonno. E sulla lastra della torre, due ombre. Devo mostrarla a Fra Mario.')
   if(!s.echoRule)return tell('echoRule',[[ben,'Sento qualcuno fischiare, ma viene da sotto.'],[fr,'Tuo nonno si affacciava qui per chiamarti. Dal fondo il fischio tornava al contrario.'],[ben,'Mi diceva che se mi perdevo dovevo rispondergli con lo stesso richiamo.'],[fr,'E se stavolta si fosse perso lui?']])
@@ -125,8 +131,14 @@ const Chiostro=cloister?(()=>{
    later(()=>{
     footer.inert=false;busy=false;notes=[]
     if(echo.join('')!=='001'){msg.textContent='Eco  ·  '+marks.getAttribute('aria-label')+'. Il cane non si muove.';return}
-    awake=t;mark('answered');answer()
+    awake=t;mark('echoHeard');respondWithBell()
    },delay+320)
+  }
+  function respondWithBell(){
+   footer.replaceChildren();cue(1130)
+   msg.textContent='Dal fondo, dopo il fischio, arriva un tintinnio. Il cane è immobile.'
+   button('Fischia ancora',()=>{whistle([.12,.12,.43]);msg.textContent='Ben · Io ho fatto la parte di nonno. Ora toccherebbe al cane.'})
+   button('Suona la campanella',()=>{clink();mark('answered');answer()})
   }
   function answer(){
    footer.replaceChildren();marks.textContent='BEN';marks.removeAttribute('aria-label');marks.classList.add('reflected')
@@ -135,24 +147,25 @@ const Chiostro=cloister?(()=>{
   }
   function reply(){
    const voice=waterVoice
-   chat([[ben,'Nonno?'],[voice,'Ti sei fatto alto.'],[ben,'Tu invece sei finito in un pozzo. Direi che ho vinto io.'],[voice,'Al ponte, guarda il fiume. E se ti vedi da solo, torna indietro.'],[ben,'Aspetta. Come faccio a sapere che sei tu?'],[voice,'Sei sempre arrivato secondo.'],[fr,'Ben… stavolta il cane non è partito.']],()=>{mark('bridgeClue');stationAlert('Appunto di Ben','Ponte del Diavolo · Il riflesso')})
+   chat([[ben,'Nonno?'],[voice,'Ti sei fatto alto.'],[ben,'Tu invece sei finito in un pozzo. Direi che ho vinto io.'],[voice,'Al ponte, guarda il fiume. E se ti vedi da solo, torna indietro.'],[ben,'Aspetta. Come faccio a sapere che sei tu?'],[voice,'Sei sempre arrivato secondo.'],[fr,'Ben… stavolta il cane non è partito.']],()=>{mark('bridgeClue');if(freeMap)stationAlert('Appunto di Ben','Ponte del Diavolo · Il riflesso')})
   }
   el.showModal()
   if(s.answered)return answer()
+  if(s.echoHeard)return respondWithBell()
   button('Corto',()=>add(0));button('Lungo',()=>add(1));button('Ricomincia',clear)
   clear()
  }
  function photoHere(){
   if(!s.met)return speak('Ada al Chinatown. Sul bordo si vede la mano di chi le sta porgendo qualcosa.')
   if(s.done)return say(fr,'Tieni tu la foto. Per anni l’ho vista solo dalla parte sbagliata.',5)
-  if(!s.stamp&&s.photo)return say(fr,'La campanella ha sempre lasciato il segno. Specie sulla mia scrivania.',5)
-  if(!s.stamp)return tell('photo',[[fr,'La mano che spunta di lato è mia. Le stavo dando la campanella.'],[ben,s.bell?'L’ho appena recuperata dal cane.':s.free?'Il cane l’ha appena mollata.':'E come mai adesso ce l’ha il cane?'],[fr,'Ha un concetto molto ampio di «riporta».']])
-  tell('done',[[ben,'Volume due. È quello che stava prestando ad Ada?'],[fr,'Guarda la vetrina del bar. Nel riflesso. Chi tiene la macchina fotografica?'],[ben,'Nonno. Quel cappello lo metteva persino in casa.'],[fr,'E quello seduto accanto ad Ada?'],[ben,'…Ha lo stesso cappello.'],[fr,'Il giorno dopo mi portarono due copie del registro. In una tuo nonno era partito.'],[ben,'E nell’altra?'],[fr,'Nell’altra mi firma ancora i prestiti. L’ultimo è di martedì.']])
+  if(!s.history&&!s.stamp)return say(fr,s.bell?'Aspetta. Quella che hai nello zaino… fammela vedere.':'Quella mano è mia. Ad Ada stavo passando una campanella.',6)
+  tell('done',[[ben,'Perché Ada voleva la campanella?'],[fr,'Guarda la vetrina del bar. Nel riflesso. Chi tiene la macchina fotografica?'],[ben,'Nonno. Quel cappello lo metteva persino in casa.'],[fr,'E quello seduto accanto ad Ada?'],[ben,'…Ha lo stesso cappello.'],[fr,'Il giorno dopo mi portarono due copie del registro. In una tuo nonno era partito.'],[ben,'E nell’altra?'],[fr,'Nell’altra mi firma ancora i prestiti. L’ultimo è di martedì.']])
  }
  function talk(){
   if(!s.met)return tell('met',[[ben,'Fra Mario? Ada mi ha detto di cercarla qui. In una cassetta di trent’anni fa.'],[fr,'E sei arrivato prima di quello che deve aggiustare il pozzo.'],[ben,'Sono Ben Detto.'],[fr,'Lo so. Tuo nonno mi mandava una foto ogni Natale. L’ultima avevi due denti.'],[ben,'Ci ho lavorato parecchio, da allora.']])
   const rows=[]
-  if(s.stamp&&!s.done)rows.push(['Il sigillo dice «Biblioteca · II».',()=>chat([[fr,'È l’indice dei prestiti. Ada mi chiese la prova che tuo nonno fosse qui.'],[ben,'E lei gliel’ha data?'],[fr,'Al Chinatown. Qualcuno ci fece una foto.']])])
+  if(s.bell&&!s.history)rows.push(['Le mostro la campanella.',history])
+  if(s.history&&!s.done)rows.push(['Ecco la foto del bar.',photoHere])
   if(!s.confession)rows.push(['Le mostro la lastra della Rancia.',plate])
   if(s.done&&s.confession&&!s.answered)rows.push(['Come faccio a parlare con nonno?',()=>chat([[fr,'Se ero in ritardo, tuo nonno mi lasciava i messaggi al pozzo.'],[ben,'Quindi è una segreteria telefonica.'],[fr,'Con ottima ricezione. L’unico problema è quando piove.']])])
   if(s.guard&&!s.whistle)rows.push(['Come si chiama il cane?',()=>tell('whistle',[[fr,'Io lo chiamo «Via di lì». Tuo nonno faceva due fischi corti e uno lungo.'],[ben,'Con quello chiamava anche me!'],[fr,'Eri tu quello che arrivava secondo.']])])
@@ -179,19 +192,14 @@ const Chiostro=cloister?(()=>{
     release=t+.81;respondAt=release+.46;awake=t;talkUntil=0;mark('free')
    }],bye])
  }
- function stamp(){
-  if(s.stamp)return speak('Il sigillo è ancora leggibile. «Biblioteca di San Nicola. Prestiti. II».')
-  if(!s.back)return speak('Terra fresca e umida. Qui almeno qualcuno ha ricevuto l’acqua.')
-  cue(260);tell('stamp',[[ben,'Premo il manico nella terra, sollevo e…'],[ben,'«Biblioteca di San Nicola. Prestiti. II».'],[ben,'Ho appena inventato la stampa a caratteri compostabili.']])
- }
  function notebook(){
-  move(x);speak(s.bridgeClue?'Nonno mi ha detto di guardare il fiume dal Ponte del Diavolo. Se mi vedo da solo devo tornare indietro.':s.echoRule?'Al pozzo il fischio torna al contrario. Nonno ci chiamava con due corti e uno lungo.':s.done&&s.confession?'L’unica cosa che Ada mi ha detto sul nastro era di andare al pozzo.':s.done?'Martedì qualcuno ha firmato col nome di nonno. Biblioteca, registro II.':s.stamp?'Sul timbro leggo «Biblioteca di San Nicola · Prestiti · II».':s.back?'La scritta sul manico è rovesciata e in rilievo.':s.whistle?'Nonno ci chiamava con due fischi corti e uno lungo.':s.met?'Fra Mario conosceva nonno. E la mia prima dentizione.':'Ada sul nastro «Cerca Fra Mario a San Nicola, al pozzo».')
+  move(x);speak(s.bridgeClue?'Nonno mi ha detto di guardare il fiume dal Ponte del Diavolo. Se mi vedo da solo devo tornare indietro.':s.echoRule?'Al pozzo il fischio torna al contrario. Nonno ci chiamava con due corti e uno lungo.':s.done&&s.confession?'L’unica cosa che Ada mi ha detto sul nastro era di andare al pozzo.':s.done?'Martedì qualcuno ha firmato col nome di nonno. Biblioteca, registro II.':s.history?'Fra Mario ha chiesto della foto al Chinatown.':s.bell?'La campanella ha una A incisa sotto il bordo.':s.whistle?'Nonno ci chiamava con due fischi corti e uno lungo.':s.met?'Fra Mario conosceva nonno. E la mia prima dentizione.':'Ada sul nastro «Cerca Fra Mario a San Nicola, al pozzo».')
  }
  function targets(){return [
  obj('Fra Mario',[1085,568,60,98],934,()=>[['speak','Parla',talk],look(()=>speak('Gli occhiali sono al collo. Mi ha già inquadrato benissimo.')), ...(s.met?[['picture','Mostra foto',photoHere]]:[])]),
  obj('Cane',s.free?[547,610,68,46]:[539,613,79,49],663,()=>[look(dog),['heart','Chiama',call]]),
  obj('Pozzo',[901,500,108,68],751,()=>[look(()=>speak('Sul bordo ci sono due iniziali. A e D. La D è girata al contrario.')),use('Ascolta',listen),...(s.echoRule?[['volume','Fischia',well]]:[])]),
- obj('Gerani',[807,548,50,45],706,()=>[look(()=>speak('La terra è così morbida che si vede ancora l’impronta del pollice di Fra Mario.')),s.back?use('Premi il sigillo',stamp):use('Tocca',stamp)]),
+ obj('Gerani',[807,548,50,45],706,()=>[look(()=>speak('I gerani di Fra Mario. Questi almeno hanno messo radici.')),use('Annusa',()=>speak('Sa di casa di nonna. Per un secondo ho perfino avuto paura di sporcare.'))]),
  obj('Panchina',[440,488,90,35],341,()=>[look(()=>speak('Il legno è liscio solo alle estremità. Anche qui in mezzo si lascia posto a qualcuno.')),use('Riposa',()=>speak('Dopo quelle scale mi siedo e divento un bene immobile.'))]),
  obj('Affreschi',[1353,409,91,67],1320,()=>[look(()=>speak('Quello che indica il cielo ha la mia espressione quando cerco il binario.')),use('Osserva',()=>speak('C’è un cane anche qui. Stessa faccia. Probabilmente stesso contratto.'))]),
  obj('Oleandro',[1668,462,64,92],1522,()=>[look(()=>speak('Fiori rosa. Mia nonna li avrebbe definiti «quelli di là».')),use('Annusa',()=>speak('Sa di domeniche interminabili e sedili di Fiat al sole.'))])
