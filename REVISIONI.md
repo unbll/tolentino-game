@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v69, Unbe Pictures e il regionale
+
+M1 in stazione/prova. Aggiunti opening.js, opening.css e prologo69.webp, collegati da index.html e play.js. Sigla, menu, opzioni, prologo interattivo, ripresa, salvataggio precedente e arrivo sul binario. Il ritorno dalla mappa usa luogo=stazione. Il gioco in test salta il menu.
+
+Collaudo in Chromium locale sulle risorse del repository. Percorso normale, salti, ripresa, recupero di una partita con prove, ritorno e separazione della modalità test. Test ripetibile in tests/apertura.cjs. Nessuna prova su telefono fisico o sulle scene oltre la stazione in questa revisione. Prossimo sviluppo M2.
+
 ## 28 dicembre 2026 · v68, M0 e il nome sotto la firma
 
 Dossier 14 e aggiornamento di bibbia 01, inchiesta 02, ricostruzione 06, percorsi 07, patti 10 e mappa HTML. Fissato il viaggio del 2001 e distinto il ritiro del cappello dalla rinuncia. Corrette le battute in viale, piazza, torre, San Nicola e ponte. Aggiornati i riferimenti agli script in index.html. Nessuna nuova scena oltre la Rancia.

@@ -331,7 +331,7 @@ function route(i,n,desc){
  }
  if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
- if(avenue&&i===0){location.href='./?v=61'+carry;return}
+ if(avenue&&i===0){location.href='./?v=69&luogo=stazione'+carry;return}
  if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(bridge?(({4:6,5:7,6:8})[evidence.ponte?.room]||5):cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
@@ -791,6 +791,7 @@ function air(time){
 }
 
 function tick(ms){
+ if(window.opening69){last=0;requestAnimationFrame(tick);return}
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
@@ -821,3 +822,4 @@ if(freeMap)ready.then(()=>{
  if(!query.has('luogo'))mapOpen(true)
  else if(query.get('luogo')==='attesa')changeSide(true)
 })
+

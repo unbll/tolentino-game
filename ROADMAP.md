@@ -36,13 +36,17 @@ Lettura dei sorgenti e confronto con i documenti narrativi. Le caselle indicano 
 
 ## 1 · Dall’avvio al primo passo
 
-- [ ] **Intro del gioco, 5–8 secondi indicativi.** Dal buio parte il trascinamento del nastro. Due bobine diventano i quadranti della torre. Una lancetta perde un colpo, compare il titolo. Salta subito, volume e sottotitoli disponibili al primo avvio. Agli avvii successivi accesso rapido al menu.
-- [ ] **Menu principale.** Tolentino notturna sopra il Chienti, finestre accese e riflesso con una luce di troppo. Titolo disegnato a mano. Continua con luogo e ora dell’ultimo salvataggio, Nuova partita, Carica, Opzioni, Crediti. Conferma se si sostituisce una partita. Modalità test separata.
-- [ ] **Intro alla storia.** Lunedì notte in Comune. Una mano sposta una fioriera sulla planimetria. Augusto firma. Una voce dal corridoio chiede quando potrà tornare a casa. La sedia è vuota. Stacco sulla madre che libera una sedia in Canada. Tenere fuori campo il volto del Notaio.
-- [ ] **P1–P3, Montréal.** Integrare soffitta e cucina del prototipo 11. Matita, carillon, ritmo, cassetta, fotografia, madre che riconosce Ada. Ben registra «Ci vado io». La mattina dopo la madre riconosce solo se stessa. Lasciare un momento senza battute. Ben mette in borsa foto e registratore. Il primo obiettivo è riconoscere il luogo dello scatto. La cartina resta da raccogliere in stazione.
-- [ ] **Viaggio.** Ellissi fra il clic del registratore, il volo e il ritmo delle rotaie. Prevedere il tempo del viaggio dal Canada. Annuncio sottotitolato «Prossima fermata, Tolentino». Nella finestra compare per un attimo la seconda figura della foto.
-- [ ] **Livello 1, arrivo in stazione, circa 20 secondi.** Inquadratura giocabile già in posizione. Il regionale entra, rallenta e si arresta. Porte aperte, Ben appare dietro lo stipite, posa un piede sul predellino, scende col peso della borsa, si sposta oltre la linea di sicurezza. Le porte si chiudono, il treno riparte e libera il fondale. Il pensionato segue l’ultima carrozza con lo sguardo. Ben gira la foto. «Nonno ha scritto “dietro la stazione”. Spero intendesse la foto.» Il controllo passa al giocatore senza stacco.
-- [ ] **Passaggio al gioco.** Animare piedi, ombre, occlusioni e inerzia della borsa. Bloccare i comandi di movimento fino alla partenza. Salta e visione completa producono lo stesso stato, foto e registratore disponibili, cartina assente, pensionato interrogabile. Salvataggio all’arrivo. Continua e ritorno dalla mappa non ripetono il treno. Per chi parte dalla v67 offrire il prologo dal diario senza azzerare le prove.
+**M1 · v69** · [Avvio con sigla](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1) · [Test di regressione](tests/apertura.cjs)
+
+- [x] **Sigla Unbe Pictures.** Due bobine diventano quadranti. Marchio pixel, circa cinque secondi, Salta ed Esc. Chi ha già una partita accede direttamente al menu. La sigla si rivede dai crediti.
+- [x] **Menu.** Ponte notturno sul Chienti, titolo pixel, suoni, opzioni, crediti. Continua, Carica e Rivedi il prologo si attivano in base allo stato. Nuova partita conserva una copia precedente dopo conferma. Modo test separato.
+- [x] **Comune.** Il sindaco firma per le famiglie in attesa. La scena è raccontata tramite illustrazione e battute. La richiesta torna alla riapertura della radio.
+- [x] **Montréal.** Matita, sequenza II–I–III, cassetta, tre colpi, foto, «Ci vado io», perdita del ricordo di Ada. Adattamento del prototipo 11. Avanzamento manuale con salvataggio per scena. Il controllo della busta è facoltativo.
+- [x] **Viaggio.** Ellissi del volo, finestrino sulle Marche, annuncio sottotitolato. Il comando Salta prologo porta all’arrivo. Un secondo Salta permette di entrare subito in partita.
+- [x] **Arrivo.** Sequenza di circa 18 secondi sulla vera banchina. Regionale in prospettiva, apertura porte, Ben scende con la borsa degli sprite originali, il treno riparte e Ben osserva la foto.
+- [x] **Passaggio di controllo.** Primo ingresso con foto e registratore, cartina da trovare e pensionato disponibile. Continua e ritorno via mappa non ripetono il treno. Il menu è raggiungibile dalle opzioni. Rivedi il prologo non modifica le prove.
+
+**Da rifinire in M2 e M7.** Verificare su dispositivi fisici. Possibili aggiunte di regia includono figura riflessa nel finestrino, animazione dedicata della mano sul foglio, pose specifiche per il predellino e suono del nastro alla partenza della sigla. Il prologo attuale usa tavole con movimenti di camera. La voce dell’annuncio è resa in testo.
 
 ## 2 · Ridisegno di tutti i menu
 

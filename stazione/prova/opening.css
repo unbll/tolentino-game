@@ -1,0 +1,43 @@
+#op69{position:absolute;inset:0;margin:auto;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);overflow:hidden;container-type:inline-size;background:#080e21;color:#fff4d3;z-index:90;font:600 1.65cqw/1.26 'Trebuchet MS',system-ui,sans-serif;isolation:isolate}
+#op69>*{position:absolute}
+#op69 canvas{inset:0;image-rendering:pixelated}
+#op69 button{font:700 1.55cqw/1.2 'Trebuchet MS',system-ui,sans-serif;text-align:left;color:#fff2cf;text-shadow:0 2px 2px #060e26;min-height:3.55cqw;padding:.42cqw 1cqw;letter-spacing:.015em}
+#op69 button:focus-visible{outline:2px solid #ffc96a;outline-offset:2px}
+#op69 button:is(:hover,:focus-visible){color:#ffd47d;filter:none}
+#op69 .skip,#op69 .audio,#op69 .back{top:4.7%;right:3.5%;background:#070f21d9;border:1px solid #ffe4a655;font:bold 1.08cqw monospace;letter-spacing:.08em;text-transform:uppercase;min-height:3.15cqw}
+#op69 .audio{left:3.5%;right:auto}
+#op69 .back{top:auto;bottom:4.5%}
+#op69 .list{left:8.6%;top:46%;display:grid;min-width:28%;gap:.28cqw}
+#op69 .list button{position:relative;padding-left:3.2cqw;min-height:3.9cqw;font-size:1.88cqw}
+#op69 .list button:is(.sel,:focus-visible){color:#ffc86a;background:linear-gradient(90deg,#c8682944,transparent)}
+#op69 .list button.sel:before{content:'';position:absolute;left:1.1cqw;top:50%;width:.83cqw;height:.83cqw;background:#ffca66;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 1.2cqw #f88320}
+#op69 .label,#op69 .brand,#op69 .slug{font:bold 1.04cqw/1.5 monospace;letter-spacing:.18em;color:#ffce81;text-transform:uppercase}
+#op69 .brand{left:9.75%;bottom:5%;color:#dfcfb3}
+#op69 .slug{top:6%;left:5%;padding:.4em .8em;border-left:.23em solid #ffc779;background:#081324bc}
+#op69 .panel{left:7%;width:48%;top:17%;background:#0b1528f7;border:2px solid #c69354;box-shadow:0 0 0 .4cqw #131828,0 .6cqw 4cqw #0009;padding:2.6cqw}
+#op69 h2{margin:0 0 1.6cqw;font:700 2.85cqw Georgia;color:#ffd082}
+#op69 .panel p{font-size:1.55cqw}
+#op69 .panel button{display:block;width:100%;border-top:1px solid #efbf7a33;padding:.8cqw;min-height:4.4cqw}
+#op69 .panel button:hover,#op69 .actions button:hover{background:#ffcf7512}
+#op69 .dialog{bottom:0;left:0;width:100%;padding:5.7cqw 6cqw 3.2cqw;background:linear-gradient(transparent,#071020ed 32%,#060d1b)}
+#op69 .dialog p{margin:.5cqw 0 1cqw;font:600 1.93cqw/1.24 'Trebuchet MS',system-ui,sans-serif;max-width:85%;color:#fff4dc;text-shadow:0 .12em .12em #050b21;text-wrap:pretty}
+#op69.big .dialog p{font-size:2.3cqw}
+#op69 .actions{display:flex;flex-wrap:wrap;gap:.8cqw}
+#op69 .actions button{border-left:.21cqw solid #f6b85d;color:#ffd281;background:#243047a3;min-height:4cqw;padding:.5cqw 1.38cqw}
+#op69 .actions button:only-child{padding-left:0;background:transparent;border:0}
+#op69 .actions button:only-child:before{content:'▶　';font-size:1cqw}
+#op69 .sub{bottom:7%;left:50%;transform:translateX(-50%);background:#09162aee;padding:.52em 1em;color:#fff2cd;font-size:1.45cqw;text-align:center;white-space:nowrap}
+#op69 .sub:empty{display:none}
+#op69.train{background:transparent}
+#opHome{display:block;color:#ffcf80;border-top:1px solid #ffdfa344;width:100%;margin-top:.45em;padding:.35em}
+#op69 .lastSave{left:10%;top:39.2%;font:600 1.15cqw monospace;color:#ffe7b7;text-shadow:0 2px 2px #030921}
+#op69 .list:has(button:nth-child(6)){top:44%;gap:0}
+@media (max-width:950px){
+ #op69 .actions button{min-height:5.1cqw;font-size:1.9cqw}
+ #op69 .actions button:not(:only-child){min-width:7cqw;text-align:center}
+ #op69 .skip,#op69 .audio{font-size:1.38cqw;min-height:4.3cqw}
+ #op69 .label,#op69 .slug{font-size:1.35cqw}
+ #op69 .dialog p{font-size:2.2cqw;max-width:95%}
+ #op69 .list button{font-size:2.12cqw;min-height:4.3cqw}
+ #op69 .panel button{font-size:1.9cqw;min-height:5.4cqw}
+}

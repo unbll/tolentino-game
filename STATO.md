@@ -1,18 +1,20 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v68 · M0 narrativa completata · Prossima fase M1**  
+**28 dicembre 2026 · Gioco v69 · M1 realizzata · Prossima fase M2**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
 
 ## Prossima attività
 
-M1, dall’avvio al primo passo. Partire dall’intro del titolo e dal menu principale. Collegare poi il [prologo 11](narrativa/Ben_Detto_11_Prologo.html), il viaggio e l’arrivo animato del regionale. Non azzerare le prove dei vecchi salvataggi e conservare l’accesso diretto in test. Per il prologo la richiesta di Vittorio lascia in sospeso la telefonata e il distacco del cavo.
+M2 · Estendere il linguaggio visivo di Unbe Pictures al gioco. Prima dialoghi del viale, confronto dei nastri e inventario, poi gli altri menu della [roadmap](ROADMAP.md). Mantenere luce avorio, occhio e H. Evitare regressioni nel passaggio tra scene.
+
+[Sigla e menu](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1) · [Codice M1](stazione/prova/opening.js) · [Stili](stazione/prova/opening.css) · [Test](tests/apertura.cjs). M1 include 22 passaggi, due interazioni ritmiche, l’arrivo animato, la discesa di Ben e il primo controllo. Modalità storia e test separate. Il prologo rigiocato dal menu torna al menu. La copia precedente è locale e viene sostituita solo dopo conferma.
 
 La scena inedita in ordine di indagine resta la sala della fotografia alla Rancia, T5 in M3. [Dossier 14](narrativa/Ben_Detto_14_Continuita.md) e [grafo 07](narrativa/Ben_Detto_07_Enigmi.html) contengono le nuove dipendenze. La data settembre 2001, l’appendice, l’eco della voce e l’elenco chiuso dei convocati sono scelte di lavoro M0 da verificare con Andrea.
 
 ## Gioco attuale
 
 - [Storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) e [test libero](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test). Sul ramo main il gioco attivo è in [stazione/prova/](stazione/prova/). La radice del sito ospita la vecchia demo.
-- [Base v67 precedente alla revisione dei dialoghi](https://github.com/unbll/tolentino-game/commit/a6453358c7ee7e43a3b5bca3bf69b912db42b75c). Stazione → viale Benadduci → San Catervo e Piazza → vetrina e 7B → torre → San Nicola → ponte e spiaggetta → cartellino del Notaio → Maria → seconda copia nel cappello → esterno della Rancia. Lago delle Grazie facoltativo.
+- [Base v67 precedente alla revisione dei dialoghi](https://github.com/unbll/tolentino-game/commit/a6453358c7ee7e43a3b5bca3bf69b912db42b75c). Sigla → menu → prologo → regionale → stazione → viale Benadduci → San Catervo e Piazza → vetrina e 7B → torre → San Nicola → ponte e spiaggetta → cartellino del Notaio → Maria → seconda copia nel cappello → esterno della Rancia. Lago delle Grazie facoltativo.
 - In [play.js](stazione/prova/play.js) controllare modalità, mappa e accessi. In [ponte.js](stazione/prova/ponte.js) seguire deposito, ritiro e contratto. La Rancia si apre in storia dopo la seconda copia. Ben deve cercare l’allegato B. L’interno resta da costruire.
 - v68 aggiorna dialoghi, indizi, mappa di regia e simulatore. Test logico con Node superato. Restano da collaudare percorso completo, ripresa dei progressi e modalità test.
 
