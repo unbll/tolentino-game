@@ -323,21 +323,16 @@ function testRoutes(i,n){
  }
 }
 function route(i,n,desc){
- if(i===5&&bridgeKnown()){
-  const info=$('#info');info.hidden=false;info.innerHTML='<b>Ponte del Diavolo</b>'
-  const views=['Sul ponte','Parco fluviale','Spiaggetta','Il riflesso']
-  views.forEach((name,j)=>{
-   if(!freeMap&&j>0&&!(j===1?evidence.ponte?.park:j===2?evidence.ponte?.beach:evidence.ponte?.water))return
-   const b=document.createElement('button');b.textContent=name;b.style.display='block';b.style.marginTop='.5em'
-   b.onclick=()=>{if(bridge){mapOpen(false);Ponte.visit(j)}else location.href='./?v=64&luogo=ponte&vista='+['ponte','parco','spiaggetta','riva'][j]+carry}
-   info.append(b)
-  })
+ if(i===6&&visibleSite(i)||i===5&&bridgeKnown()){
+  const view=i===6?'maria':'ponte'
+  if(bridge){mapOpen(false);Ponte.travel(view)}
+  else location.href='./?v=65&luogo=ponte&vista='+view+carry
   return
  }
  if(freeMap&&(i===0||i===3)){testRoutes(i,n);return}
  if(!canTravel())return
  if(avenue&&i===0){location.href='./?v=61'+carry;return}
- if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(bridge?5:cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
+ if(!i||!tower&&!(piazza&&evidence.keyTower)&&avenue&&i===(bridge?(evidence.ponte?.room===4?6:5):cloister?4:piazza?3:cathedral?2:1)){mapOpen(false);return}
  if(!visibleSite(i))return
  let info=$('#info');info.hidden=false
  info.innerHTML='<b>'+n+'</b><br>'+desc
@@ -612,14 +607,15 @@ const sites=[
  [2924,905,'San Catervo',3,'La cattedrale a est del centro storico.',1],
  [2445,1118,'Piazza della Libertà',1,'La torre e i suoi quattro quadranti.',-1],
  [2677,1273,'San Nicola',2,'Sul nastro Ada dice «Cerca Fra Mario, al pozzo».',1],
- [2755,1960,'Ponte del Diavolo',12,'Il Chienti, sotto le cinque arcate.',1]
+ [2755,1960,'Ponte del Diavolo',12,'Il Chienti, sotto le cinque arcate.',1],
+ [1880,1440,'Vicolo di Maria de Pio IX',4,'Merce in deposito.',-1]
 ]
 if(freeMap){
  $('#world').classList.add('freeMap')
  $('#world small').textContent='Test · Mappa libera'
  sites[4][4]='Il chiostro di San Nicola.'
 }
-const visibleSite=i=>i===5?bridgeKnown():freeMap||canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
+const visibleSite=i=>i===6?freeMap||!!evidence.ponte?.deposito:i===5?bridgeKnown():freeMap||canTravel()&&(i===0||i===1||i===4&&!!evidence.tower?.end||(i===2||i===3)&&!!rightWay())
 let known=null,atlasReady=false,hideTimer
 function hideDiscovery(){
  clearTimeout(hideTimer)
@@ -734,7 +730,7 @@ function paintMap(){
  $('#places').replaceChildren()
  sites.forEach(([u,v,n,id,desc,s],i)=>{
   if(!visibleSite(i))return
-  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(bridge?5:cloister?4:(tower||piazza)?3:cathedral?2:avenue?1:0)?' here':'')
+  let b=document.createElement('button');b.className='pin '+(s===-1?'left':'')+(i===(bridge?(evidence.ponte?.room===4?6:5):cloister?4:(tower||piazza)?3:cathedral?2:avenue?1:0)?' here':'')
   b.style.left=X(u)/8.64+'%';b.style.top=Y(v)/4.86+'%'
   b.innerHTML='<i></i><span>'+n+'</span>'
   b.onclick=()=>{route(i,n,desc)}
