@@ -4,6 +4,8 @@
 
 [Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
 
+**v70 · [Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=70)** · In presenza di progressi il link avvia la riproduzione separata. In una partita nuova conduce direttamente all’avventura.
+
 **v69 · [Avvia Unbe Pictures](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1)** · Salta o Esc passa alla sequenza successiva. Una partita esistente può rivedere il prologo senza perdere le prove. Il menu è accessibile anche dalle opzioni. [Collaudo dell’apertura](tests/apertura.cjs).
 
 **v68 · [Cronologia e prove M0](narrativa/Ben_Detto_14_Continuita.md)** · Verifica logica dalla radice con `node tests/continuita.cjs`. Il simulatore comprende anche le scene da produrre dopo il cancello della Rancia.

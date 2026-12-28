@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v70, prologo animato
+
+In stazione/prova, prologo.js mette in scena Comune, soffitta, cucina e regionale. Nuovi fondali interni70.webp e pose della madre in mamma70.webp. Riusati Promessamesi dalla Piazza, il Notaio dal ponte e Ben dalla stazione. Aggiornati index.html, opening.js, opening.css e tests/apertura.cjs. Il parametro prologo=1 permette di rivedere le scene. Le vecchie tavole restano in archivio e non sono caricate.
+
+Verificati in Chromium locale i 22 passaggi e i due enigmi. Ispezionati fotogrammi della firma, del registratore, della fotografia e del treno. Restano da affinare alcuni passaggi fra pose. Nessun test su telefono fisico. Prossima fase M2.
+
 ## 28 dicembre 2026 · v69, Unbe Pictures e il regionale
 
 M1 in stazione/prova. Aggiunti opening.js, opening.css e prologo69.webp, collegati da index.html e play.js. Sigla, menu, opzioni, prologo interattivo, ripresa, salvataggio precedente e arrivo sul binario. Il ritorno dalla mappa usa luogo=stazione. Il gioco in test salta il menu.

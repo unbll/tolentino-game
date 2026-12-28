@@ -36,17 +36,17 @@ Lettura dei sorgenti e confronto con i documenti narrativi. Le caselle indicano 
 
 ## 1 · Dall’avvio al primo passo
 
-**M1 · v69** · [Avvio con sigla](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1) · [Test di regressione](tests/apertura.cjs)
+**M1 · v70** · [Avvio con sigla](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1) · [Test di regressione](tests/apertura.cjs)
 
 - [x] **Sigla Unbe Pictures.** Due bobine diventano quadranti. Marchio pixel, circa cinque secondi, Salta ed Esc. Chi ha già una partita accede direttamente al menu. La sigla si rivede dai crediti.
 - [x] **Menu.** Ponte notturno sul Chienti, titolo pixel, suoni, opzioni, crediti. Continua, Carica e Rivedi il prologo si attivano in base allo stato. Nuova partita conserva una copia precedente dopo conferma. Modo test separato.
-- [x] **Comune.** Il sindaco firma per le famiglie in attesa. La scena è raccontata tramite illustrazione e battute. La richiesta torna alla riapertura della radio.
+- [x] **Comune.** Il sindaco firma per le famiglie in attesa. Il sindaco usa le due pose della Piazza dietro la scrivania e firma il foglio davanti al Notaio in penombra. La richiesta torna alla riapertura della radio.
 - [x] **Montréal.** Matita, sequenza II–I–III, cassetta, tre colpi, foto, «Ci vado io», perdita del ricordo di Ada. Adattamento del prototipo 11. Avanzamento manuale con salvataggio per scena. Il controllo della busta è facoltativo.
 - [x] **Viaggio.** Ellissi del volo, finestrino sulle Marche, annuncio sottotitolato. Il comando Salta prologo porta all’arrivo. Un secondo Salta permette di entrare subito in partita.
 - [x] **Arrivo.** Sequenza di circa 18 secondi sulla vera banchina. Regionale in prospettiva, apertura porte, Ben scende con la borsa degli sprite originali, il treno riparte e Ben osserva la foto.
 - [x] **Passaggio di controllo.** Primo ingresso con foto e registratore, cartina da trovare e pensionato disponibile. Continua e ritorno via mappa non ripetono il treno. Il menu è raggiungibile dalle opzioni. Rivedi il prologo non modifica le prove.
 
-**Da rifinire in M2 e M7.** Verificare su dispositivi fisici. Possibili aggiunte di regia includono figura riflessa nel finestrino, animazione dedicata della mano sul foglio, pose specifiche per il predellino e suono del nastro alla partenza della sigla. Il prologo attuale usa tavole con movimenti di camera. La voce dell’annuncio è resa in testo.
+**Da rifinire in M2 e M7.** Verificare su dispositivi fisici. Possibili aggiunte di regia includono figura riflessa nel finestrino, pose specifiche per il predellino e suono del nastro alla partenza della sigla. La v70 separa attori e ambienti. La firma usa un movimento di mano e penna. Rifinire il passo della madre e il passaggio della fotografia. La voce dell’annuncio è resa in testo.
 
 ## 2 · Ridisegno di tutti i menu
 

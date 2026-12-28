@@ -1,7 +1,9 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v69 · M1 realizzata · Prossima fase M2**  
+**28 dicembre 2026 · Gioco v70 · M1 realizzata · Prossima fase M2**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
+
+[Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=70) · Il prologo usa [prologo.js](stazione/prova/prologo.js) e i fondali interni70.webp. Ben è quello della stazione. Il sindaco è ritagliato dalla coppia con Gino in troupe.webp. Il Notaio è quello del ponte. Solo la madre ha un foglio di pose nuovo. Preservare i design esistenti a ogni revisione.
 
 ## Prossima attività
 

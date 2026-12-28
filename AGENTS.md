@@ -17,3 +17,7 @@ Andrea vuole poter continuare da una nuova chat usando GitHub come memoria del p
 - Per modifiche al gioco prova il percorso interessato in storia e test, inclusi salvataggio e ripresa quando pertinenti. Registra eventuali test non eseguiti. Non confondere la presenza del codice con un playtest.
 - Salva insieme modifiche e documentazione su GitHub nel ramo di lavoro. Verifica il commit remoto e i file salvati. Se il ramo è avanzato, integra gli aggiornamenti senza forzare la scrittura. Se la pubblicazione fallisce, segnala ciò che resta locale.
 - Chiudi indicando cosa è stato salvato, collegamento al commit e verifiche ancora aperte. Non inserire dati personali estranei, credenziali o trascrizioni delle chat nel repository.
+
+## Continuità dei personaggi
+
+Andrea vuole animazioni nello stile delle scene giocabili. Prima di disegnare un personaggio, controlla il suo sprite esistente e riusalo. Per Promessamesi usa le pose della Piazza in troupe.webp, per Ben gesti.webp e passi.webp, per il Notaio props64.webp. Mantieni volti, costumi e proporzioni anche nei filmati. Per le nuove azioni parti dai personaggi originali. Non tornare alle tavole statiche della v69.

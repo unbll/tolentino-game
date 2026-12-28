@@ -3,7 +3,7 @@
  if(freeMap||trial)return
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
- const home='./?v=69'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
+ const home='./?v=70'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
  const options=read(prefs)||{}
  function settings(){
   soundOn=options.sound!==false;soundIcon()
@@ -41,7 +41,7 @@
  const plane=document.createElement('canvas'),c=plane.getContext('2d')
  plane.width=640;plane.height=360;c.imageSmoothingEnabled=false
  const img=path=>{const im=new Image();im.src=path;return im}
- const river=img('shore64.webp'),story=img('prologo69.webp'),platform=img('../banchina.webp')
+ const river=img('shore64.webp'),platform=img('../banchina.webp')
  const loaded=im=>im.complete&&im.naturalWidth
  let page='',age=0,prev=0,step=0,sequence='',taps=0,replay=false,waiting=false,selected=0
  const stillMode=()=>options.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -128,6 +128,8 @@
  }
  function show(name){
   page=name;age=0;root.className=name+(options.big?' big':'')
+  const factor=name==='story'?2:1
+  if(plane.width!==640*factor){plane.width=640*factor;plane.height=360*factor;c.setTransform(factor,0,0,factor,0,0);c.imageSmoothingEnabled=false}
   root.replaceChildren(plane);root.dataset.page=name;document.title=name==='menu'?'Ben Detto · Il Diavolo nei dettagli':name==='story'?'Ben Detto · La cassetta':'Ben Detto · Unbe Pictures'
  }
  function audioButton(){
@@ -150,7 +152,7 @@
    return b
   })
   buttons[0].className='sel';if(saved()||resume)el('div','lastSave',resume?'Prologo   ·   '+lines[Math.min(resume.step,lines.length-1)][1]:describe(read(checkpoint)))
-  el('div','brand','TOLENTINO   /   2026     ·     V.69')
+  el('div','brand','TOLENTINO   /   2026     ·     V.70')
  }
  function panel(title,body,items){
   show('panelOpen');const p=el('div','panel','')
@@ -230,19 +232,32 @@
  [2,'Mercoledì   /   Montréal','Mamma','Ada chi?','Mostrale la foto di ieri'],
  [2,'Mercoledì   /   Montréal','Mamma','Ben, io sono figlia unica.','Metti in borsa il registratore'],
  [2,'Mercoledì   /   Montréal','Ben','Nella custodia c’è un’altra foto. Una vetrina. Sul bordo nonno ha scritto «dietro la stazione».','Prendi il volo per l’Italia'],
- [3,'Giovedì   /   Marche','Il regionale delle 16.10','Tra le colline spunta una torre. Ben preme PLAY. Stavolta la voce di sua madre non c’è. Ha registrato solo il proprio «Ci vado io».','Guarda fuori dal finestrino']
+ [3,'Giovedì   /   Marche','Il regionale delle 16.10','Tra le colline spunta una torre. Ben preme PLAY. Stavolta la voce di sua madre non c’è. Ha registrato solo il proprio «Ci vado io».','Scendi a Tolentino']
  ]
+ const teatro=montaPrologo({c,box,actor,reel,img,label,shade,ink,paper,gold})
+ let artReady=false,hold=0
+ teatro.ready.then(()=>{artReady=true}).catch(()=>{})
  function scene(n){
+  if(!artReady&&n<lines.length){
+   show('story')
+   el('div','sub','Caricamento delle scene…')
+   button('Salta prologo  ›',replay?menu:travel,'skip')
+   teatro.ready.then(()=>{if(page==='story')scene(n)}).catch(()=>{if(page==='story')panel('Prologo','Una scena non si è caricata.',[['Riprova',()=>location.reload()],['Vai alla stazione',replay?menu:travel]])})
+   return
+  }
   if(n>=lines.length)return travel()
-  show('story');step=n;sequence='';taps=0
+  show('story');step=n;
+  root.dataset.beat=n
+  hold=({0:.85,1:1,2:2.1,3:1.55,4:1.06,6:.95,9:.8,11:.9,12:1.8,13:.88,16:2.45,17:1.82,19:2.7,20:1.67,21:2.65})[n]||.48
+  sequence='';taps=0
   if(!replay)put(progress,{step})
   const [,where,who,text,next]=lines[n]
   el('div','slug',where)
   button(replay?'Esci  ×':'Salta prologo  ›',replay?menu:travel,'skip')
   const d=el('div','dialog','');d.setAttribute('aria-live','polite')
   el('div','label',who,d);const msg=el('p','',text,d)
-  const actions=el('div','actions','',d)
-  const go=()=>scene(n+1)
+  const actions=el('div','actions','',root);actions.inert=true
+  const go=()=>{if(age>=hold)scene(n+1)}
   if(n===11&&soundOn){
    for(const delay of [100,440,780])setTimeout(()=>{if(page==='story'&&step===11&&window.opening69)cue(124)},delay)
   }
@@ -262,44 +277,11 @@
    if(n===15)button('Riascolta',()=>scene(14),'',actions)
   }
  }
- function frameStory(){
-  const j=lines[step][0],u=stillMode()?0:age
-  box(0,0,640,360,ink)
-  if(loaded(story)){
-   const w=story.width/2,h=story.height/2,z=1+.035*Math.min(1,u/10)
-   c.drawImage(story,j%2*w+3,Math.floor(j/2)*h+3,w-6,h-6,-320*(z-1),-136*(z-1),640*z,360*z)
-  }
-  if(j===1)for(let i=0;i<38;i++){
-   c.globalAlpha=.22+.16*Math.cos(u+i);box((i*103+u*3)%640,40+(i*61)%215+Math.sin(i+u*.44)*7,1,1,paper)
-  }
-  c.globalAlpha=1
-  if(j===3){
-   c.save();c.beginPath();c.rect(230,32,355,190);c.clip()
-   for(let i=0;i<4;i++)box(640-((u*335+i*276)%1104),0,6,300,'#16132142')
-   c.restore()
-  }
-  
-  if(step>=5&&step<=15&&step!==13){
-   c.save();c.translate(143,146)
-   box(-88,-56,176,112,'#09101bd9');box(-84,-52,168,104,'#b07545');box(-82,-50,164,100,'#492838')
-   if(step<=7){
-    box(-77,-45,154,90,'#783f32');box(-72,-40,144,31,'#edbb6b')
-    label(step===7?'II    I    III':'V. DETTO',0,-19,14,ink)
-    for(let i=0;i<3;i++){
-     let x=i*47-65
-     box(x,0,37,35,'#382333');box(x,0,37,30,sequence.includes(String(i+1))?gold:paper)
-     label('I'.repeat(i+1),x+18,20,13,ink)
-    }
-   }else{
-    box(-78,-46,156,92,'#142234');box(-71,-39,142,24,paper)
-    label('B   /   TOLENTINO',0,-22,11,ink)
-    for(let i=0;i<3;i++)box(-71,-12+i*4,142,3,['#bf4745','#e68b39',gold][i])
-    reel(-41,12,16,u*2);reel(41,12,16,u*2)
-    if(step===11)for(let i=0;i<3;i++)box(-13+i*11,12,6,6,i<taps?gold:'#768595')
-    if(step===15)box(-5,12,9,9,'#ff553b')
-   }
-   c.restore()
-  }
+ function frameStory(dt){
+  if(!artReady||!root.querySelector('.actions'))return
+  const actions=root.querySelector('.actions')
+  if(age>=hold&&actions.inert)actions.inert=false
+  teatro.draw(step,lines[step][0],age,sequence,taps,dt,stillMode())
  }
  // Track-space projection. The vanishing point matches banchina.webp.
  function rail(z,h,l=0){return [Math.round(375-(99+l)/z),Math.round(224+(77-h)/z)]}
@@ -462,7 +444,7 @@
   let dt=prev?Math.min(.1,(now-prev)/1000):0;prev=now
   if(!document.hidden)age+=dt
   if(page==='intro')splash()
-  else if(page==='story')frameStory()
+  else if(page==='story')frameStory(dt)
   else if(page==='train')arrival()
   else moon()
   if(window.opening69)requestAnimationFrame(frame)
@@ -476,12 +458,13 @@
    if(btns.length){e.preventDefault();let i=btns.indexOf(document.activeElement);btns[((i<0?selected:i)+(e.key==='ArrowUp'?-1:1)+btns.length)%btns.length].focus()}
   }
   if((e.key==='Enter'||e.code==='Space')&&!root.contains(document.activeElement)&&!e.repeat){
-   e.preventDefault();root.querySelector('.sel,.actions button,.skip')?.click()
+   e.preventDefault();if(!root.querySelector('.actions[inert]'))root.querySelector('.sel,.actions button,.skip')?.click()
   }
  },true)
  const fresh=query.has('inizio'),toMenu=query.has('menu')
- if(fresh||toMenu||query.has('sigla'))history.replaceState(null,'',home)
- if(query.has('sigla'))intro()
+ if(fresh||toMenu||query.has('sigla')||query.has('prologo'))history.replaceState(null,'',home)
+ if(query.has('prologo')){replay=!!(saved()||read(progress));scene(0)}
+ else if(query.has('sigla'))intro()
  else if(fresh&&!saved())startNew()
  else if(toMenu||saved()||read(progress))menu()
  else intro()

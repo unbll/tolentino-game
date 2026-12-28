@@ -41,3 +41,22 @@
  #op69 .list button{font-size:2.12cqw;min-height:4.3cqw}
  #op69 .panel button{font-size:1.9cqw;min-height:5.4cqw}
 }
+/* Prologo • stessa scena, battute in alto e azioni a portata di pollice. */
+#op69.story .dialog{inset:0 0 auto;padding:1.25cqw 14cqw 3.2cqw;background:linear-gradient(#050a18ef 0%,#091424a8 62%,transparent);text-align:center;pointer-events:none}
+#op69.story .dialog p{max-width:100%;margin:.34cqw auto 0;color:#ffedc5;font:bold 1.66cqw/1.2 'Trebuchet MS',system-ui,sans-serif;paint-order:stroke fill;-webkit-text-stroke:.19em #191224;text-shadow:0 .15em .24em #120915;text-wrap:balance}
+#op69.story.big .dialog p{font-size:1.91cqw}
+#op69.story .label{font-size:1cqw;color:#ffcd6c;text-shadow:0 2px 3px #000}
+#op69.story .slug{left:2.4%;top:auto;bottom:2.8%;border:0;font:700 .88cqw/1.4 monospace;width:19%;color:#e4c995;background:none;text-shadow:0 2px 4px #010619;z-index:2;pointer-events:none}
+#op69.story .actions{inset:auto 0 0;min-height:8.8cqw;align-items:end;justify-content:center;padding:2.2cqw 14cqw 1.18cqw 20cqw;background:linear-gradient(transparent,#070f20ef);transition:opacity .2s}
+#op69.story .actions[inert]{opacity:0;pointer-events:none}
+#op69.story .actions button{background:#102039ec;color:#ffda8b;border:1px solid #c3955e;padding:.74cqw 1.2cqw;font-size:1.45cqw;min-height:4.15cqw;min-width:5.5cqw;text-align:center;box-shadow:0 .22cqw #080d1a}
+#op69.story .actions button:is(:hover,:focus-visible){color:#251829;background:#ffcd76;text-shadow:none}
+#op69.story[data-beat="19"] .dialog{animation:hesitation 2.45s both}
+@keyframes hesitation{0%,74%{opacity:0}100%{opacity:1}}
+@media(max-width:950px){
+ #op69.story .actions button{font-size:1.8cqw;min-height:5.6cqw}
+ #op69.story .dialog p{font-size:1.95cqw}
+ #op69.story.big .dialog p{font-size:2.14cqw}
+ #op69.story .label,#op69.story .slug{font-size:1.18cqw}
+}
+#op69.story .skip{z-index:5}

@@ -10,7 +10,7 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8000/stazione/prova/'
   p.on('pageerror',err=>errors.push(err.message))
   p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
   const click=name=>p.locator('#op69').getByRole('button',{name}).first().click()
-  const action=i=>p.locator('.actions button').nth(i).click()
+  const action=i=>p.locator('.actions:not([inert]) button').nth(i).click()
   const play=async()=>{
    await p.waitForSelector('#op69',{state:'detached',timeout:45000})
    assert(await p.evaluate(()=>!window.opening69&&evidence.arrived69&&!evidence.cartina&&!document.querySelector('main').inert))
