@@ -140,6 +140,7 @@ function say(h,str,dur=4){
  talkUntil=t+dur
  const el=$('#say')
  el.textContent=str
+ window.Scena76?.line(h,str)
  el.style.color=h===ben?'#ffdc7a':'#fff6dc'
  el.getAnimations().forEach(a=>a.cancel())
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -153,7 +154,8 @@ function choices(arr=[]){
   b.dataset.key=i+1
   if(action)b.dataset.action=''
   b.textContent=n
-  b.onclick=()=>{choices();nextLine=null;fn()}
+  const choose=()=>{choices();nextLine=null;fn()}
+  b.onclick=window.Scena76?.option(b,choose)||choose
   box.append(b)
  })
 }
@@ -285,24 +287,9 @@ function clink(){
   osc.connect(v).connect(ac.destination);osc.start(now);osc.stop(now+.38)
  }
 }
-function startTape(replay){
- bagOpen(false);choices();talkUntil=0;nextLine=null;action=null;$('#say').textContent=''
- recording={at:t,heard:false,replay};$('#deck').hidden=false
- $('#deckHead').textContent=replay?'▶  COPIA DI BEN':'●  REC   /   AUTOLINEE'
- $('#wave').innerHTML=Array.from({length:63},(_,i)=>'<i style="height:'+(i===29||i===32?100:i>24&&i<38?5:12+Math.abs(sin(i*1.9))*46)+'%"></i>').join('')
- tapeTick()
-}
-function tapeTick(){
- if(!recording)return
- let elapsed=t-recording.at
- $('#needle').style.left=min(100,elapsed/6*100)+'%'
- $('#quote').textContent=elapsed<2.66?'«Non mi venire a cercare.»':elapsed<3.65?'[ due colpi di porcellana ]':'«C’è la corriera fin sotto casa.»'
- if(elapsed>=2.76&&!recording.heard){recording.heard=true;clink()}
- if(elapsed<6)return
- let replay=recording.replay;recording=null
- endTape();if(avenue&&!replay)cutTape()
-}
-function endTape(){recording=null;$('#deck').hidden=true;choices()}
+function startTape(replay){Scena76.start(replay)}
+function tapeTick(){if(recording)Scena76.update()}
+function endTape(){recording=null;$('#deck').close();$('#deck').hidden=true;choices()}
 // Test travel bypasses location gates only. Clues and inventory still belong to the player.
 function testRoutes(i,n){
  const info=$('#info')
@@ -792,7 +779,7 @@ function air(time){
 }
 
 function tick(ms){
- if(window.opening69||window.Diario?.dialog.open){last=0;requestAnimationFrame(tick);return}
+ if(window.opening69||window.Diario?.dialog.open||window.Scena76?.history.open){last=0;requestAnimationFrame(tick);return}
  window.Diario?.visit()
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}

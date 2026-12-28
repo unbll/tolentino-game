@@ -4,6 +4,8 @@
 
 [Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
 
+**v76 · [Viale Benadduci · test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test&luogo=viale&v=76)** · Parla con Gino. Premi L per lo storico della visita e I per lo zaino. Nell’archivio della radio puoi confrontare le due tracce dopo aver trovato l’orario giusto.
+
 **v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.
 
 [Prologo v75](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=75) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=75) · L’anteprima del regionale torna al menu senza cambiare la partita.

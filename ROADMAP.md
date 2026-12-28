@@ -66,7 +66,8 @@ Direzione proposta da provare su tre schermate prima di estenderla. Blu inchiost
 | Taccuino e aiuti | Domande aperte, fonti, orari e collegamenti. Indizi progressivi su richiesta. Riutilizzare la lavagna 05 filtrando le conoscenze effettive. |
 | Registratore e rompicapi | Trasporto a nastro, forme d’onda leggibili, marcatori e trascrizioni sincronizzate. Unificare controlli di foto, manifesto, orologi, pozzo e montaggio. Riprova senza perdere indizi. |
 
-- [ ] Preparare menu principale, dialogo al viale e confronto di due nastri in formato desktop e telefono orizzontale. Provare anche testi grandi, tastiera, mouse e tocco. Poi sostituire i pannelli locali, compresi quelli del ponte e della torre.
+- [x] V76 · Dialogo al Viale e confronto di due nastri. Prova locale Chromium su desktop e telefono orizzontale simulato, inclusi testi grandi, tastiera, mouse e tocco. Etichette nello zaino.
+- [ ] Ispezione e confronto dei documenti. Estendere i dialoghi agli altri livelli. Verificare su telefono fisico anche il menu principale e sostituire i pannelli locali, compresi quelli del ponte e della torre. Rivedere il prologo in seguito, mantenendo il disegno originale di Ben.
 
 ## 3 · Livelli e ritorni fino ai titoli di coda
 

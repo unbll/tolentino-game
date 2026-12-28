@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v76, dialoghi del Viale e registratore
+
+M2 · In stazione/prova, scena76.js e scena76.css aggiungono il pannello dei dialoghi con ritratti originali, selezione da tastiera, risposte già scelte e storico delle ultime 60 battute della visita. Il diario resta separato. Inventario con etichette sempre visibili. Il registratore confronta la fonte d’archivio o la copia con il nastro di nonno. Forme d’onda illustrative sincronizzate con trascrizioni e rumori, senza doppiaggio. La scelta di conservare la pausa resta necessaria per ottenere la copia. Collegamenti in play.js e index.html, versione aggiornata in opening.js. Il prologo resta alla v75 per scelta di Andrea.
+
+Chromium locale · tests/scena76.cjs e tests/diario.cjs superati. Verificati storico, tastiera, tocco simulato, schermata a testi grandi, interruzione, riascolto, scelta, persistenza della copia e separazione storia/test. Da controllare su telefono fisico e nelle borse più piene dei capitoli avanzati. Proseguire con i documenti.
+
 ## 28 dicembre 2026 · v75, Ben originale nel prologo
 
 Andrea ha confermato il disegno a otto pose di ben71.webp. In prologo.js la camminata e le pose di attesa tornano a passi.webp e gesti.webp. Matita, foto e registratore usano la tavola v71 con rotazioni locali di gomito, polso e testa. Ben ascolta il nastro in primo piano nel vagone. Restano gli ambienti della v74 e il sindaco senza panchina. Aggiornati opening.js, index.html e le istruzioni per le revisioni successive. Nessuna modifica ai dati salvati.
