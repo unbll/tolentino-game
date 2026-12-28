@@ -1,9 +1,9 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v70 · M1 realizzata · Prossima fase M2**  
+**28 dicembre 2026 · Gioco v71 · M1 realizzata · Prossima fase M2**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
 
-[Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=70) · Il prologo usa [prologo.js](stazione/prova/prologo.js) e i fondali interni70.webp. Ben è quello della stazione. Il sindaco è ritagliato dalla coppia con Gino in troupe.webp. Il Notaio è quello del ponte. Solo la madre ha un foglio di pose nuovo. Preservare i design esistenti a ogni revisione.
+[Prologo v71](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=71) · [Solo il treno](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=71) · Il prologo usa [prologo.js](stazione/prova/prologo.js) e i fondali interni70.webp. Ben è quello della stazione. Il sindaco è ritagliato dalla coppia con Gino in troupe.webp. Il Notaio è quello del ponte. La madre ha un foglio di pose dedicato. Ben usa anche ben71.webp per matita e fotografia. Le carrozze sono disegnate da regionale.js con regionale71.webp. Andrea chiede che la fiancata copra il bordo sinistro finché la coda esce di campo. Controllare con tests/provaTreno.cjs. Preservare i design esistenti a ogni revisione.
 
 ## Prossima attività
 

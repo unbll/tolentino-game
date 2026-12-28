@@ -4,6 +4,8 @@
 
 [Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
 
+[Prologo v71](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=71) · [Solo il treno](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=71) · L’anteprima del regionale torna al menu senza cambiare la partita.
+
 **v70 · [Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=70)** · In presenza di progressi il link avvia la riproduzione separata. In una partita nuova conduce direttamente all’avventura.
 
 **v69 · [Avvia Unbe Pictures](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1)** · Salta o Esc passa alla sequenza successiva. Una partita esistente può rivedere il prologo senza perdere le prove. Il menu è accessibile anche dalle opzioni. [Collaudo dell’apertura](tests/apertura.cjs).

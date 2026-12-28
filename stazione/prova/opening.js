@@ -3,7 +3,7 @@
  if(freeMap||trial)return
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
- const home='./?v=70'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
+ const home='./?v=71'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
  const options=read(prefs)||{}
  function settings(){
   soundOn=options.sound!==false;soundIcon()
@@ -128,7 +128,7 @@
  }
  function show(name){
   page=name;age=0;root.className=name+(options.big?' big':'')
-  const factor=name==='story'?2:1
+  const factor=name==='story'||name==='train'?2:1
   if(plane.width!==640*factor){plane.width=640*factor;plane.height=360*factor;c.setTransform(factor,0,0,factor,0,0);c.imageSmoothingEnabled=false}
   root.replaceChildren(plane);root.dataset.page=name;document.title=name==='menu'?'Ben Detto · Il Diavolo nei dettagli':name==='story'?'Ben Detto · La cassetta':'Ben Detto · Unbe Pictures'
  }
@@ -152,7 +152,7 @@
    return b
   })
   buttons[0].className='sel';if(saved()||resume)el('div','lastSave',resume?'Prologo   ·   '+lines[Math.min(resume.step,lines.length-1)][1]:describe(read(checkpoint)))
-  el('div','brand','TOLENTINO   /   2026     ·     V.70')
+  el('div','brand','TOLENTINO   /   2026     ·     V.71')
  }
  function panel(title,body,items){
   show('panelOpen');const p=el('div','panel','')
@@ -216,7 +216,7 @@
  [0,'Tolentino   /   Ufficio del sindaco','Augusto','Che là dentro nessuna famiglia debba più aspettare qualcuno che non torna. Dove firmo?','Segui la penna'],
  [1,'Martedì   /   Montréal','Sei mesi dopo la morte di Vittorio','Venerdì metteranno in vendita la casa. Ben ha promesso a sua madre che terrà una cosa sola del nonno.','Cerca fra gli scatoloni'],
  [1,'Montréal   /   La soffitta','Ben','Tre scatole con scritto «cavi buoni». Finalmente un uomo che sapeva distinguere il bene dal male.','Sposta i cavi'],
- [1,'Montréal   /   La soffitta','Il carillon','Manca il perno. Sul coperchio, nella mia grafia da bambino, «Quando busso io, mi apri».','Prendi la matita'],
+ [1,'Montréal   /   La soffitta','Il carillon','Manca il perno. Sul coperchio ho scritto «Quando busso io, mi apri». Vediamo se nello zaino ho ancora una matita.','Estrai la matita'],
  [1,'Montréal   /   La soffitta','Ben','La matita entra a pennello. Nonno diceva sempre che la musica si poteva scrivere anche senza sapere le note.','Usala come perno'],
  [1,'Montréal   /   La soffitta','Il carillon','Sul cilindro ci sono tre gruppi di tacche. Premi i tasti nell’ordine inciso.'],
  [1,'Montréal   /   La soffitta','Ben','Una foto, una busta rispedita due volte e una cassetta. Il nastro è fuori dalla bobina. Matita, sei ancora in servizio.','Riavvolgi la cassetta'],
@@ -248,7 +248,7 @@
   if(n>=lines.length)return travel()
   show('story');step=n;
   root.dataset.beat=n
-  hold=({0:.85,1:1,2:2.1,3:1.55,4:1.06,6:.95,9:.8,11:.9,12:1.8,13:.88,16:2.45,17:1.82,19:2.7,20:1.67,21:2.65})[n]||.48
+  hold=({0:.85,1:1,2:2.1,3:1.55,4:1.06,5:.75,6:1.68,8:.84,9:1.3,11:.9,12:1.8,13:1.35,16:2.45,17:1.82,19:3.26,20:1.67,21:2.65})[n]||.48
   sequence='';taps=0
   if(!replay)put(progress,{step})
   const [,where,who,text,next]=lines[n]
@@ -283,98 +283,7 @@
   if(age>=hold&&actions.inert)actions.inert=false
   teatro.draw(step,lines[step][0],age,sequence,taps,dt,stillMode())
  }
- // Track-space projection. The vanishing point matches banchina.webp.
- function rail(z,h,l=0){return [Math.round(375-(99+l)/z),Math.round(224+(77-h)/z)]}
- function poly(points,col){
-  c.beginPath();for(const [x,y] of points)c.lineTo(x,y)
-  c.closePath();c.fillStyle=col;c.fill()
- }
- function train(head,open){
-  const front=.49+head,end=front+5.9
-  if(end<.31)return
-  function side(a,b,y,h,col,l=0){
-   if(b<=.30)return
-   a=Math.max(.30,a)
-   poly([rail(a,y,l),rail(b,y,l),rail(b,y+h,l),rail(a,y+h,l)],col)
-  }
-  for(let m=1;m>=0;m--){
-   let z=front+m*2.97
-   if(z+2.93<.30)continue
-   side(z,z+2.97,-10,178,'#151c2d')
-   side(z,z+2.93,0,164,'#6a7280')
-   side(z,z+2.93,6,150,'#d0d5ce')
-   side(z,z+2.93,10,19,'#1c6892')
-   side(z,z+2.93,27,5,'#4abac3')
-   side(z,z+2.93,33,3,'#fef5d0')
-   side(z,z+2.93,67,69,'#1c3647')
-   side(z,z+2.93,134,5,'#2ea0b3')
-   side(z,z+2.93,146,7,'#fff2c6')
-   for(let j=0;j<10;j++){
-    const a=z+.045+j*.285,b=a+.257
-    if(j===1||j===2)continue
-    side(a,b,72,59,'#0e2436');side(a+.01,b-.01,75,53,j%2?'#376277':'#385772')
-    side(a+.01,b-.01,121,5,'#8ba4b5')
-    side(a+.02,b-.01,91,3,'#568196')
-    if(a>.34){
-     const r=rail(a+.02,75),s=rail(b-.02,120)
-     c.save()
-     poly([r,rail(b-.02,75),s,rail(a+.02,120)],'#7896a333');c.clip()
-     c.globalAlpha=.4
-     c.drawImage(platform,50+j*36,224,220,350,r[0],Math.min(r[1],s[1])-17,Math.max(1,s[0]-r[0]),Math.abs(s[1]-r[1])+34)
-     c.restore()
-    }
-    side(a+.12,a+.13,75,53,'#192f44')
-    side(a,b,71,2,'#8599a0')
-    side(a+.01,b-.01,65,2,'#ababaa')
-    side(a+.012,b-.012,41,2,'#e1e4d8')
-    for(let i=0;i<6;i++)side(a+.026,b-.026,150+i*1.6,.68,'#718191')
-    if(j===3||j===7){
-     side(a+.03,b-.028,46,15,'#152637')
-     side(a+.04,b-.046,51,3,'#ec9330')
-    }
-    side(a,a+.006,38,26,'#9bafb4')
-   }
-   const mid=z+.51, gap=m===0?open*.20:0
-   side(mid-.218,mid+.218,7,130,'#122333')
-   side(mid-.198,mid+.198,13,116,'#5b5147')
-   side(mid-.19,mid+.19,120,5,'#ffdea2')
-   side(mid-.19,mid+.19,20,7,'#271e29')
-   side(mid-.16,mid+.15,66,46,'#162736')
-   side(mid-.14,mid+.13,69,39,'#304655')
-   for(const v of [-.17,.16])side(mid+v,mid+v+.012,27,90,'#f1bb59')
-   for(let j=0;j<3;j++)side(mid-.19,mid+.19,12+j*4,2,'#c7c6bb')
-   side(mid-.19,mid+.19,6,6,'#ffd57c')
-   for(const a of [-1,1]){
-    let left=mid+(a===1?gap:-.205),right=mid+(a===1?.205:-gap)
-    side(left,right,9,125,'#d87533')
-    side(left,right,9,5,'#f7be55')
-    side(left+.005,right,62,55,'#163040')
-    if(right-left>.04)side(left+.018,right-.018,67,46,'#467084')
-    side(left,left+.004,10,122,'#6c3727')
-   }
-   if(!m&&open>.25)side(mid-.18,mid+.18,1,5,'#dfba63',-5)
-  }
-  if(front>.32){
-   const [x,y]=rail(front,0),k=1/front
-   const panel=(a,b,w,h,col)=>box(x-a*k,y-b*k,w*k,h*k,col)
-   panel(134,157,134,159,'#14283a');panel(126,165,118,10,'#52657a')
-   panel(131,156,129,130,'#267499')
-   panel(131,148,129,80,'#152939')
-   panel(121,138,111,12,'#080e18')
-   label('R   TOLENTINO',x-66*k,y-129*k,Math.max(3,Math.round(9*k)),'#ffbd55')
-   for(const i of [0,57]){
-    panel(121-i,120,51,43,'#41647b')
-    panel(121-i,120,51,7,'#91a6b0')
-    c.save();c.globalAlpha=.36
-    c.drawImage(platform,200+i*4,140,336,390,x-(121-i)*k,y-120*k,51*k,43*k);c.restore()
-    panel(121-i,92,51,3,'#678390')
-    poly([[x-(117-i)*k,y-79*k],[x-(81-i)*k,y-102*k],[x-(84-i)*k,y-103*k],[x-(119-i)*k,y-80*k]],'#102131')
-   }
-   panel(131,68,129,6,'#74ded1');panel(131,61,129,21,'#e1e3cc')
-   for(const i of [0,94])panel(121-i,56,15,8,'#fff2ae')
-   panel(83,27,32,14,'#090f1a');panel(77,23,20,5,'#747476')
-  }
- }
+ const regional=regionale71(c,img)
  function actor(sheet,i,x,y,s=1){
   const [l,top,r,b,p,k]=(sheet===gesti?still:steps)[i],f=k*s*640/1672
   c.drawImage(sheet,l,top,r-l,b-top,Math.round(x+(l-p)*f),Math.round(y+(top-b)*f),Math.round((r-l)*f),Math.round((b-top)*f))
@@ -400,7 +309,7 @@
   if(waiting)return
   if(!replay)put(progress,{step:lines.length})
   show('train');waiting=true;sub=el('div','sub','Prossima fermata  ·  Tolentino')
-  Promise.all([platform.decode(),gesti.decode(),passi.decode(),passage.decode()]).then(()=>{
+  Promise.all([regional.ready,platform.decode(),gesti.decode(),passi.decode(),passage.decode()]).then(()=>{
    waiting=false;age=0;beat=-1
    button(replay?'Esci  ×':'Salta  ›',()=>finish(true),'skip')
   }).catch(()=>{waiting=false;panel('Stazione','Immagini non disponibili.',[['Riprova',()=>location.reload()]])})
@@ -410,16 +319,21 @@
   let u=age
   c.drawImage(platform,0,0,640,360)
   const a=clamp((u-4.8)/.95),b=clamp((u-9.15)/.95),p=clamp((u-5.85)/2.95)
-  const head=u<4.4?13*Math.pow(1-u/4.4,2.4):-1*Math.max(0,u-10.65)**2*.254
-  train(head,a-b)
+  const head=u<4.4?13*Math.pow(1-u/4.4,2.4):-1*Math.max(0,u-10.65)**2*.166
+  regional.render(head,(a-b)**2*(3-2*(a-b)))
   shade(477,275,29);actor(gesti,u>10&&u<15?1+8:8,478,277)
   shade(473,288,19);actor(passi,u>4&&u<10?10:8,473,289)
-  if(u>5.68){
-   const f=clamp(p*6),q=clamp((p-.16)/.84),px=275+21*f+96*q
-   const foot=289+12*f-1.6*Math.abs(Math.sin(p*4*Math.PI))
+  if(u>5.23){
+   const f=clamp(p*6),q=clamp((p-.16)/.84),px=266+25*f+101*q
+   const foot=291+10*f-1.6*Math.abs(Math.sin(p*4*Math.PI))
+   c.save()
+   const emerge=clamp((u-5.23)/.62)
+   c.beginPath();c.rect(266-14*emerge-18*f,0,500,360);c.clip()
+   if(emerge<1)c.globalAlpha=emerge
    shade(px,foot,19)
-   if(p>0&&p<1)actor(passi,Math.floor(p*11)%8,px,foot)
-   else actor(gesti,u>16?1:5,px,301)
+   if(p>0&&p<1)actor(passi,Math.floor((px-266)/10.9)%8,px,foot)
+   else actor(gesti,u>16?1:5,px,foot)
+   c.restore()
   }
   let k=u<4.4?0:u<5.7?1:u<9.1?2:u<10.65?3:u<16?4:5
   if(k!==beat){
@@ -462,8 +376,9 @@
   }
  },true)
  const fresh=query.has('inizio'),toMenu=query.has('menu')
- if(fresh||toMenu||query.has('sigla')||query.has('prologo'))history.replaceState(null,'',home)
- if(query.has('prologo')){replay=!!(saved()||read(progress));scene(0)}
+ if(fresh||toMenu||query.has('treno')||query.has('sigla')||query.has('prologo'))history.replaceState(null,'',home)
+ if(query.has('treno')){replay=true;travel()}
+ else if(query.has('prologo')){replay=!!(saved()||read(progress));scene(0)}
  else if(query.has('sigla'))intro()
  else if(fresh&&!saved())startNew()
  else if(toMenu||saved()||read(progress))menu()

@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v71, regia del prologo e regionale
+
+Rivisti prologo.js, opening.js e index.html. Nuove pose ben71.webp per la matita e la foto, movimenti di avambraccio e polso, tagli tra campi e primi piani. La madre appare sulla soglia, senza attraversare la stanza su una posa fissa. Il sindaco mantiene le pose originali.
+
+regionale.js proietta regionale71.webp sulla prospettiva del binario. Il vecchio limite di profondità escludeva 45 pixel a sinistra. Ora il disegno comincia dalla colonna zero quando la testa è fuori campo. L’anteprima treno=1 non modifica il progresso. Verificati fotogrammi in Chromium e uscita con tests/provaTreno.cjs. Da valutare su telefono fisico la fluidità e i cambi di posa. Prossimo punto M2.
+
 ## 28 dicembre 2026 · v70, prologo animato
 
 In stazione/prova, prologo.js mette in scena Comune, soffitta, cucina e regionale. Nuovi fondali interni70.webp e pose della madre in mamma70.webp. Riusati Promessamesi dalla Piazza, il Notaio dal ponte e Ben dalla stazione. Aggiornati index.html, opening.js, opening.css e tests/apertura.cjs. Il parametro prologo=1 permette di rivedere le scene. Le vecchie tavole restano in archivio e non sono caricate.
