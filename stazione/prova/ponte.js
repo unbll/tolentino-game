@@ -2,7 +2,7 @@
 const Ponte=bridge?(()=>{
  const preview=freeMap&&query.get('scena')==='notaio'
  const s=preview?{united:true,pup:true,waiting:true,saw:true,dogX:710}:evidence.ponte??={},devil={stop:0},dog=img('cane61'),props=img('props64'),kneel=img('ginocchio65')
- const scenes={0:img('deck64'),2:img('shore64'),3:img('water64'),4:img('vicolo65')}
+ const scenes={0:img('deck64'),2:img('shore64'),3:img('water64'),4:img('vicolo65'),5:img('lago67'),6:img('rancia55')}
  const mask=document.createElement('canvas'),mc=mask.getContext('2d'),mirror=document.createElement('canvas'),m=mirror.getContext('2d')
  mask.width=mask.height=512;mirror.width=1440;mirror.height=810
  let delivered=true,lift=0,room=0,shadowX=280,step=0,change=-5,meeting=-10,fade=-10,ring=-10,bind=-20,extra=-5,oldSpeed=0,river,offset=0
@@ -15,18 +15,21 @@ const Ponte=bridge?(()=>{
   run()
  }
  function travel(view){
-  const dest=view==='maria'?4:0
+  const dest={maria:4,lago:5,rancia:6}[view]||0
   if(dest!==room)visit(dest)
  }
- function visit(j,at=j===4?355:j===2?(s.united?680:310):314){
-  closeTalk();bagOpen(false);Luce.clear();room=j;catWidth=1942*724/809
+ function visit(j,at=j===6?865:j===4?635:j===2?(s.united?680:310):314){
+  searching=-10;near=false;closeTalk();bagOpen(false);Luce.clear();room=j;catWidth=1942*724/809
   x=target=at/143;turn=action=null;speed=oldSpeed=0;dir=at>1400?-1:1;change=t;offset=0;lift=j===2&&!s.pup?159:0
   scrollXbar=clamp(at-vw*.47,0,catWidth-vw)
-  s.room=j;saveStation();refresh();if(atlasReady)paintMap()
-  canvas.ariaLabel=document.title='Ben Detto · '+({0:'Ponte del Diavolo',2:'Spiaggetta del Chienti',4:'Il vicolo di Maria de Pio IX'})[j]
+  $('#photo').hidden=j===4?false:!evidence.spot&&!freeMap
+  s.room=j;saveStation();refresh();inventory();if(atlasReady)paintMap()
+  canvas.ariaLabel=document.title='Ben Detto · '+({0:'Ponte del Diavolo',2:'Spiaggetta del Chienti',4:'Il vicolo di Maria de Pio IX',5:'Lago delle Grazie',6:'Castello della Rancia'})[j]
   if(j===0&&!s.heard)line('«Se ti vedi da solo, torna indietro.» Nonno, io sono partito da solo.')
   if(j===2&&!s.saw)line('Da qui le cascate coprono perfino i miei pensieri. Tutti e due.')
-  if(j===4)line('La porta è aperta. È il negozio che è chiuso dall’interno.')
+  if(j===5)line('Sulla cartina è tutto verde. Almeno un dato aggiornato.')
+  if(j===6)line('La Rancia. Devo trovare la sala della fotografia. Continua…')
+  if(j===4&&!s.metMaria)line('La porta è aperta. È il negozio che è chiuso dall’interno.')
  }
  function tag(){
   move(x)
@@ -34,14 +37,15 @@ const Ponte=bridge?(()=>{
  }
  function inventory(){
   const tray=$('#tray')
-  if(s.united)$('#bronzo65')?.remove()
+  if(s.united||room>=4)$('#bronzo65')?.remove()
   else if(!$('#bronzo65')){
    const b=document.createElement('button');b.id='bronzo65';b.dataset.label=b.ariaLabel='Campanella'
    const im=bell61.cloneNode();im.style.cssText='position:static;width:95%;height:auto';b.append(im)
    b.onclick=()=>{move(x);give()};tray.append(b)
   }
-  if(s.deposito&&!$('#tag65')){
-   const b=document.createElement('button');b.id='tag65';b.dataset.label=b.ariaLabel='Cartellino di Maria';b.onclick=tag
+  extraInventory()
+  if((s.deposito||freeMap)&&!$('#tag65')){
+   const b=document.createElement('button');b.id='tag65';b.dataset.label=b.ariaLabel='Cartellino di Maria';b.onclick=()=>room===4?move(972/143,present):line('La ricevuta di Maria de Pio IX.')
    b.innerHTML='<span style="display:inline-block;background:#e6c087;color:#57351d;transform:rotate(-12deg);padding:.25em;font:bold 1em Georgia">Pio IX</span>';tray.append(b)
   }
  }
@@ -101,9 +105,10 @@ const Ponte=bridge?(()=>{
    if(s.returned&&delivered&&!s.deposito)items.push(obj('Cartellino',[905,504,49,32],839,()=>[['take','Prendi',tag],see(()=>line('Uno spago ancora bagnato. E una grafia da farmacista.'))]))
    if(s.returned&&delivered)items.push(obj('Cane',[979,472,47,37],1050,()=>[['heart','Accarezza',()=>line('Per una volta sei arrivato insieme a me.')]]))
   }
-  if(room===4)items=[obj('Bottega di Maria',[1160,405,180,158],980,()=>[see(()=>line('Se sposto quel ferro da stiro viene giù tutto il Novecento.')),['touch','Bussa',()=>line('«Torno subito». Il cartello è scritto in lire.')]])]
+  if(room>=4)extraItems()
  }
  function note(){
+  if(room>=4)return extraNote()
   line(s.deposito?'Nonno ha lasciato qualcosa da Maria de Pio IX. Sarà la sua copia?':s.returned?'Il cane ha portato qualcosa a riva.':s.notary?'Il Notaio mi aspetta nell’acqua.':s.united?'Due tracce si incontrano sotto l’arcata centrale.':s.waiting?'È fermo. Posso raggiungerlo e ridargli la campanella.':s.pup?'Nonno ha detto di tornare indietro.':room===2?'Quando ci perdeva di vista, nonno fischiava.':'Nonno mi ha detto di guardare il Chienti. Il sentiero è in fondo al ponte.')
  }
  function canine(cx,cy,j,scale,side,shade){
@@ -214,39 +219,183 @@ const Ponte=bridge?(()=>{
   }
  }
  function frame(dt){
+  if(room===6)target=865/143
+  if(room===5)target=min(target,lakeLimit/143)
+  if(room===4)target=min(target,1030/143)
   animate(dt)
   if(room===2){
    lift+=((s.pup?0:159*clamp((565-x*143)/250))-lift)*(1-Math.exp(-dt*5))
    ;[481,319,176,622].forEach((v,i)=>items[i].v[1]=v+lift)
   }
-  const u=x*143,tm=$('#ambient').checked?t:0,base=room===2?513:606
+  const u=x*143,tm=$('#ambient').checked?t:0,base=room===2?513:room===5?592:606
   scrollXbar+=(clamp(u-vw*.47,0,catWidth-vw)-scrollXbar)*(1-Math.exp(-dt*6))
   g.save();g.scale(canvas.width/vw,canvas.height/724);g.translate(-scrollXbar,lift)
   g.drawImage(scenes[room],0,room===2?-167:0,catWidth,724)
   if(room===2)beach(u,dt,tm)
+  if(room===4)drawMaria(tm)
   if(!room)upper(u,dt)
+  if(room!==6){
   shadow(u+15,base,73,7,.55);shadow(u,base,35,5,.65)
   g.save();g.translate(u,base)
   if(room===2&&t-bind<1.6)g.drawImage(kneel,-55,-126,126,126)
   else{g.scale(.76,.76);drawBen(0,0)}
-  g.restore();oldSpeed=speed
+  g.restore()}else sign('Castello della Rancia   ·   Anteprima',scrollXbar+vw/2,640)
+  oldSpeed=speed
+  if(room===5)drawLake(u,tm)
   if(tm&&t-change<.28){g.fillStyle='rgba(9,15,37,'+(1-(t-change)/.28)+')';g.fillRect(scrollXbar,0,vw,724)}
   g.translate(0,-lift);Luce.scenery(true);g.restore();streetSound();sound(room===2&&(!s.notary||s.returned))
   if(t>talkUntil&&!$('#choices').childElementCount)$('#say').textContent=''
-  else if(who)place($('#say'),...streetPoint(who===devil?540:u,who===devil?427:base-206+lift))
+  else if(who)place($('#say'),...streetPoint(who===maria?1120:who===devil?540:u,who===maria?392:who===devil?427:base-206+lift))
   if(!wheel.hidden)positionWheel()
  }
+ const lady=img('maria67'),maria={stop:0},sheet=document.createElement('canvas'),lakeLimit=1360
+ let searching=-10,near=false,nTrips=0
+ function prepareLady(){
+  sheet.width=1536;sheet.height=1024
+  const c=sheet.getContext('2d');c.drawImage(lady,0,0,1536,1024)
+  const im=c.getImageData(0,0,1536,1024),d=im.data
+  for(let i=0;i<d.length;i+=4)d[i+3]*=clamp((225-min(d[i],d[i+1],d[i+2]))/32)
+  c.putImageData(im,0,0)
+ }
+ function drawMaria(tm){
+  if(!s.pencil){
+   g.save();g.translate(1393,479);g.rotate(-.16)
+   g.fillStyle='#452c20';g.fillRect(-28,-3,56,7);g.fillStyle='#ffb42c';g.fillRect(-27,-2,49,4)
+   g.fillStyle='#db5640';g.fillRect(22,-2,5,4);g.restore()
+  }
+  const age=t-searching,out=age<3.6,returning=age>1.8
+  const k=out?clamp((returning?3.6-age:age)/1.32):0
+  const j=out?(age<.22||age>3.38?3:4+Math.floor(age*6)%2):age<6?2:who===maria&&maria.stop>t?1:0
+  const u=1120+133*k,h=out?153:124
+  g.save();g.globalAlpha=clamp((1-k)*4)
+  shadow(u,597-24*k,56,6,.72);g.translate(u,597-24*k);g.scale(j===0||out&&!returning?-1:1,1)
+  g.drawImage(sheet,j%3*512,j>=3?512:0,512,512,-h*(j===1||j===2?.565:.5),-h+2+sin(tm*3)*.65,h,h)
+  g.restore()
+ }
+ function drawLake(u,tm){
+  if(tm)for(let i=0;i<60;i++){
+   g.fillStyle='rgba(255,215,145,'+(.18+.13*sin(tm*3+i))+')'
+   g.fillRect(196+i*77%900+sin(tm+i)*5,288+i*37%83,12+i%14,1.3)
+  }
+  g.fillStyle='rgba(10,12,34,'+(.53*clamp((u-950)/410))+')';g.fillRect(0,0,catWidth,724)
+  if(u<1190)near=false
+  if(u>1310&&!near){
+   near=true
+   line(['Questo posto è inutile.','Confermo. Sempre inutile. I rovi, però, hanno fatto strada.','È inutile. Il sentiero è stato restituito alla cittadinanza. La cittadinanza dei ricci.','Inutile. E pensare che basterebbe un decespugliatore.'][nTrips++%4])
+  }
+ }
+ function extraInventory(){
+  function slot(id,label,icon,fn){
+   if($('#'+id))return
+   let b=document.createElement('button');b.id=id;b.dataset.label=b.ariaLabel=label;b.innerHTML=icon;b.onclick=fn;$('#tray').append(b)
+  }
+  if(s.pencil&&!s.rubbed)slot('pencil67','Matita da falegname','<span style="font-size:2em;color:#ffcd75">✎</span>',rub)
+  if(s.rubbed)$('#pencil67')?.remove()
+  if(s.contract)slot('copy67','Seconda copia',glyph('read'),readCopy)
+ }
+ function present(){
+  if(s.contract)return line('Ho ritirato tutto. A parte la mia dignità, che non aveva il talloncino.')
+  if(!s.metMaria)return talkMaria()
+  if(s.rubbed)return talkMaria()
+  if(s.slip)return rub()
+  sequence([[ben,'Ho questo. Era di mio nonno.'],[maria,'Il numero è andato via. Dove l’hai tenuto?'],[ben,'Nel Chienti. Solo per un po’.'],[maria,'Tuo nonno mi faceva scrivere sulla carta doppia. Senti col dito.'],[ben,'Ci sono dei solchi. Come quando da piccolo ricalcavo le monete.'],[maria,'E con che le ricalcavi?']],()=>mark('slip'))
+ }
+ function talkMaria(){
+  if(t-searching<3.6)return line('Ho sentito franare il reparto casalinghi.')
+  if(!s.metMaria)return sequence([[ben,'Maria de Pio IX?'],[maria,'Maria basta. Quell’altro è morto.'],[ben,'Vorrei entrare.'],[maria,'Anch’io. Che te serve?'],[ben,'Cerco una cosa che ha lasciato mio nonno.'],[maria,'Sei il nipote di quello che s’è portato via la testa e ha lasciato qui il resto. Hai la ricevuta?']],()=>mark('metMaria'))
+  if(s.contract)return sequence([[ben,'Se qualcuno mi cerca, non sono mai stato qui.'],[maria,'Allora potevi pure non firmare.']])
+  const rows=[]
+  if(!s.slip)rows.push(['Le mostro il cartellino.',present])
+  if(s.slip&&!s.rubbed)rows.push(['Come faccio a leggere i solchi?',()=>say(maria,'Mi serve una matita morbida. Ne avevo una fra le parole crociate.',5)])
+  if(s.rubbed&&!s.hat)rows.push(['Ritiro il deposito 47.',()=>{
+   searching=t;mark('hat');say(maria,'Quarantasette? Aspetta. Sta dietro alle cose che tengo a portata di mano.',4)
+  }])
+  if(s.hat&&!s.receipt)rows.push(['Che cosa c’è nella busta?',()=>sequence([[maria,'Due cappelli di feltro. Uno è di tuo nonno. L’altro l’ha lasciato un signore elegantissimo.'],[ben,'Facciamo il primo che capita?'],[maria,'Il primo che capita? È quello che ha detto lui. Quale portava tuo nonno il giorno della foto?']],()=>mark('receipt'))])
+  if(s.receipt&&!s.detail)rows.push(['Posso riguardare la foto?',()=>line('Ce l’ho nella tracolla. La foto del bar con Ada.')])
+  if(s.detail&&!s.signed)rows.push(['So quale cappello cercare.',chooseHat])
+  if(s.signed)rows.push(['Vorrei esaminare la fodera.',lining])
+  rows.push(['Come fa a trovare le cose?',()=>sequence([[maria,'Le metto in ordine di quando me le chiedono.'],[ben,'E se non gliele chiedono mai?'],[maria,'Quelle stanno davanti.']])],['Torno tra poco.',()=>line('Meglio uscire prima che mi metta in ordine.')])
+  menu(maria,'Dimmi, fijo.',rows)
+ }
+ function rub(){
+  move(x)
+  if(room!==4)return line('Meglio usarla da Maria.')
+  if(!s.slip)return line('Una matita spuntata. Ottima per scrivere in grassetto.')
+  if(!s.pencil)return line('Per far risaltare i solchi mi serve una matita.')
+  if(s.rubbed)return line('Deposito 47.')
+  const d=document.createElement('dialog');d.id='finder'
+  d.innerHTML='<header>Ricevuta di deposito<button aria-label="Chiudi">×</button></header><canvas width="600" height="210" style="position:static;width:100%;height:auto;margin:1em 0;touch-action:none;cursor:crosshair"></canvas><footer>Passa la matita sul foglio.</footer>'
+  $('main').append(d);const c=d.querySelector('canvas'),a=c.getContext('2d')
+  d.onclose=()=>d.remove();d.querySelector('button').onclick=()=>d.close()
+  a.fillStyle='#edcc94';a.fillRect(0,0,600,210);a.font='bold 30px Georgia';a.fillStyle='#775035';a.fillText('MARIA   •   Deposito n.',25,55)
+  const seen=new Set()
+  function scratch(e){
+   if(e.type==='pointermove'&&!e.buttons)return
+   const box=c.getBoundingClientRect(),u=(e.clientX-box.left)*600/box.width
+   for(let j=0;j<12;j++)if(abs(j*50+25-u)<76){
+    seen.add(j);a.save();a.beginPath();a.rect(j*50,77,50,113);a.clip()
+    a.fillStyle='#534b43';a.fillRect(j*50,77,50,113)
+    a.strokeStyle='#c8c0aa44'
+    for(let i=-100;i<700;i+=4){a.beginPath();a.moveTo(i,77);a.lineTo(i+70,190);a.stroke()}
+    a.fillStyle='#f9dfae';a.font='bold italic 66px Georgia';a.fillText('47    •    Feltro',88,157);a.restore()
+   }
+   if(seen.size>=10&&!s.rubbed){
+    mark('rubbed');d.querySelector('footer').textContent='47   •   Feltro'
+    d.querySelector('button').ariaLabel=d.querySelector('button').textContent='Fatto';line('Quarantasette. Nonno aveva depositato del feltro?')
+   }
+  }
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);scratch(e)};c.onpointermove=scratch;d.showModal()
+ }
+ function inspectPhoto(){
+  move(x)
+  if(!s.receipt)return line('Nella vetrina del bar nonno è in due posti insieme.')
+  sequence([[ben,'Quello seduto accanto ad Ada ha il cappello in testa.'],[ben,'Quello che scatta la foto se l’è tolto per salutare. Fra Mario me l’aveva detto.'],[ben,'Sul bordo interno… due punti di filo rosso. Glieli cucì nonna dopo che se lo scambiarono a un funerale.']],()=>mark('detail'))
+ }
+ function chooseHat(){
+  menu(maria,'Come lo riconosco?',[
+   ['Ha la tesa larga.',()=>line('Come tutti e due. Ottimo, Ben.')],
+   ['Due punti rossi all’interno.',()=>sequence([[maria,'Me li ricordo. Tua nonna cuciva col filo da pesca.'],[ben,'Posso prenderlo?'],[maria,'Prima la firma. Me lo lasciò per il nipote, mica per il primo che passa.']],signReceipt)],
+   ['Lo porta ancora l’uomo al bar.',()=>line('Quello non si è tolto il cappello. Neanche per salutare.')]])
+ }
+ function signReceipt(){
+  menu(maria,'Firma qui per il ritiro.',[['Ben Detto, nipote del depositante.',()=>{mark('signed');cue(337);sequence([[ben,'Ma pesa.'],[maria,'E certo. Tuo nonno ci teneva dentro tutti i pensieri.'],[ben,'La fodera scricchiola.']],lining)}],['Aspetti un attimo.',()=>line('La penna scrive anche sul foglio sotto. Carta carbone.')]])
+ }
+ function lining(){
+  menu(ben,'Dentro il cappello…',[['Tiro i due punti rossi.',()=>{mark('contract');readCopy()}],['Scuoto il cappello.',()=>line('Una lira. Adesso posso comprarmi il 1978.')],['Lo rimetto giù.',()=>line('La carta è cucita dentro.')]])
+ }
+ function readCopy(){
+  move(x)
+  sequence([[ben,'«Seconda copia. Il sottoscritto si obbliga a non fare ritorno a Tolentino…»'],[ben,'«In cambio, il nome di mio nipote verrà cancellato dal registro.»'],[ben,'Qui manca un pezzo. È rimasto solo il bordo del timbro.'],[ben,'«Allegato B. Castello della Rancia». Lo stesso posto della lastra della torre.'],[ben,'Un momento. Sotto la firma di nonno è comparsa la mia.']])
+ }
+ function extraNote(){
+  line(room===5?'Una gita al lago. Posso tornare in città dalla mappa.':room===6?'Qui devo cercare l’allegato B.':s.contract?'L’allegato B è alla Rancia.':s.signed?'La fodera del cappello scricchiola.':s.receipt?'Chi dei due si toglieva il cappello? Ho la foto nella borsa.':s.rubbed?'Maria conosce il numero del deposito.':s.slip?'La carta conserva il segno della scrittura.': 'Devo mostrare a Maria il cartellino trovato sulla ghiaia.')
+ }
+ function extraItems(){
+  if(room===4)items=[
+   obj('Maria de Pio IX',[1120,538,58,66],974,()=>[['speak','Parla',talkMaria],see(()=>line('Sta facendo la guardia all’unico metro quadro libero.')),['stamp','Mostra il cartellino',present]]),
+   obj('Giornali',[1365,516,61,52],1020,()=>[see(()=>line('Un cruciverba del 1974. La matita è ancora a pagina due.')),...(s.pencil?[]:[['take','Prendi la matita',()=>{mark('pencil');line('La gomma è finita. Evidentemente era difficile.')} ]])]),
+   obj('Orologi',[1274,354,100,77],998,()=>[['listen','Ascolta',()=>line(s.signed?'Si sono fermati tutti quando ho firmato.':'Nessuno va d’accordo con gli altri. Sembrano i tre bar del viale.')]]),
+   obj('Porta della bottega',[1148,313,57,79],960,()=>[['enter','Entra',()=>line('Dietro la porta c’è un armadio. Dietro l’armadio, probabilmente, un’altra porta.')]]),
+   obj('Gerani',[863,475,61,71],757,()=>[see(()=>line('Questi almeno sono fuori. Fra Mario approverebbe.'))])]
+  if(room===5)items=[
+   obj('Lago delle Grazie',[668,315,226,52],704,()=>[see(()=>line('Che bel posto. Peccato che per arrivarci serva essere un pesce.'))]),
+   obj('Tavolo da picnic',[884,462,135,66],791,()=>[['seat','Siediti',()=>line('Il tavolo è prenotato. Da una famiglia di formiche. Dal 1998.')]]),
+   obj('Bacheca',[1240,364,71,107],1152,()=>[['read','Leggi',()=>line('«Prossima riapertura». Il vento s’è portato via l’anno. O il secolo.')]]),
+   obj('Rovi',[1510,424,146,153],lakeLimit,()=>[see(()=>line('Un posto inutile. Per me. Le more hanno fatto una scelta di vita.')),['enter','Prova a passare',()=>line('Inutile. Qui l’unica cosa che va avanti è la vegetazione.')]])]
+  if(room===6)items=[obj('Castello della Rancia',[930,347,274,150],865,()=>[see(()=>line('La sala della foto dev’essere lassù. Fine dell’anteprima.'))])]
+ }
+
  async function start(){
   avenue=true;entering=false;$('#closeup').hidden=true
   $('#noteBook').hidden=false;$('#noteBook').onclick=note
   $('#tape').onclick=()=>{move(x);line('La voce di nonno. «Se ti vedi da solo, torna indietro.»')}
-  $('#photo').onclick=()=>{move(x);line('Nella vetrina del bar nonno è in due posti insieme. E io che mi perdo anche in uno solo.')}
+  $('#photo').onclick=inspectPhoto
   $('#flyer').onclick=()=>{move(x);line('La carta non va d’accordo con l’acqua.')}
   $('main').classList.add('viale');$('#voices').parentElement.hidden=false
-  await Promise.all([ready,...Object.values(scenes).map(im=>im.decode()),dog.decode(),props.decode(),kneel.decode()])
-  canvas.width=1440;canvas.height=810;stage.style.backgroundImage='none'
+  await Promise.all([ready,...Object.values(scenes).map(im=>im.decode()),dog.decode(),props.decode(),kneel.decode(),lady.decode()])
+  prepareLady();canvas.width=1440;canvas.height=810;stage.style.backgroundImage='none'
   const requested=query.get('vista')
-  const j=requested==='maria'&&(s.deposito||freeMap)?4:requested==='ponte'?0:freeMap&&requested==='spiaggetta'||s.room===2||s.room===3?2:0
+  const j=requested==='lago'?5:requested==='rancia'&&(freeMap||s.contract)?6:requested==='maria'&&(s.deposito||freeMap)?4:requested==='ponte'?0:freeMap&&requested==='spiaggetta'||s.room===2||s.room===3?2:0
   if(preview){visit(2,782);encounter()}else visit(j)
   inventory();requestAnimationFrame(tick)
  }
