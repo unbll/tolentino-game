@@ -6,9 +6,9 @@
 
 **v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.
 
-[Prologo](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=73) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=73) · L’anteprima del regionale torna al menu senza cambiare la partita.
+[Prologo v74](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=74) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=74) · L’anteprima del regionale torna al menu senza cambiare la partita.
 
-**v70 · [Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=70)** · In presenza di progressi il link avvia la riproduzione separata. In una partita nuova conduce direttamente all’avventura.
+**v74 · [Prologo animato](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=74)** · In presenza di progressi il link avvia la riproduzione separata. In una partita nuova conduce direttamente all’avventura.
 
 **v69 · [Avvia Unbe Pictures](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1)** · Salta o Esc passa alla sequenza successiva. Una partita esistente può rivedere il prologo senza perdere le prove. Il menu è accessibile anche dalle opzioni. [Collaudo dell’apertura](tests/apertura.cjs).
 

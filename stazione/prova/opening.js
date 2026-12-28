@@ -3,7 +3,7 @@
  if(freeMap||trial)return
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
- const home='./?v=73'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
+ const home='./?v=74'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
  const options=read(prefs)||{}
  function settings(){
   soundOn=options.sound!==false;soundIcon()
@@ -152,7 +152,7 @@
    return b
   })
   buttons[0].className='sel';if(saved()||resume)el('div','lastSave',resume?'Prologo   ·   '+lines[Math.min(resume.step,lines.length-1)][1]:describe(read(checkpoint)))
-  el('div','brand','TOLENTINO   /   2026     ·     V.73')
+  el('div','brand','TOLENTINO   /   2026     ·     V.74')
  }
  function panel(title,body,items){
   show('panelOpen');const p=el('div','panel','')
@@ -234,7 +234,7 @@
  [2,'Mercoledì   /   Montréal','Ben','Nella custodia c’è un’altra foto. Una vetrina. Sul bordo nonno ha scritto «dietro la stazione».','Prendi il volo per l’Italia'],
  [3,'Giovedì   /   Marche','Il regionale delle 16.10','Tra le colline spunta una torre. Ben preme PLAY. Stavolta la voce di sua madre non c’è. Ha registrato solo il proprio «Ci vado io».','Scendi a Tolentino']
  ]
- const teatro=montaPrologo({c,box,actor,reel,img,label,shade,ink,paper,gold})
+ const teatro=montaPrologo({c,box,img,label,shade,ink})
  let artReady=false,hold=0
  teatro.ready.then(()=>{artReady=true}).catch(()=>{})
  function scene(n){
@@ -248,7 +248,7 @@
   if(n>=lines.length)return travel()
   show('story');step=n;
   root.dataset.beat=n
-  hold=({0:.85,1:1,2:2.1,3:1.55,4:1.06,5:.75,6:1.68,8:.84,9:1.3,11:.9,12:1.8,13:1.35,16:2.45,17:1.82,19:3.26,20:1.67,21:2.65})[n]||.48
+  hold=({0:.85,1:1,2:2.84,3:1.55,4:1.06,5:1.08,6:1.68,8:.84,9:1.3,11:.9,12:1.8,13:2.61,15:1.43,16:2.45,17:1.82,19:3.26,20:1.67,21:3.18})[n]||.48
   sequence='';taps=0
   if(!replay)put(progress,{step})
   const [,where,who,text,next]=lines[n]
@@ -263,13 +263,13 @@
   }
   if(n===7){
    for(const v of ['I','II','III'])button(v,()=>{
-    sequence+=v.length;cue(125)
-    if(sequence==='213')return go()
+    actions.inert=true;hold=age+.29;teatro.strike(v.length);sequence+=v.length;cue(125)
+    if(sequence==='213'){actions.inert=true;hold=age+.4;return}
     if(!'213'.startsWith(sequence)){sequence='';msg.textContent='La linguetta scatta indietro. Prima due tacche, poi una, poi tre.'}
     else msg.textContent='La scatola vibra. Manca'+(sequence.length===1?'no due tasti.':' un solo tasto.')
    },'',actions)
   }else if(n===11){
-   const b=button('Batti sul tavolo   ○ ○ ○',()=>{cue(106);if(++taps===3)return go();b.textContent='Batti sul tavolo   '+'● '.repeat(taps)+'○ '.repeat(3-taps)},'',actions)
+   const b=button('Batti sul tavolo   ○ ○ ○',()=>{actions.inert=true;hold=age+.27;teatro.strike(0);cue(106);if(++taps===3){actions.inert=true;hold=age+.28;return}b.textContent='Batti sul tavolo   '+'● '.repeat(taps)+'○ '.repeat(3-taps)},'',actions)
   }else{
    button(next,go,'',actions)
    if(n===5)button('Forza il coperchio',()=>{msg.textContent='Per aprirla ci metto un secondo. Poi passo l’eternità a sentire nonno che mi spiega come si apriva.'},'',actions)
@@ -280,7 +280,7 @@
  function frameStory(dt){
   if(!artReady||!root.querySelector('.actions'))return
   const actions=root.querySelector('.actions')
-  if(age>=hold&&actions.inert)actions.inert=false
+  if(age>=hold&&actions.inert){if(sequence==='213'||taps===3)return scene(step+1);actions.inert=false}
   teatro.draw(step,lines[step][0],age,sequence,taps,dt,stillMode())
  }
  const regional=regionale71(c,img)

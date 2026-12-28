@@ -1,268 +1,272 @@
-// Prologue stage. All positions are in the same 640×360 virtual camera as the arrival.
-function montaPrologo({c,box,actor,reel,img,label,shade,ink,paper,gold}){
- const sets=img('interni70.webp'),mother=img('mamma70.webp')
- const pair=img('troupe.webp'),notary=img('props64.webp')
- const benActions=img('ben71.webp')
- const ready=Promise.all([benActions,sets,mother,pair,notary,gesti,passi].map(im=>im.decode()))
- let cast=null
- ready.then(()=>cast=keyOut(pair)).catch(()=>{})
- const ease=v=>{v=clamp(v);return v*v*(3-2*v)}
- const mix=(a,b,v)=>a+(b-a)*clamp(v)
- let clock=0,prior=null,mark=0,beat=0,contact=-10
- function local(x,y,scale,fn){
-  c.save();c.translate(x,y);c.scale(scale,scale);fn();c.restore()
+// Prologo v74. Coordinate di scena 640×360. Fotogrammi con ancoraggi
+// anatomici indipendenti dai bordi delle celle trasparenti.
+function montaPrologo({c,box,img,label,shade,ink}){
+ const sets=img('scene74.webp'),wood=img('registro74.webp')
+ const frames={
+  passaggio74:[[112,14,301,309],[615,13,310,310],[1118,14,319,309],[93,353,321,311],[606,354,320,310],[1118,354,320,310],[96,696,319,310],[607,696,320,310],[1119,696,317,310]],
+  ben74:[[76,14,120,298],[328,14,142,296],[563,17,175,292],[826,19,153,291],[1090,21,128,290],[1327,19,181,293],[69,355,121,299],[321,363,130,291],[579,369,126,285],[833,358,126,296],[1082,353,169,301],[1320,413,194,241],[43,758,183,242],[298,745,169,256],[559,709,153,292],[827,699,122,303],[1080,688,118,314],[1325,684,188,318]],
+  viaggio74:[[39,14,211,295],[334,14,142,295],[625,15,132,295],[911,16,141,294],[1228,15,212,294],[38,354,213,302],[356,355,150,297],[659,356,118,297],[943,355,143,298],[1229,354,211,301],[59,697,196,313],[364,697,190,313],[662,696,191,314],[963,697,192,313],[1266,693,194,317]],
+  sindaco74:[[32,15,313,301],[416,15,314,301],[801,15,313,301],[1185,15,313,301],[31,360,310,289],[416,352,316,297],[794,365,323,291],[1178,377,331,279],[25,712,334,280],[409,708,337,284],[800,703,331,289],[1178,688,336,299]],
+  cast74:[[78,59,121,359],[263,60,219,358],[524,61,215,357],[846,64,144,354],[1094,58,137,360],[1337,65,159,353],[38,474,164,482],[282,502,214,454],[498,474,225,482],[750,474,234,483],[1053,475,215,481],[1325,472,163,484]],
+  oggetti74:[[40,18,687,450],[975,22,428,451],[104,539,558,468],[836,539,629,461]],
+  mani74:[[52,13,676,485],[826,50,675,449],[98,548,630,459],[804,520,697,487]],
  }
- function clip(x,y,w,h,fn){
-  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()
+ const sheets=Object.fromEntries(Object.keys(frames).map(k=>[k,img(k+'.webp')]))
+ const ready=Promise.all([sets,wood,...Object.values(sheets)].map(i=>i.decode())).then(()=>{
+  // Light only the silhouette. No dark halo on the room or windows.
+  const layer=document.createElement('canvas'),p=layer.getContext('2d')
+  layer.width=1536;layer.height=1024
+  p.drawImage(sheets.cast74,0,0)
+  p.globalCompositeOperation='source-atop'
+  const dusk=p.createLinearGradient(0,472,0,956)
+  dusk.addColorStop(0,'#080e23f2');dusk.addColorStop(.24,'#0e1225d1')
+  dusk.addColorStop(.55,'#1b132859');dusk.addColorStop(1,'#29172938')
+  p.fillStyle=dusk;p.fillRect(0,450,1536,574);sheets.cast74=layer
+ })
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const ramp=(t,a,b)=>smooth((t-a)/(b-a))
+ const phase=(u,...keys)=>keys.reduce((i,[t,v])=>u>=t?v:i,0)
+ let clock=0,last=-1,press=-5,quiet=false,previousKey=2,key=2
+ function strike(next){
+  previousKey=key;key=next;press=clock
  }
- function line(x1,y1,x2,y2,w,col){
-  c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()
+ function local(x,y,r,fn){
+  c.save();c.translate(x,y);if(r)c.rotate(r);fn();c.restore()
  }
- function set(room){
-  c.drawImage(sets,room%2*836+2,(room>>1)*470+2,832,466,0,0,640,360)
+ function paint(k,i,x,y,s,ax=0,ay=0){
+  const [a,b,w,h]=frames[k][i]
+  c.drawImage(sheets[k],a,b,w,h,x-ax*s,y-ay*s,w*s,h*s)
  }
- function move(x1,x2,u,duration,y,size=1.62,dir=1,pose=5){
-  const a=clamp(u/duration),q=a<.15?a*a/.255:a>.85?1-(1-a)**2/.255:(a-.075)/.85,x=mix(x1,x2,q),walking=q<1&&x1!==x2
-  const i=Math.floor(Math.abs(x-x1)/(10.8*size))%8
-  shade(x,y,18*size)
-  local(x,y,1,()=>{
-   c.scale(dir,1)
-   actor(walking?passi:gesti,walking?i:pose,0,walking?0:.65*Math.sin(clock*3),size)
-   if(!walking&&pose===7&&Math.sin(clock*20)>.12)box(7*size,-81*size,2.4*size,1.3*size,'#772e29')
-  })
-  return x
+ function glow(x,y,r,col){
+  const l=c.createRadialGradient(x,y,0,x,y,r)
+  l.addColorStop(0,col);l.addColorStop(1,'#ffb63800')
+  c.fillStyle=l;c.fillRect(x-r,y-r,2*r,2*r)
  }
- function windup(x,y,u,size,pressed,seq){
-  local(x,y,size,()=>{
-   box(-34,-20,68,25,'#281932');box(-32,-18,64,21,'#86412e')
-   box(-34,-22,68,4,'#e5a450')
-   box(-29,-16,58,8,'#e6b866')
-   label('II   I   III',0,-9,6,ink)
-   for(let j=1;j<=3;j++){
-    const down=pressed===j&&u<.21
-    box(-23+(j-1)*17,-6+(down?2:0),12,down?4:6,seq.includes(String(j))?gold:paper)
-   }
-  })
+ function stroke(pts,color,w){
+  c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.beginPath()
+  for(const [x,y] of pts)c.lineTo(x,y)
+  c.stroke()
  }
- function cassette(x,y,u,size,on,record=false){
-  local(x,y,size,()=>{
-   box(-27,-17,54,32,'#140f21');box(-26,-16,52,29,'#374055')
-   box(-24,-14,48,20,'#ede1bc');box(-24,-14,48,5,'#c76038')
-   box(-20,-8,40,13,ink)
-   for(const a of [-12,12])reel(a,-1,6,on?u*3:0)
-   for(let i=0;i<5;i++)box(-19+8*i,9,6,3,i===0&&record?'#ff3e1a':'#aaab9e')
-  })
+ function prop(i,x,y,s,r=0){
+  local(x,y,r,()=>paint('oggetti74',i,0,0,s))
  }
- function photo(x,y,a=0){
-  local(x,y,1,()=>{c.rotate(a);box(-12,-9,24,18,paper);box(-10,-7,20,12,'#654638')
-   for(const v of [-5,3]){box(v-2,-5,5,5,'#cd9572');box(v-3,0,7,5,'#b67e50')}
-  })
+ function hand(i,x,y,s,r=0){
+  local(x,y,r,()=>paint('mani74',i,0,0,s,0,[300,263,18,0][i]))
  }
- // Original paired poses from piazza.js. Clip the seated neighbour and redraw
- // the desk in front of the mayor so his hands meet the edge of the paper.
- function mayor(u,speaking,sign){
-  const gesture=speaking&&u>.22&&u<2.32
-  local(291,210,.43,()=>{
-   c.translate(0,Math.sin(clock*2)*2)
-   c.rotate(sign*.043)
-   const sx=gesture?510:0
-   c.beginPath()
-   for(const [x,y] of [[48,16],[227,16],[253,114],[289,132],[294,160],[267,190],[265,264],[59,264],[62,146]])c.lineTo(x-171,y-225)
-   c.closePath();c.clip()
-   c.drawImage(cast,sx,554,300,270,-171,-225,300,270)
-   if(gesture){
-    const talk=Math.sin(clock*18)
-    if(talk<0)box(21,-116,13,5,'#f1bc8a')
-   }else if(clock%3.8<.12){
-    box(-13,-148,10,4,'#efaf78');box(12,-148,10,4,'#efaf78')
-   }
-  })
+ const benFeet=[55,56,52,65,58,77,59,64,60,54,55,61,62,64,65,52,53,56]
+ const castFeet=[54,136,135,67,61,79,97,128,144,139,92,98]
+ function pose(key,i,x,y,s,foot){
+  const h=frames[key][i][3]
+  shade(x,y,29)
+  paint(key,i,x,y,s,foot,h)
+ }
+ function ben(i,x=226,y=290){pose('ben74',i,x,y,.68,benFeet[i])}
+ function mum(i,x=352){pose('cast74',i,x,290,.518,castFeet[i])}
+ function walk(x0,x1,u,d){
+  if(u>=d)return ben(0,x1)
+  const a=clamp(u/d),q=a<.15?a*a/.255:a>.85?1-(1-a)**2/.255:(a-.075)/.85
+  const dx=(x1-x0)*q,j=Math.floor(dx/18)%8,i=[0,1,2,3,5,6,7,8][j]
+  pose('viaggio74',i,x0+dx,290-2*Math.sin(dx/72*Math.PI)**2,.68,[104,61,56,55,104,104,59,58,60][i])
+ }
+ function lightDesk(){
+  prop(0,100,140,.44)
+  glow(160,166,63,'#ffab3d47')
  }
  function office(n,u){
-  const signing=n===2?ease((u-.38)/1.4):0
-  mayor(u,n===0||n===2&&u<.65,signing)
-  clip(188,210,265,87,()=>set(0))
+  const nod=quiet?0:Math.sin(clock*2.7)*.45
+  const j=n===1?phase(u,[0,6],[.24,7],[.68,6],[.95,8],[1.64,9],[2.25,8],[3.3,6]):6
+  pose('cast74',j,466,291,.47,castFeet[j])
+  lightDesk()
+  c.fillStyle='#3d151c64';c.beginPath();c.ellipse(249,199,66,5,0,0,7);c.fill()
+  const talking=(n===0||n===2)&&u<3.8&&Math.sin(u*19+.65*Math.sin(u*8))>-.08&&u%1.21<.97
+  let i=talking?2:0
+  if(n===1&&u>1.3||n===16)i=4
+  if(n===2)i=phase(u,[0,i],[.42,4],[.65,6])
+  const s=.394, [,,w,h]=frames.sindaco74[i]
+  paint('sindaco74',i,249,199+nod,s,w/2,h)
+  if(i===0&&!quiet&&clock%3.73<.098){
+   // Eyelids only, preserving the rims of his glasses.
+   for(const [x,y] of [[250,109],[264,107]]){
+    c.fillStyle='#edac75';c.beginPath();c.ellipse(x,y+nod,3.8,3,0,0,7);c.fill()
+    stroke([[x-3,y+nod],[x,y+1+nod],[x+3,y+nod]],'#502929',.9)
+   }
+  }
 
-  const nx=493
-  shade(nx,275,37)
-  local(nx,275,1,()=>{
-   c.scale(-1,1);c.rotate(n===1?.035*Math.sin(Math.min(1,u/2.5)*Math.PI):0)
-   // Preserve the silhouette from the bridge. The light only catches the cane.
-   c.filter='brightness(36%)';c.drawImage(notary,65,20,395,993,-32,-178+Math.sin(clock*2)*.8,71,178)
-   c.filter='none'
-  })
-  const f=c.createRadialGradient(nx-4,106,3,nx-4,106,56)
-  f.addColorStop(0,'#090f23f7');f.addColorStop(1,'#080e2000');box(nx-64,45,128,128,f)
-  const px=308
-  box(px-34,213,67,6,'#683a24');box(px-34,210,67,7,'#ffecb3')
-  for(let i=0;i<3;i++)box(px-29,211+i*2,16,1,'#ba8157')
-  if(n===2){
-   const z=ease((u-.36)/.5),stroke=ease((u-.86)/1.2)
-   const x=292+z*13+stroke*22,y=204+z*10+Math.sin(stroke*24)*1.5
-   for(let i=0;i<stroke*22;i++)box(305+i,214+Math.sin(i*1.1),1,1,'#392c38')
-   line(309,199,x-6,y-7,8,'#192944');line(309,199,x-6,y-7,5,'#395380')
-   line(x-6,y-10,x-5,y-6,7,'#f6b079');line(x-13,y-17,x,y,2,ink);line(x-13,y-17,x-10,y-13,1,gold)
+ }
+ function book(){
+  c.drawImage(wood,0,0,wood.width,wood.height/2-2,0,0,640,360)
+ }
+ function signature(u){
+  book()
+  const down=ramp(u,.8,1.08),progress=ramp(u,1.07,2.38)
+  const points=[]
+  for(let i=0;i<=Math.floor(progress*158);i++){
+   const h=i<21?18:i<86?8:3
+   points.push([144+i*.94+6*Math.sin(i*.32),172+h*Math.sin(i*.41)-i*.074])
   }
-  if(n===16){
-   local(348,236,1.15,()=>{
-    box(-80,-38,160,79,'#452235');box(-76,-35,152,70,paper)
-    box(-2,-35,4,70,'#c4894d')
-    for(let i=-25;i<33;i+=7)for(let k of [-69,7])box(k,i,62,1,'#bd946a')
-    c.globalAlpha=1-ease((u-.5)/1.9);label('Montréal',38,2,10,ink);c.globalAlpha=1
+  stroke(points,'#45213a',2)
+  const [x,y]=points.at(-1),lift=1-down+ramp(u,2.42,2.85)
+  hand(0,x+lift*65,y-lift*56,1.08,.03*Math.sin(progress*22)-lift*.06)
+ }
+ function ledger(u){
+  book()
+  for(let i=0;i<5;i++){
+   for(const x of [147,355])stroke([[x,116+i*25],[x+143,116+i*25]],'#76361e66',1)
+  }
+  label('TOLENTINO',201,94,15,'#80301f')
+  label('FAMIGLIE',422,94,15,'#80301f')
+  const k=ramp(u,.48,2.3)
+  c.save();c.globalAlpha=1-k;label('Montréal',425,165,21,'#422137');c.restore()
+  if(!quiet)for(let i=0;i<55;i++){
+   c.globalAlpha=4*k*(1-k);box(370+i*2+Math.sin(i)*k*22,157+Math.sin(i*12)*6-k*(i%13)*5,1.5,2,'#733231')
+  }
+  c.globalAlpha=1
+ }
+ function worktop(){
+  c.drawImage(wood,0,wood.height/2+2,wood.width,wood.height/2-2,0,0,640,360)
+  box(0,0,640,360,'#25142260')
+ }
+ function recorder(x,y,s,on,rec=false){
+  local(x,y,0,()=>{
+   c.scale(s,s);prop(2,0,0,1)
+   for(const cx of [197,363])local(cx,204,on?clock*3:0,()=>{
+    for(let i=0;i<6;i++){c.rotate(Math.PI/3);box(12,-2,7,4,'#ffe2ac')}
    })
+   if(rec){glow(132,354,56,'#ff3500dd');glow(132,354,16,'#ffef9288')}
+  })
+ }
+ function detail(n,u,seq,taps){
+  worktop()
+  const elapsed=clock-press
+  if(n===7){
+   prop(1,159,18,.62)
+   box(222,132,95,20,'#44241a');box(223,133,93,18,'#ffda79');box(224,134,91,16,'#552416')
+   for(const [j,glyph] of ['II','I','III'].entries())label(glyph,241+28*j,147,14,'#ffdd8e')
+   for(let i=1;i<=3;i++){
+    const x=232+36*(i-1)
+    if(seq.includes(String(i)))glow(x,193,23,'#ffb333ed')
+    if(i===key&&elapsed<.35){
+     const down=ramp(elapsed,.07,.155)-ramp(elapsed,.19,.35)
+     box(x-14,172,28,40,'#341d23')
+     c.drawImage(sheets.oggetti74,1066+58*(i-1),269,49,74,x-14,172+4*down,28,43-4*down)
+    }
+   }
+   const x=232+36*(previousKey-1+(key-previousKey)*ramp(elapsed,0,.12))
+   const hit=ramp(elapsed,.03,.146)-ramp(elapsed,.18,.37)
+   hand(2,x,229-33*hit,.69,.06-.05*hit)
+  }else if(n===8){
+   prop(3,105,66,.31,-.13);recorder(345,85,.39,false)
+   hand(3,218,252-176*ramp(u,0,.79),.68,.04*Math.sin(u*2)*Math.exp(-u))
+  }else{
+   const on=n!==9||u>1
+   recorder(149,29,.61,on,n===15&&u>.66)
+   if(n===9){
+    const t=ramp(u,0,.38),r=ramp(u,1,1.6)
+    hand(1,269+90*(1-t+r),153-49*(1-t+r),.75,.11*Math.sin(16*u)*t*(1-r))
+   }
+   if(n===11){
+    for(let i=0;i<3;i++)glow(245+19*i,84,8,i<taps?'#ffc147ff':'#8c8d9300')
+    const hit=ramp(elapsed,0,.09)-ramp(elapsed,.09,.26)
+    hand(2,497,192+17*hit,.61,.12+.065*hit)
+   }
+   if(n===15){
+    const f=ramp(u,.12,.66)-ramp(u,.93,1.42)
+    hand(2,230+112*(1-f),245+60*(1-f),.73,-.13)
+   }
   }
  }
- function mum(x,y,pose,talk=false){
-  const [left,right,anchor]=[[142,275,205],[472,664,566],[866,1028,941],[1254,1409,1325]][pose]
-  const s=.466
-  shade(x,y,25)
-  local(x,y,1,()=>{
-   c.rotate(Math.sin(clock*2)*.008)
-   c.drawImage(mother,left,0,right-left,338,(left-anchor)*s,-332*s+.7*Math.sin(clock*2),s*(right-left),338*s)
-   if(talk&&Math.sin(clock*18)>.15){
-    const [dx,dy]=[[-10,-124],[-13,-122],[10,-112],[12,-127]][pose]
-    box(dx,dy,3,1.5,'#7f372e')
-   }
-  })
- }
- // Registration follows the planted boot in each cel. The hand changes
- // height independently of the camera and of the pickup on the worktop.
- const anchors=[[97,239],[279,239],[448,237],[639,238],[69,499],[254,499],[469,499],[648,499]]
- function actionPose(i,x,y,tilt=0,dy=0,press=0){
-  const [ax,ay]=anchors[i],left=i%4*192,top=i>3?256:0
-  shade(x,y,30)
-  local(x,y,.685,()=>{
-   c.rotate(tilt)
-   if(i!==3){
-    c.drawImage(benActions,left*2,top*2,384,512,left-ax,top-ay+dy,192,256)
-    return
-   }
-   // The cuff, wrist and pencil share a pivot with the cel's upper arm.
-   local(left-ax,top-ay,.5,()=>{
-    const cut=(sx,sy,w,h)=>c.drawImage(benActions,1152+sx,sy,w,h,sx,sy,w,h)
-    cut(0,0,384,204);cut(0,204,234,308)
-    c.translate(234,219)
-    const bend=-1.10+press*.12
-    c.rotate(bend);c.translate(-234,-219)
-    cut(231,205,58,39)
-    c.translate(286,233);c.rotate(-bend*.78)
-    c.drawImage(benActions,1437,222,45,87,-1,-11,45,87)
-   })
-  })
- }
- function inset(t,stamp,draw){
-  const k=ease(t/.32)
-  if(k===0)return
-  local(465,194+7*(1-k),k,()=>{
-   box(-75,-61,150,122,'#0c0b1bc9');box(-74,-60,148,116,'#e1a354')
-   box(-73,-59,146,114,'#142131')
-   label(stamp,0,-41,8,gold);draw()
-  })
+ function exchange(u,surprise){
+  // One shared frame at contact: the card never changes hands off camera.
+  const i=phase(u,[.22,1],[.39,2],[.5,3],[.61,4],[.8,5],[.98,6],[1.35,7],[1.87,6],[2.24,surprise?8:7])
+  shade(226,290,27);shade(360,290,23)
+  paint('passaggio74',i,226,290,.66,[55,58,62,68,67,67,66,66,66][i],frames.passaggio74[i][3])
  }
  function attic(n,u,seq,taps){
-  const kick=Math.exp(-9*(clock-contact)),breathe=Math.sin(clock*2.7)*.003
-  if(n<8)windup(301,201,clock-contact,.87,beat,seq)
-  else cassette(302,191,clock,.94,n>8,n===15)
-  if(n>=8&&n<12)photo(322,196,-.08)
-  if(n===3)move(18,147,u,1.5,283)
-  if(n===4)move(147,232,u,1,283)
-  if(n===5)actionPose(0,231,283,breathe+.022*Math.sin(u*6)*Math.exp(-u))
-  if(n===6){
-   let j=u<.3?0:u<1.02?1:u<1.32?2:3
-   actionPose(j,231,283,breathe+(j===3?.036*Math.sin(u*7)*Math.exp(1.32-u):0))
-  }
-  if(n===7||n===9)actionPose(3,231,283,breathe,0,n===7?kick:.45*Math.sin(10*u)*Math.exp(-u*.76))
-  if(n===8)actionPose(u<.28?3:u<.62?2:1,231,283,breathe)
-  if(n===10||n===11)move(231,231,0,1,283,1.62,1,n===10?5:4)
-  if(n===11){
-   inset(u,'L A T O   B',()=>{
-    cassette(0,-1,clock,2.1,true)
-    for(let i=0;i<3;i++)box(-22+i*17,37,10,5,i<taps?gold:'#67758a')
-   })
-  }
-  if(n===7){
-   inset(u,'I L   C A R I L L O N',()=>windup(0,13,clock-contact,1.88,beat,seq))
-  }
-  if(n>=12){
-   
-   // First sight of the mother in the doorway. Cut in close for the
-   // exchange rather than moving a still body across the room.
-   if(n===12){
-    mum(553,270,1)
-    if(u<.46)actionPose(4,231,283,.014*Math.sin(u*7))
-    else if(u<.91)actionPose(5,231,283)
-    else actionPose(6,231,283,breathe)
-   }else{
-    const received=n>13||u>=1.32
-    mum(324,281,received?2:0,n===13&&received)
-    if(!received)actionPose(u<.43?6:7,231+8*ease((u-.4)/.6),283,breathe)
-    else move(231,231,0,1,283,1.62,1,n===15?7:5)
+  if([7,8,9,11,15].includes(n))return detail(n,u,seq,taps)
+  if(n<=12){
+   // A narrow attic workbench. Keep the hands and the box on its top.
+   for(const x of [295,434]){
+    box(x,217,10,78,'#301826');box(x+1,220,4,73,'#80402a')
    }
+   c.drawImage(wood,10,wood.height*.76,wood.width-20,wood.height*.23,284,213,171,15)
+   box(284,227,171,3,'#2d161b');box(284,214,171,1,'#f3a05e')
+   if(n<7)prop(1,289,166,.112)
+   else recorder(307,186,.07,true)
+  }
+  switch(n){
+   case 3:walk(-46,126,u,1.52);break
+   case 4:walk(126,226,u,1.02);break
+   case 5:ben(phase(u,[.19,6],[.76,7],[1.03,8]));break
+   case 6:ben(phase(u,[0,8],[.31,7],[.49,9],[.95,10],[1.23,11]));break
+   case 10:ben(phase(u,[0,6],[.58,0],[1.83,6]));break
+   case 12:
+    ben(phase(u,[0,6],[.25,12],[.48,13],[.72,14],[1.02,15],[1.48,16]))
+    mum(0,361);break
+   case 13:exchange(u,false);break
+   case 14:ben(6);mum(u<.55?3:5,358);break
   }
  }
  function kitchen(n,u){
-  
-  if(n===17)move(39,233,u,1.68,284,1.64,1,u>1.91&&u<3.12?7:5)
-  if(n===18)actionPose(6,233,284,.003*Math.sin(clock*3))
-  if(n===19){
-   if(u<1.3)actionPose(u<.36?6:7,233,284,.004*Math.cos(u*4))
-   else move(233,233,0,1,284,1.64,1,4)
+  if(n===17){walk(22,226,u,1.78);mum(0,361)}
+  if(n===18){ben(u<.57?6:15);mum(0,361)}
+  if(n===19)exchange(u,true)
+  if(n===20){ben(phase(u,[0,6],[.34,7],[.56,8],[1,14],[1.31,15]));mum(5,358)}
+  if(!quiet)for(let i=0;i<16;i++){
+   const k=(i/16+clock*.45)%1
+   glow(519+Math.sin(k*7+clock*2)*4,123-k*45,2+5*k,'#ffefe114')
   }
-  if(n===20){
-   if(u<.42)move(233,233,0,1,284,1.64,1,4)
-   else if(u<1.1)actionPose(0,233,284)
-   else actionPose(u<1.43?5:6,233,284)
-  }
-  mum(323,282,n===19?u<1.3?0:u<2.64?2:3:n===20?3:0,n===18)
-  const glow=c.createLinearGradient(0,0,298,180)
-  glow.addColorStop(0,'#ffd09233');glow.addColorStop(1,'#ffa54000')
-  box(0,0,300,310,glow)
  }
  function cabin(u){
-  clip(181,74,287,100,()=>{
-   // Tile the landscape as a mirrored panorama, retaining a fixed window frame.
-   for(const [top,h,speed] of [[74,100,18],[162,12,75]]){
-    const offset=clock*speed%574
-    for(let n=-2;n<=1;n++){
-     c.save();c.translate(181+n*287+offset+(n%2?287:0),top);c.scale(n%2?-1:1,1)
-     c.drawImage(sets,1075,472+top*1.29,360,h*1.29,0,0,287,h);c.restore()
-    }
-   }
-   const pole=500-clock*190%580
-   box(pole,74,5,100,'#2c2432');box(pole-11,93,26,4,'#48363a')
-  })
-  move(109,297,u,2.4,303,1.88,1,1)
-  
- }
- return {ready,draw(n,room,u,seq,taps,dt,quiet){
-  if(!cast)return
-  clock+=dt
-  if(prior!==n){prior=n;mark=0;contact=-10}
-  if((seq.length+taps)!==mark){mark=seq.length+taps;beat=Number(seq.at(-1));contact=clock}
   c.save()
-  const push=quiet?0:ease(u/3)
-  // Blocking and shot size are keyed to the subject of each line.
-  const shots=[
-   [1.12,322,181],[1.41,397,181],[1.85,303,183],
-   [1,320,180],[1,320,180],[1.35,262,183],[1.35,262,183],
-   [1.24,335,185],[1.43,280,185],[1.43,280,185],[1.41,280,185],[1.23,329,185],
-   [1,320,180],[1.46,289,179],[1.46,289,179],[1.48,290,181],[1.59,352,206],
-   [1,320,180],[1.52,294,184],[1.58+.17*push,303+14*push,178],[1.37,290,179],[1,320,180]
-  ]
-  const [zoom,cx,cy]=shots[n]
-  c.translate(320,180);c.scale(zoom,zoom);c.translate(-cx,-cy)
-  set(room)
-  if(room===0)office(n,u)
+  c.beginPath();c.roundRect(168,62,303,118,12);c.clip()
+  for(const [top,h,speed] of [[62,118,14],[154,26,52]]){
+   const dx=quiet?0:clock*speed%606
+   for(let j=-2;j<2;j++)local(168+dx+303*j+(j%2?303:0),top,0,()=>{
+    if(j%2)c.scale(-1,1)
+    c.drawImage(sets,1058,552+(top-62)*1.29,392,h*1.29,0,0,304,h)
+   })
+  }
+  if(!quiet){
+   const pole=130+clock*260%517
+   box(pole,62,5,120,'#43292b');box(pole-10,81,24,4,'#43292b')
+  }
+  c.restore()
+  const i=phase(u,[0,10],[.55,11],[.82,12],[1.46,13],[2.37,12],[2.65,11],[2.93,14])
+  paint('viaggio74',i,92,244+(quiet?0:.65*Math.sin(clock*8)),.78,54,220)
+  if(!quiet)glow(216,86,170,'#ffba453d')
+ }
+ // Lens moves are in world coordinates. Repeated shots share their framing.
+ function shot(n,u){
+  const t=quiet?0:ramp(u,0,3.8)
+  if(n===0)return [1.04+t*.09,320,174]
+  if(n===1)return [1.32,375,164]
+  if(n===2&&u<=.78)return [1.56,258,166]
+  if([3,4,17].includes(n))return [1,320,180]
+  if([13,19].includes(n))return [1.46+t*.11,295,173]
+  if([5,6,10,12,14,18,20].includes(n))return [1.31+t*.09,297,172]
+  if(n===21)return [1.14+.15*t,284-22*t,181]
+  return [1,320,180]
+ }
+ return {ready,strike,draw(n,room,u,seq,taps,dt,still){
+  quiet=still;clock+=dt
+  if(n!==last){last=n;previousKey=key=2;press=-5}
+  const [zoom,x,y]=shot(n,u)
+  c.save();c.imageSmoothingEnabled=true
+  c.translate(320,180);c.scale(zoom,zoom);c.translate(-x,-y)
+  c.drawImage(sets,room%2*836+2,(room>>1)*470+2,832,466,0,0,640,360)
+  if(n===16)ledger(u)
+  else if(n===2&&u>.78)signature(u)
+  else if(room===0)office(n,u)
   if(room===1)attic(n,u,seq,taps)
   if(room===2)kitchen(n,u)
   if(room===3)cabin(u)
-  if(!quiet&&room===1)for(let i=0;i<32;i++){
-   c.globalAlpha=.23+.17*Math.sin(clock+i);box(90+(i*83+clock*4)%350,54+(i*37)%201+6*Math.sin(i+clock*.45),1,1,paper)
+  if(!quiet&&[3,4,5,6,10,12,13,14].includes(n))for(let i=0;i<48;i++){
+   c.globalAlpha=.27+.18*Math.sin(clock+i)
+   box(106+(i*83+clock*5)%315,54+(i*37)%201+6*Math.sin(i+clock*.45),1,1,'#ffefc1')
   }
-  c.globalAlpha=1
   c.restore()
-  if([0,3,16,17,21].includes(n)&&u<.36&&!quiet){
-   c.globalAlpha=1-ease(u/.36);box(0,0,640,360,ink);c.globalAlpha=1
+  if(!quiet&&[0,3,16,17,21].includes(n)&&u<.32){
+   c.save();c.globalAlpha=1-ramp(u,0,.32);box(0,0,640,360,ink);c.restore()
   }
  }}
 }

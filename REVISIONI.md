@@ -2,6 +2,14 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v74, nuova animazione del prologo
+
+Rifatti i quattro ambienti e il cast del prologo. Il sindaco ha un foglio indipendente dalla panchina di Gino. Nuove pose per la camminata, la matita, la foto, la reazione della madre, il Notaio e Ben seduto in viaggio. La penna traccia la firma, il carillon risponde ai tasti e la cassetta gira. La consegna della foto usa una sequenza comune ai due personaggi.
+
+Sotto stazione/prova cambiano prologo.js, opening.js e index.html. Nuovi file WebP della serie 74 con prefissi scene, registro, oggetti, mani, sindaco, cast, ben, viaggio e passaggio. Nessun cambio alla trama o al formato di salvataggio. Il regionale sulla banchina resta quello della v73.
+
+Verificati localmente su Chromium i fotogrammi delle 22 scene. tests/prologo74.cjs controlla caricamento, variazioni visive e disegno con movimento ridotto. tests/apertura.cjs superato con carillon, colpi, arrivo, salto, ripristino e isolamento storia/test. Da verificare il ritmo percepito e le prestazioni su dispositivi fisici. Poi riprendere M2.
+
 ## 28 dicembre 2026 · v73, luce e prospettiva del regionale
 
 In stazione/prova/regionale.js rimossa la fascia nera davanti alla cabina. L’ombra di contatto si restringe con la distanza fra gli assi in prospettiva. Luci separate su muso, fiancata, tetto e vano porta, riflesso mobile sul parabrezza e aloni centrati sui fari. Conservati atlante, tempi e posizione della porta. Aggiornati index.html e opening.js.

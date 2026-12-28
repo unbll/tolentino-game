@@ -1,9 +1,9 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v73 · M2 in corso**  
+**28 dicembre 2026 · Gioco v74 · M2 in corso**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
 
-[Prologo](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=73) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=73) · Il prologo usa [prologo.js](stazione/prova/prologo.js) e i fondali interni70.webp. Ben è quello della stazione. Il sindaco è ritagliato dalla coppia con Gino in troupe.webp. Il Notaio è quello del ponte. La madre ha un foglio di pose dedicato. Ben usa anche ben71.webp per matita e fotografia. Le carrozze sono disegnate da regionale.js con regionale71.webp. Nella v73 l’ombra segue gli assi in prospettiva. La luce sul muso è più calda della fiancata. Preservare il bordo sinistro coperto fino all’uscita della coda e la banchina opposta libera all’arrivo. Controllare con tests/provaTreno.cjs. Preservare i design esistenti a ogni revisione.
+[Prologo v74](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=74) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=74) · Il [prologo](stazione/prova/prologo.js) ha quattro fondali e nove file grafici dedicati. Il sindaco ha pose proprie senza panchina. Evitare di reintrodurre ritagli della piazza. Per la consegna della foto usare passaggio74.webp, per le mani nei primi piani mani74.webp. Collaudi con [tests/prologo74.cjs](tests/prologo74.cjs) e tests/apertura.cjs. Da valutare il ritmo con Andrea e la fluidità su telefono fisico. Le carrozze sono disegnate da regionale.js con regionale71.webp. Nella v73 l’ombra segue gli assi in prospettiva. La luce sul muso è più calda della fiancata. Preservare il bordo sinistro coperto fino all’uscita della coda e la banchina opposta libera all’arrivo. Controllare con tests/provaTreno.cjs. Preservare i design esistenti a ogni revisione.
 
 **v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.
 
