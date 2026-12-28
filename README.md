@@ -1,6 +1,11 @@
 # Ben Detto · Il Diavolo nei dettagli
 
-**Preproduzione narrativa · 26 dicembre 2026**  
+**Ripresa del lavoro** · [Stato e prossima attività](STATO.md) · [Roadmap](ROADMAP.md) · [Registro revisioni](REVISIONI.md) · [Istruzioni per gli agenti](AGENTS.md)
+
+[Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
+
+## Materiali di preproduzione narrativa
+
 Avventura investigativa ambientata a Tolentino. Ben restaura una registrazione di suo nonno e segue la voce di Ada fino a una città che sta perdendo la memoria.
 
 > Materiale per gli autori. I documenti rivelano il mistero e i possibili finali.
