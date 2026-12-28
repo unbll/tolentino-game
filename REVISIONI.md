@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v73, luce e prospettiva del regionale
+
+In stazione/prova/regionale.js rimossa la fascia nera davanti alla cabina. L’ombra di contatto si restringe con la distanza fra gli assi in prospettiva. Luci separate su muso, fiancata, tetto e vano porta, riflesso mobile sul parabrezza e aloni centrati sui fari. Conservati atlante, tempi e posizione della porta. Aggiornati index.html e opening.js.
+
+Chromium locale · tests/provaTreno.cjs verifica cinque posizioni in avvicinamento, continuità a sinistra e uscita di coda. Controllo visivo di arrivo, porta, discesa e partenza. tests/apertura.cjs superato per prologo, salto, ripristino e isolamento storia/test. Da valutare la fluidità su telefono fisico. Prosegue M2.
+
 ## 28 dicembre 2026 · v72, il diario di Ben
 
 **v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.

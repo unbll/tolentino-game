@@ -3,7 +3,7 @@
  if(freeMap||trial)return
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
- const home='./?v=72'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
+ const home='./?v=73'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
  const options=read(prefs)||{}
  function settings(){
   soundOn=options.sound!==false;soundIcon()
@@ -152,7 +152,7 @@
    return b
   })
   buttons[0].className='sel';if(saved()||resume)el('div','lastSave',resume?'Prologo   ·   '+lines[Math.min(resume.step,lines.length-1)][1]:describe(read(checkpoint)))
-  el('div','brand','TOLENTINO   /   2026     ·     V.72')
+  el('div','brand','TOLENTINO   /   2026     ·     V.73')
  }
  function panel(title,body,items){
   show('panelOpen');const p=el('div','panel','')
