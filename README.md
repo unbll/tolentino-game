@@ -4,6 +4,8 @@
 
 [Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
 
+**v68 · [Cronologia e prove M0](narrativa/Ben_Detto_14_Continuita.md)** · Verifica logica dalla radice con `node tests/continuita.cjs`. Il simulatore comprende anche le scene da produrre dopo il cancello della Rancia.
+
 ## Materiali di preproduzione narrativa
 
 Avventura investigativa ambientata a Tolentino. Ben restaura una registrazione di suo nonno e segue la voce di Ada fino a una città che sta perdendo la memoria.
@@ -26,7 +28,7 @@ Scena WebGL 2 indipendente. Tocca a destra e a sinistra di Ben per invertire la 
 
 [Apri la mappa interattiva su GitHub Pages](https://unbll.github.io/tolentino-game/narrativa/Ben_Detto_Trama.html)
 
-La mappa fotografa la prima bozza da 13 ore e 30 minuti stimate. Per i dettagli successivi sui patti e sui finali fa fede la bibbia narrativa. La mappa salva le modifiche in locale. Per condividerle occorre aggiornare il file HTML e la relativa immagine nel repository.
+La mappa HTML segue la revisione M0. La via integrale è stimata in 14 ore e 30 minuti, da misurare in partita. Il PNG conserva la prima bozza. Per condividere modifiche alla mappa salvare la copia HTML nel repository.
 
 ## Inchiesta del 1994
 
@@ -84,6 +86,6 @@ Due studi della stazione e sei tavole precedenti. I riferimenti architettonici e
 
 La [demo 0.9](https://unbll.github.io/tolentino-game/) continua a usare i file di [archivio/tolentino-0.9](archivio/tolentino-0.9/). I due documenti HTML alla radice conservano gli indirizzi di gioco esistenti. La [copia originale](https://github.com/unbll/tolentino-game/tree/ba760935a7063d9750f0ed73ffee39188502cdd7) è conservata anche sul ramo `archivio/tolentino-0.9`.
 
-## Mappa della storia
+## Mappa della storia · archivio della prima bozza
 
 ![Trama e azioni del giocatore](narrativa/Ben_Detto_Trama.png)

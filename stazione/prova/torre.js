@@ -151,13 +151,13 @@ const options=[
  ['Nuova','Primo quarto','Gibbosa crescente','Piena','Gibbosa calante','Ultimo quarto']
 ]
 const answers=[2,2,3,2],clues=[
- 'Registro, settembre 1994. «Venerdì 16, prova microfoni. Domani sera diretta dalla torre.»',
+ 'Registro, settembre 1994. «Venerdì 16, prova microfoni. Domani sera diretta dalla radio. Segnale orario dalla torre.»',
  'Dal giornale di Cesare. «Fischio alle 22.20, ora del Gaia». Ivo ha aggiunto a matita «Va avanti di tre minuti».',
  'Nota del nonno. «Il VI torna ogni sei ore. Quando ho segnato VI sul disco di prova erano le 19.17».',
  'Ada, sul bordo della lastra. «Fra due notti sarà piena. Stasera le manca appena una falce».'
 ]
 const hints=['Cerca il sabato dopo la prova microfoni.','Togli tre minuti all’ora segnata al bar.','Conta le ore dalle 19.17 al fischio. Dopo VI si riparte da I.','La luna è quasi piena e sta ancora crescendo.']
-const solvedLines=['La data è quella della diretta. Sul registro qualcuno l’ha spostata a domenica.','Le 22.17. È il fischio sul nastro. Quello che nonno chiamava «il mio alibi».','Tre ore esatte. Due orologi diversi, e per una volta a Tolentino sono tutti d’accordo.','Dietro il disco c’è una frase di Ada. «Se dalla piazza vedi la luna piena, hanno cambiato anche il cielo».']
+const solvedLines=['La data è quella della diretta. Sul registro qualcuno l’ha spostata a domenica.','Le 22.17. È il fischio sul nastro. Ma chi mi dice che giocassero proprio allora?','Tre ore esatte. Due orologi diversi, e per una volta a Tolentino sono tutti d’accordo.','Dietro il disco c’è una frase di Ada. «Se dalla piazza vedi la luna piena, hanno cambiato anche il cielo».']
 const memory=state.night??={level:1,done:state.sync||state.open?4:0,values:[0,3,0,3]}
 function dialArt(c,i,cx,cy,r){
  const v=memory.values[i],gold='#f3cb80',ink='#132531'
@@ -220,12 +220,12 @@ function file(){
  ['Fila −',()=>{row=(row+6)%8+1;paint()}],['Fila +',()=>{row=row%8+1;paint()}],['Colonna',()=>{col=(col+1)%4;paint()}],['Apri',()=>{
  if(row!==7||col!==1)return msg('Solo ricevute. Anche la polvere ha un numero di protocollo.')
  if(!state.book)return msg('C’è un fermo di sicurezza. Sulla targhetta è inciso «Prestiti».')
- shut();obtain('plate','Lastra 7B');chat([[ben,'Una lastra di vetro. Sul bordo c’è la grafia di Ada.'],[ben,'«Per la veduta della Rancia». E sotto la firma del nonno.'],[ben,'Mi aveva detto di non essere più tornato a Tolentino.']])
+ shut();obtain('plate','Lastra 7B');chat([[ben,'Una lastra di vetro. Sul bordo c’è la grafia di Ada.'],[ben,'«Per la veduta della Rancia». E sotto la firma del nonno.'],[ben,'La firma è accanto a una data. Settembre 2001. Quella settimana mi ha insegnato a fischiare.']])
  }]])
  paint()
 }
 function ledger(){
- panel('Registro dei prestiti · 1994','<div class="parchment"><small>Venerdì 16 settembre · Prova microfoni. Domani diretta dalla torre.</small><br>7A　Veduta della Rancia<br>7B　Ada · Lastra per sovrapposizione<br>Ritirata da　A. Promessamesi<br>Restituita da　<span style="background:#4b3027">cancellato</span><br><br><i>Per liberare il cassetto premere il sigillo.</i></div>',[[state.book?'Sigillo già premuto':'Premi il sigillo',()=>{state.book=true;save();shut();talk('Un clic. Il primo documento che si sblocca senza fare la fila.')} ]])
+ panel('Registro dei prestiti · 1994','<div class="parchment"><small>Venerdì 16 settembre · Prova microfoni. Domani la torre dà il segnale alla radio.</small><br>7A　Veduta della Rancia<br>7B　Ada · Lastra per sovrapposizione<br>Stessa segnatura per il negativo della vetrina, conservato in Galleria Europa.<br>Nota sul verso · settembre 2001<br>Ritirata da　A. Promessamesi<br>Restituita da　<span style="background:#4b3027">cancellato</span><br><br><i>Per liberare il cassetto premere il sigillo.</i></div>',[[state.book?'Sigillo già premuto':'Premi il sigillo',()=>{state.book=true;save();shut();talk('Un clic. Il primo documento che si sblocca senza fare la fila.')} ]])
 }
 function lens(){
  if(!state.plate)return talk('Sul tubo c’è una guida sottile. Sembra fatta per un vetrino.')
@@ -416,7 +416,7 @@ function enterRoom(id,step=0,right=false){
 function notebookTower(){
  stop();move(x)
  const hint=state.end?'La seconda ombra parlava con la voce del nonno.':state.room===0?'Clicca a destra per salire, a sinistra per scendere.':!state.book?'Leggi il registro sul tavolo e prova il sigillo.':!state.plate?'Il codice sul bordo della foto indica fila e colonna.':!state.crank?'Controlla il banco degli attrezzi.':!state.plan?'Copia il disegno sopra il banco.':!state.sync?hints[memory.done]:!state.seen?'Usa la lastra nel cannocchiale. Spostala finché i tetti combaciano.':'Tira la corda.'
- menu(ben,state.end?'Tredici rintocchi. E la voce di nonno.':state.plate?'Il nonno ha firmato la lastra.':'Cerco il negativo 7B di Ada.',[
+ menu(ben,state.end?'Tredici rintocchi. E la voce di nonno.':state.plate?'Il nonno ha firmato la lastra.':'Cerco la lastra abbinata al negativo 7B di Ada.',[
  ...(state.plan?[['Rileggi lo schema',blueprint]]:[]),['Chiedi un indizio',()=>talk(hint)],['Torna in piazza',exit],bye])
 }
 let lastStep=-1

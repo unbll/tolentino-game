@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v68, M0 e il nome sotto la firma
+
+Dossier 14 e aggiornamento di bibbia 01, inchiesta 02, ricostruzione 06, percorsi 07, patti 10 e mappa HTML. Fissato il viaggio del 2001 e distinto il ritiro del cappello dalla rinuncia. Corrette le battute in viale, piazza, torre, San Nicola e ponte. Aggiornati i riferimenti agli script in index.html. Nessuna nuova scena oltre la Rancia.
+
+Test logici con `node tests/continuita.cjs` su copia dei file. Tre finali in due ordini senza deviazioni, prerequisiti facoltativi, sequenza del 1994, controlli dei patti, dialoghi e sintassi. Chromium locale privo dell’eseguibile. Restano da verificare grafica, salvataggi, storia e test in partita. Prossimo sviluppo M1.
+
 ## 28 dicembre 2026 · Continuità fra chat
 
 Aggiunti AGENTS.md, STATO.md e questo registro. Aggiornato README.md con il punto di ingresso al gioco attivo e alla documentazione. Nessuna modifica al gioco v67. Verificati i riferimenti di partenza sul ramo main. Rimane aperta M0.

@@ -122,6 +122,7 @@ function tell(key,lines,after){
 }
 function askGino(){
  const rows=[
+ ['La sedia accanto è libera?',()=>chat([[gino,'È di mia moglie. Pure quando non c’è.'],[ben,'Le fanno anche le interviste, qui?'],[gino,'Vera m’ha chiesto «Adesso dalla panca se vede meglio?» Le ho detto «Sì, comme no. Me fai un buco nella fioriera, così vedo pure quando esce mi’ moglie?»'],[ben,'E come è venuta?'],[gino,'Corta.']])],
  ['Ci siamo già visti?',()=>chat([[gino,'No, ma ti ho visto arrivare.'],[ben,'Da qui si vede la stazione?'],[gino,'Da qui si vede quello che è andato a prendere il giornale in stazione.']])],
  ['Perché siete girati verso la strada?',()=>chat([[gino,'Prima c’era un tavolo.'],[ben,'E poi?'],[gino,'Ce semo persi due fidanzamenti e una retromarcia.']])]
  ]
@@ -180,7 +181,7 @@ function askMario(){
  let rows=[['Quanto viene un caffè?',()=>chat([[mario,'Dipende. Lo paghi o lo segno?'],[ben,'C’è differenza?'],[mario,'A fine anno, parecchia.']])]]
  if(!evidence.glass)rows.unshift(['Riconosce questa foto?',showPhoto])
  else {
- rows.unshift(['Le devo ancora qualcosa per mio nonno?',()=>chat([[mario,'Centottantasei caffè.'],[ben,'Non ho accettato l’eredità.'],[mario,'Allora centottantasette. Questo l’hai preso tu.']])])
+ rows.unshift(['Le devo ancora qualcosa per mio nonno?',()=>chat([[mario,'Centottantasei caffè in tutto. Diciassette solo la sera della diretta.'],[ben,'Non ho accettato l’eredità.'],[mario,'Allora sul conto tuo ce n’è uno. Cominci piano, come lui.']])])
  if(evidence.spot&&!evidence.witness)rows.unshift(['Sente anche lei questi due colpi?',()=>{clink();tell('witness',[
   [ben,'Sembrano due colpetti sul microfono.'],[mario,'Sul mio microfono? Per carità. Quello costava quanto una Panda.'],
   [mario,'Quella sera serviva Ivo. Il giorno dopo mi portò sei tazzine nuove. Non gli avevo chiesto niente.']
@@ -351,7 +352,7 @@ function deduce(){
  ['Il proprio riflesso',()=>chat([[ben,'Se voleva farsi un autoritratto, perché puntare di lato?']],deduce)],
  ['Chi si avvicinava al finestrino',()=>{
   remember('negative')
-  try{const k=chapterKey,s=JSON.parse(localStorage.getItem(k));for(const item of ['Confronto','Negativo 7B'])if(!s.bag.includes(item))s.bag.push(item);if(!s.done.includes(4))s.done.push(4);localStorage.setItem(k,JSON.stringify(s))}catch{}
+  try{const k=chapterKey,s=JSON.parse(localStorage.getItem(k));for(const item of ['Confronto',s.bag.includes('Negativo 7B')?'Negativo 7B':'Riferimento 7B'])if(!s.bag.includes(item))s.bag.push(item);if(!s.done.includes(4))s.done.push(4);localStorage.setItem(k,JSON.stringify(s))}catch{}
   reveal()
  }]])
 }

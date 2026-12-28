@@ -91,7 +91,7 @@ const Chiostro=cloister?(()=>{
   if(s.history&&!s.done)return speak('Ada aveva la campanella al bar. Cosa avrà visto Fra Mario in quella foto?')
   if(!s.done)return chat([[ben,'C’è nessuno?'],[ben,'…Nessuno.'],[ben,'Una risposta più chiara di quella dell’ufficio tecnico.']])
   if(!s.confession)return speak('Due firme di nonno. E sulla lastra della torre, due ombre. Devo mostrarla a Fra Mario.')
-  if(!s.echoRule)return tell('echoRule',[[ben,'Sento qualcuno fischiare, ma viene da sotto.'],[fr,'Tuo nonno si affacciava qui per chiamarti. Dal fondo il fischio tornava al contrario.'],[ben,'Mi diceva che se mi perdevo dovevo rispondergli con lo stesso richiamo.'],[fr,'E se stavolta si fosse perso lui?']])
+  if(!s.echoRule)return tell('echoRule',[[ben,'Sento qualcuno fischiare, ma viene da sotto.'],[fr,'Nel duemilauno tuo nonno si affacciava qui per chiamarti. Dal fondo il fischio tornava al contrario.'],[ben,'Mi diceva che se mi perdevo dovevo rispondergli con lo stesso richiamo.'],[fr,'E se stavolta si fosse perso lui?']])
   well()
  }
  function well(){
@@ -159,10 +159,10 @@ const Chiostro=cloister?(()=>{
   if(!s.met)return speak('Ada al Chinatown. Sul bordo si vede la mano di chi le sta porgendo qualcosa.')
   if(s.done)return say(fr,'Tieni tu la foto. Per anni l’ho vista solo dalla parte sbagliata.',5)
   if(!s.history&&!s.stamp)return say(fr,s.bell?'Aspetta. Quella che hai nello zaino… fammela vedere.':'Quella mano è mia. Ad Ada stavo passando una campanella.',6)
-  tell('done',[[ben,'Perché Ada voleva la campanella?'],[fr,'Guarda la vetrina del bar. Nel riflesso. Chi tiene la macchina fotografica?'],[ben,'Nonno. Quel cappello lo metteva persino in casa.'],[fr,'E quello seduto accanto ad Ada?'],[ben,'…Ha lo stesso cappello.'],[fr,'Il giorno dopo mi portarono due copie del registro. In una tuo nonno era partito.'],[ben,'E nell’altra?'],[fr,'Nell’altra mi firma ancora i prestiti. L’ultimo è di martedì.']])
+  tell('done',[[ben,'Perché Ada voleva la campanella?'],[fr,'Per riconoscere il cane di tuo nonno anche a occhi chiusi. Alla radio gli ascoltatori li vedi poco.'],[ben,'Al bar è lei che scatta. Sulla lastra della Rancia invece c’è nonno. Settembre del 2001.'],[fr,'Quella volta al pozzo hai fischiato finché ci avete fatto venire sete a tutti.'],[ben,'Avevo sei anni. Era il mio primo concerto.'],[fr,'Il giorno dopo la partenza di Vittorio mi portarono due copie del registro. In una aveva restituito la lastra.'],[ben,'E nell’altra?'],[fr,'Nell’altra mi firma ancora i prestiti. L’ultimo è di martedì.'],[ben,'Nonno è morto sei mesi fa.'],[fr,'Lo so. E ogni volta gli cade la stessa goccia d’inchiostro sulla D.']])
  }
  function talk(){
-  if(!s.met)return tell('met',[[ben,'Fra Mario? Ada mi ha detto di cercarla qui. In una cassetta di trent’anni fa.'],[fr,'E sei arrivato prima di quello che deve aggiustare il pozzo.'],[ben,'Sono Ben Detto.'],[fr,'Lo so. Tuo nonno mi mandava una foto ogni Natale. L’ultima avevi due denti.'],[ben,'Ci ho lavorato parecchio, da allora.']])
+  if(!s.met)return tell('met',[[ben,'Fra Mario? Ada mi ha detto di cercarla qui. Ho sentito la sua voce dopo il tredicesimo rintocco.'],[fr,'E sei arrivato prima di quello che deve aggiustare il pozzo.'],[ben,'Sono Ben Detto.'],[fr,'Lo so. Tuo nonno mi mandava una foto ogni Natale. Nella prima avevi due denti.'],[ben,'Ci ho lavorato parecchio, da allora.']])
   const rows=[]
   if(s.bell&&!s.history)rows.push(['Le mostro la campanella.',history])
   if(s.history&&!s.done)rows.push(['Ecco la foto del bar.',photoHere])
@@ -193,7 +193,7 @@ const Chiostro=cloister?(()=>{
    }],bye])
  }
  function notebook(){
-  move(x);speak(s.bridgeClue?'Nonno mi ha detto di guardare il fiume dal Ponte del Diavolo. Se mi vedo da solo devo tornare indietro.':s.echoRule?'Al pozzo il fischio torna al contrario. Nonno ci chiamava con due corti e uno lungo.':s.done&&s.confession?'L’unica cosa che Ada mi ha detto sul nastro era di andare al pozzo.':s.done?'Martedì qualcuno ha firmato col nome di nonno. Biblioteca, registro II.':s.history?'Fra Mario ha chiesto della foto al Chinatown.':s.bell?'La campanella ha una A incisa sotto il bordo.':s.whistle?'Nonno ci chiamava con due fischi corti e uno lungo.':s.met?'Fra Mario conosceva nonno. E la mia prima dentizione.':'Ada sul nastro «Cerca Fra Mario a San Nicola, al pozzo».')
+  move(x);speak(s.bridgeClue?'Una voce uguale a quella di nonno mi ha detto di guardare il fiume dal Ponte del Diavolo. Se mi vedo da solo devo tornare indietro.':s.echoRule?'Al pozzo il fischio torna al contrario. Nonno ci chiamava con due corti e uno lungo.':s.done&&s.confession?'L’unica cosa che Ada mi ha detto sul nastro era di andare al pozzo.':s.done?'Martedì qualcuno ha firmato col nome di nonno. Biblioteca, registro II.':s.history?'Fra Mario ha chiesto della foto al Chinatown.':s.bell?'La campanella ha una A incisa sotto il bordo.':s.whistle?'Nonno ci chiamava con due fischi corti e uno lungo.':s.met?'Fra Mario conosceva nonno. E la mia prima dentizione.':'Ada sul nastro «Cerca Fra Mario a San Nicola, al pozzo».')
  }
  function targets(){return [
  obj('Fra Mario',[1085,568,60,98],934,()=>[['speak','Parla',talk],look(()=>speak('Gli occhiali sono al collo. Mi ha già inquadrato benissimo.')), ...(s.met?[['picture','Mostra foto',photoHere]]:[])]),

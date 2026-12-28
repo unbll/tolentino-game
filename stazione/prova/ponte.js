@@ -358,14 +358,14 @@ const Ponte=bridge?(()=>{
    ['Lo porta ancora l’uomo al bar.',()=>line('Quello non si è tolto il cappello. Neanche per salutare.')]])
  }
  function signReceipt(){
-  menu(maria,'Firma qui per il ritiro.',[['Ben Detto, nipote del depositante.',()=>{mark('signed');cue(337);sequence([[ben,'Ma pesa.'],[maria,'E certo. Tuo nonno ci teneva dentro tutti i pensieri.'],[ben,'La fodera scricchiola.']],lining)}],['Aspetti un attimo.',()=>line('La penna scrive anche sul foglio sotto. Carta carbone.')]])
+  menu(maria,'Firma qui per il ritiro del cappello. Solo il cappello, eh.',[['Ben Detto, nipote del depositante.',()=>{mark('signed');cue(337);sequence([[ben,'Ma pesa.'],[maria,'E certo. Tuo nonno ci teneva dentro tutti i pensieri.'],[ben,'La fodera scricchiola.']],lining)}],['Aspetti un attimo.',()=>line('La penna scrive anche sul foglio sotto. Carta carbone.')]])
  }
  function lining(){
   menu(ben,'Dentro il cappello…',[['Tiro i due punti rossi.',()=>{mark('contract');readCopy()}],['Scuoto il cappello.',()=>line('Una lira. Adesso posso comprarmi il 1978.')],['Lo rimetto giù.',()=>line('La carta è cucita dentro.')]])
  }
  function readCopy(){
   move(x)
-  sequence([[ben,'«Seconda copia. Il sottoscritto si obbliga a non fare ritorno a Tolentino…»'],[ben,'«In cambio, il nome di mio nipote verrà cancellato dal registro.»'],[ben,'Qui manca un pezzo. È rimasto solo il bordo del timbro.'],[ben,'«Allegato B. Castello della Rancia». Lo stesso posto della lastra della torre.'],[ben,'Un momento. Sotto la firma di nonno è comparsa la mia.']])
+  sequence([[ben,'«Settembre 2001. Appendice al fascicolo del 1994. Seconda copia.»'],[ben,'«Il sottoscritto si obbliga a non fare ritorno a Tolentino…»'],[ben,'«In cambio, il nome di mio nipote verrà cancellato dal registro.»'],[ben,'Qui manca un pezzo. È rimasto solo il bordo del timbro.'],[ben,'«Allegato B. Castello della Rancia». Lo stesso posto della lastra della torre.'],[ben,'Un momento. Sotto la firma di nonno è comparsa la mia.'],[maria,'Leggi la riga, cocco.'],[ben,'«Ricevuta per un cappello». Mai stato così contento di leggere le scritte piccole.']])
  }
  function extraNote(){
   line(room===5?'Una gita al lago. Posso tornare in città dalla mappa.':room===6?'Qui devo cercare l’allegato B.':s.contract?'L’allegato B è alla Rancia.':s.signed?'La fodera del cappello scricchiola.':s.receipt?'Chi dei due si toglieva il cappello? Ho la foto nella borsa.':s.rubbed?'Maria conosce il numero del deposito.':s.slip?'La carta conserva il segno della scrittura.': 'Devo mostrare a Maria il cartellino trovato sulla ghiaia.')

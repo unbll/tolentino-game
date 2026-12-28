@@ -5,7 +5,7 @@ let parkingComplaints=0
 function blockedStreet(){
  const lines=[
   'Scusate, dovrei passare a piedi. Dove si mette il disco orario?',
-  '«Torno subito». Pure nonno diceva così. È rimasto all’estero quarant’anni.',
+  '«Torno subito». Pure nonno diceva così. Avevo sei anni. Sto ancora aspettando il «subito».',
   'Piazza della Libertà. La mia finisce qui, all’altezza del paraurti.',
   'Ci passerei di profilo. Peccato che sia già di profilo.'
  ]

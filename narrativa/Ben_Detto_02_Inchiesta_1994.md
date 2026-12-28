@@ -60,11 +60,11 @@ Gli orari sono per gli autori. Il giocatore deve ordinare eventi osservabili. Gl
 | **22:11** | Vittorio abbassa la diretta. Ada e la copia del suo studio passano di sotto. La regia e il registratore di servizio restano. | Nelle case si sente silenzio. La bobina in regia continua. |
 | **22:12** | Un guaito. Tre colpi da sotto. Vittorio risponde. Ada inspira. Lui stacca il ritorno. | Sei colpi su due canali diversi. Il secondo gruppo ha il ronzio del microfono di regia. |
 | 22:13 | I due uomini entrano in regia. Vittorio nasconde la cassetta nella custodia del tester. | La custodia arriva fino alla soffitta di Montréal. |
-| 22:14 | Lidia, isolata nel retro, manda la radiocronaca di riserva. Crede che Ada si stia nascondendo. | Sul nastro domestico ricomincia una partita già finita. |
+| 22:14 | Lidia, isolata nel retro, manda la radiocronaca di riserva. Crede che Ada si stia nascondendo. | Sul nastro domestico ricomincia una partita già finita. Lo stesso starnuto tradisce la replica. |
 | 22:15 | Un uomo scende a controllare l’auto. L’altro rovista fra le bobine. | Elio vede un solo uomo al portone. Vittorio ne descrive due. Entrambi dicono il vero. |
-| 22:16 | Due fischi brevi dal cortile. Elio è pronto. Dora raggiunge l’auto col soprabito di Ada. | Nella registrazione del bar i fischi precedono la frenata. |
-| **22:17** | Lidia trasmette il messaggio. «Babbo, io parto. Non mi venire a cercare.» L’auto si muove. | La città sente Ada. Nessun testimone vede il volto della passeggera. |
-| 22:18 | Sentendo l’annuncio, l’uomo al volante chiama il complice. I due lasciano la radio con la bobina errata. | Il materiale rubato è il secondo tempo della partita. |
+| 22:16 | Due fischi brevi dal cortile. Elio è pronto. Dora raggiunge l’auto col soprabito di Ada. | Il microfono aperto del banco di riserva cattura i fischi prima della frenata. Nello li registra a casa. |
+| **22:17** | Lidia trasmette il messaggio. «Babbo, io parto. Non mi venire a cercare.» L’auto si muove. | Nello registra il saluto montato, col rumore della tazzina interrotto. Nessuno vede il volto della passeggera. |
+| 22:18 | Sentendo l’annuncio, l’uomo al volante chiama il complice. I due lasciano la radio con la bobina errata. | Il materiale rubato dagli uomini della società è il secondo tempo della partita. |
 | 22:19 | Vittorio arresta la bobina di servizio. Rino strappa la pagina delle telefonate. | La pressione della penna lascia il numero sul foglio successivo. |
 | 22:20 | Lidia torna e chiede a Vittorio dove sia Ada. Lui risponde «L’hai appena sentita». | Lidia capisce che suo padre sta mentendo. Crede che lui abbia organizzato la fuga. |
 | 22:21 | Elio, lasciata Dora al sicuro nel cortile vicino, torna a piedi per la sua borsa. Un anziano lo vede correre verso San Nicola con il cappotto sul braccio. | Il colore della stoffa alimenta il secondo falso avvistamento. |
@@ -82,7 +82,7 @@ Il saluto è un montaggio ricavato da due registrazioni della stessa Ada. Il pri
 >
 > **IN ONDA** — Babbo, io parto. Non mi venire a cercare.
 
-Il primo giorno alla stazione si può sentire l’intero spot su un vecchio televisore nella mostra della radio. Nella pausa dopo «cercare» sferraglia una tazzina. Nel saluto si sente la stessa tazzina, troncata a metà. Il giocatore ha già incontrato la soluzione prima di conoscere il problema.
+Al Chinatown il televisore permette di ascoltare lo spot originale dal catalogo della radio. Le 22.17 indicano la fascia dell’archivio. Nello ha registrato ciò che è andato davvero in onda. Nella pausa dopo «cercare» sferraglia una tazzina. Nel saluto si sente la stessa tazzina, troncata a metà. Il giocatore ha già incontrato la soluzione prima di conoscere il problema.
 
 **Perché Lidia ammette il montaggio.** Ben le fa sentire lo spot delle autolinee e lo ferma appena prima della tazzina. Lei gli corregge istintivamente il punto di taglio dopo «cercare». Poi gli restituisce la bobina.
 
@@ -107,7 +107,9 @@ Lidia è il falso alleato e lo specchio morale di Ben. Ha utilizzato un falso pe
 | Cassetta di famiglia | Vittorio copia sul lato B il colloquio col compratore e la chiamata delle 22:08. Nel 2026 Ben recupera i pezzi rovinati grazie alla testina di Maria e al lettore della radio. | Dimostra il patto. Non conserva il dissenso di Ada. |
 | Cassetta del tifoso | Un cliente del Chinatown registrava la partita per contestare il telecronista. Ha lasciato andare il registratore per tutta la serata. | Conserva ciò che il pubblico sentì, compreso il falso addio. |
 | Bobina di servizio | Deposito di San Nicola. Una traccia registra la regia, l’altra il ritorno dallo studio. Il microfono telefonico è su un circuito separato. | Conserva il dissenso e i tre colpi di risposta. Non contiene la voce al telefono di Ferretti. |
-| Archivio di Lidia | Provini e spot integrali. Il filmato alla stazione riutilizza lo stesso audio dello spot. | Identifica il montaggio. Il movente richiede la testimonianza di Dora. |
+| Archivio di Lidia | Provini e spot integrali. Il filmato al Chinatown riutilizza lo stesso audio dello spot. | Identifica il montaggio. Il movente richiede la testimonianza di Dora. |
+
+**Due ascolti distinti.** A Tolentino nel 2001 il bambino risponde dal vivo ad Ada attraverso la radio. In Canada riascolta il frammento conservato dal nonno. Vedi [continuità 14](Ben_Detto_14_Continuita.md).
 
 **Raccordo con la soffitta.** Il guaito e la voce sentiti dal piccolo Ben provengono da una copia che Vittorio fece dei soli secondi delle 22:12 prima di depositare la bobina. Li usò anni dopo per il gioco dei tre colpi. Sull’originale si sente anche il padre che estrae il cavo. Sul frammento di famiglia quel gesto è stato tagliato. Il primo montaggio interessato che Ben ascolta è quello di suo nonno.
 

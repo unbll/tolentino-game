@@ -61,13 +61,15 @@ Ada vuole far ascoltare un colloquio in cui Ferretti spiega al compratore come l
 
 **Il testo proposto per l’accordo.** «La terrò al sicuro, fuori dalla portata di chi la cerca, finché Vittorio Detto o chi custodirà la sua testimonianza non renderà pubblico, per intero, ciò che è accaduto in questo studio.» La deposizione comprende l’inchiesta, l’accordo di Vittorio e il dissenso di Ada.
 
-**Perché nessuno risolve la vicenda subito.** La società fa circolare la versione della fuga volontaria. La radio chiude. Vittorio ha la cassetta del colloquio e della telefonata, ma consegna la bobina di servizio al convento per sottrarla alla perquisizione. La vergogna gli impedisce di tornare a chiederla. Per anni cerca una via che gli consenta di far tornare Ada senza ammettere pubblicamente di averla tradita. Non la trova.
+**Perché nessuno risolve la vicenda subito.** La società fa circolare la versione della fuga volontaria. La radio chiude. Vittorio ha la cassetta del colloquio e della telefonata, ma consegna la bobina di servizio al convento per sottrarla alla perquisizione. Nel 2001 torna in Italia ma si vergogna di richiederla. Dopo la firma può solo cercare aiuto a distanza. Per anni cerca una via che gli consenta di far tornare Ada senza ammettere pubblicamente di averla tradita. Non la trova.
 
 ### 1995–2025 · Montréal
 
-Vittorio raggiunge in Canada la figlia maggiore, già emigrata. Ben nasce a Montréal nel 1995. Da piccolo torna una volta a Tolentino con la madre. Sente tre colpetti nel ricevitore di una vecchia radio e risponde per gioco. È la mano della madre a portarlo via dalla piazza. Non inserire Ada fisicamente nel ricordo.
+Vittorio raggiunge in Canada la figlia maggiore, già emigrata. Ben nasce a Montréal nel 1995. Nel settembre 2001 Ben, sei anni, visita Tolentino con la madre e Vittorio. A San Nicola impara il fischio di famiglia. In piazza risponde per gioco ai tre colpi dal ricevitore. La madre lo porta via. Ada resta sotto. Sulla copia dei prestiti compare il nome del bambino fra i possibili sostituti. Vittorio firma alla Rancia l’appendice B e, in cambio della cancellazione di quella riga, rinuncia a tornare. La copia destinata al nipote resta da Maria. È il suo ultimo viaggio.
 
-Il nonno insegna a Ben a distinguere fruscii, echi e voci. Gli racconta ogni volta la leggenda con una piccola omissione e aspetta la domanda sul cane. Gli lascia una delega registrata e le sue carte. Ben diventerà custode soltanto quando, ascoltata la confessione, sceglierà di proseguire l’inchiesta. Il nonno gli ha lasciato una responsabilità che avrebbe dovuto assumersi lui.
+La voce del pozzo è l’eco di Vittorio custodita dal registro di sotto. La stessa goccia sulla D e la stessa frase ripetuta parola per parola ne tradiscono la provenienza. Il Notaio può riprodurre le tracce. Il contatto vivo con Ada si prova quando lei risponde a una domanda nuova. Vedi [cronologia e catena delle prove](Ben_Detto_14_Continuita.md).
+
+Il nonno insegna a Ben a distinguere fruscii, echi e voci. Gli racconta ogni volta la leggenda con una piccola omissione e aspetta la domanda sul cane. Gli lascia una delega registrata e le sue carte. Ben diventerà custode soltanto quando, ascoltata la richiesta di Vittorio, sceglierà di proseguire l’inchiesta. Il nonno gli ha lasciato una responsabilità che avrebbe dovuto assumersi lui.
 
 Ada, intanto, lavora. Nella città di sotto raccoglie le testimonianze di chi è stato cancellato. Ogni volta che qualcuno sopra pronuncia uno dei loro nomi al microfono, Ada sente per un istante l’esterno. Dopo il contatto col bambino comincia ad aprire ogni trasmissione con tre colpetti. Nel suo studio il tempo trascorre, il corpo non invecchia. Ha vissuto trentadue anni di lavoro e solitudine. Il suo aspetto è rimasto quello di una ragazza.
 
@@ -77,9 +79,9 @@ Sei mesi dopo la morte di Vittorio, la vendita della casa porta Ben in soffitta.
 
 **Lunedì notte.** Promessamesi firma. La prima richiesta è personale. Vuole che nessuna famiglia aspetti più il ritorno di qualcuno in quella vecchia sede. Per anni la madre di Ben ha telefonato lì nell’anniversario della scomparsa. Nell’archivio c’è il suo recapito canadese.
 
-**Martedì.** La madre riconosce Ada in fotografia. Ben decide di conservare la registrazione e registra una risposta al nonno. «Ci vado io.» Accetta così la custodia. Quella notte, alla riapertura della sala, Ferretti applica la promessa a tutte le famiglie nell’elenco. La mattina seguente la madre non ricorda Ada. Maria e Fra Mario, estranei a quell’elenco, la ricordano ancora. La prima scena della merceria può diventare una seconda dimostrazione dello stesso meccanismo.
+**Martedì.** La madre riconosce Ada in fotografia. Ben decide di conservare la registrazione e registra una risposta al nonno. «Ci vado io.» Accetta così la custodia. Quella notte, alla riapertura della sala, Ferretti applica la promessa a tutte le famiglie nell’elenco. La mattina seguente la madre non ricorda Ada. Elsa, Maria, Fra Mario e i baristi, estranei a quell’elenco, la ricordano ancora. La prima scena della merceria può diventare una seconda dimostrazione dello stesso meccanismo.
 
-**Da mercoledì a sabato.** Ben arriva in treno. Le prove si ricompongono. La città guadagna servizi e perde testimoni. Ferretti lascia che Ben raggiunga Ada perché solo ora può offrirgli una famiglia riunita in cambio dell’archivio. Se Ben rifiuta, Ferretti rischia la diretta. È un rischio calcolato sulla vigliaccheria di Vittorio.
+**Da giovedì a sabato.** Ben arriva in treno. Le prove si ricompongono. La città guadagna servizi e perde testimoni. Ferretti lascia che Ben raggiunga Ada perché solo ora può offrirgli una famiglia riunita in cambio dell’archivio. Se Ben rifiuta, Ferretti rischia la diretta. È un rischio calcolato sulla vigliaccheria di Vittorio.
 
 **Domenica sera.** L’esito delle elezioni resta separato dal patto. Alla mezzanotte della nostra domenica immaginaria si chiude la ratifica soprannaturale. Il tempo avanza con gli eventi narrativi, mai mentre si risolve un enigma.
 
@@ -91,10 +93,10 @@ Sei mesi dopo la morte di Vittorio, la vendita della casa porta Ben in soffitta.
 | Un patto individuale precedente impedisce di chiudere per sempre il relativo caso dentro il patto collettivo. | Alla Rancia il fascicolo del 1994 resta aperto con la casella del custode vuota. |
 | Il custode decide della deposizione. Non dispone della vita di Ada. Ben è protetto solo per ciò che ha accettato di custodire. | Ben dimentica un dettaglio di casa che non ha inciso. Il giocatore lo recupera dal nastro. |
 | Una registrazione analogica anteriore alla cancellazione conserva la traccia. Riprodurla in privato offre un indizio. Per sciogliere il primo patto serve la testimonianza pubblica integrale. | La bobina di Fra Mario mostra chi ha spento il microfono, ma manca la telefonata sulla cassetta canadese. |
-| Il riflesso permette il contatto, senza liberare nessuno. Il canale si apre quando qualcuno risponde al richiamo dall’altro lato. | Il cane nel riflesso si volta quando Ben ripete i tre colpi. La risposta di Ada arriva in cuffia. |
-| Ferretti deve onorare ogni promessa pubblica entro la ratifica. Gli effetti provvisori cessano se anche un solo cittadino informato esprime dissenso. | Il Comune pubblicizza il risultato ma taglia la fine del discorso. La registrazione originale conserva la clausola. |
+| Il riflesso permette il contatto, senza liberare nessuno. Il canale si apre quando qualcuno risponde al richiamo dall’altro lato. | Il cane segue il riflesso al fischio. Al ritorno Ben riproduce i tre colpi di risposta. La risposta di Ada arriva in cuffia. |
+| Ferretti deve onorare ogni promessa pubblica entro la ratifica. Gli effetti provvisori cessano se anche un solo convocato informato esprime dissenso. | Il Comune pubblicizza il risultato ma taglia la fine del discorso. La registrazione originale conserva la clausola. |
 
-**Perché conta Ben.** Non ha un voto speciale. Alla scadenza, se anche una sola condizione manca, le cancellazioni del secondo patto decadono. La ratifica richiede sia l’unanimità cittadina sia la chiusura dei contratti precedenti. Ferretti deve ottenere la rinuncia del custode o affrontare ciò che succede quando la deposizione diventa pubblica. Nessuna regola dipende dal sangue o dal passaporto.
+**Perché conta Ben.** Non ha un voto speciale. Alla scadenza, se anche una sola condizione manca, le cancellazioni del secondo patto decadono. La ratifica richiede sia l’assenza di dissenso informato fra i convocati fissati lunedì sia la chiusura dei contratti precedenti. Ferretti deve ottenere la rinuncia del custode o affrontare ciò che succede quando la deposizione diventa pubblica. Nessuna regola dipende dal sangue o dal passaporto.
 
 **Nota di regia · Ponte del Diavolo · Capitolo V**
 
@@ -106,7 +108,7 @@ Se adottiamo il mondo parallelo specchiato nel Chienti, sul ponte Ben cammina da
 |---|---|---|
 | Soffitta | Ricostruire il ritmo del carillon. Ascoltare tre colpi oltre la voce di Vittorio. | Un’abitudine del nonno → un tentativo di risposta. |
 | I · Stazione e centro | Riconoscere la targa della radio dal riflesso in vetrina. | Ada posava per la foto → stava fotografando chi la seguiva. |
-| II · Viale e Maria | Ordinare le testimonianze con l’orario della partita e il conto del Chinatown. Maria riconosce la chiave e recupera la testina. | Tre versioni incompatibili → tre momenti della stessa sera. |
+| II · Viale e Maria | Dopo torre, pozzo, ponte, Maria e sala della fotografia, ordinare le testimonianze con l’orario della partita e il conto del Chinatown. Dopo la prima visita alla Rancia, Maria riconosce la chiave e recupera la testina. | Tre versioni incompatibili → tre momenti della stessa sera. |
 | III · Comune e torre | Incrociare il protocollo con una ricevuta del convento. Confrontare due registrazioni del sindaco. | La radio chiuse per debiti → qualcuno fece sparire il nastro di servizio dall’inventario. |
 | IV · San Nicola | Riparare il lettore. Isolare la voce di Ada dopo l’interruzione della diretta. | Vittorio fu minacciato → ebbe anche il tempo di risponderle. |
 | V · Ponte e Rancia | Allineare il riflesso dell’edicola usando la vecchia foto. Ripetere i colpi. Leggere i due accordi insieme ad Ada. | Ada aspetta di essere salvata → ha preparato lei l’inchiesta da mandare in onda. |
@@ -125,7 +127,7 @@ Se adottiamo il mondo parallelo specchiato nel Chienti, sul ponte Ben cammina da
 
 **Tre esiti da provare in scrittura**
 
-- **La diretta integrale.** Ada torna. La madre recupera sua sorella. Il nonno resta morto. Mariuccio è ancora creditore di diciassette caffè.
+- **La diretta integrale.** Ada torna. La madre recupera sua sorella. Il nonno resta morto. Mariuccio richiama per i diciassette caffè della diretta, in base a X2.
 - **Il montaggio pulito.** Ben taglia la voce di Vittorio. Ada si accorge del taglio e ferma la trasmissione. Ben rifiuta comunque di rinunciare alle prove. La città si salva dalla ratifica, Ada resta sotto. Ultima scena, Ben prende servizio al microfono ogni sera.
 - **La famiglia perfetta.** Ben cede il nastro, accetta la cucina ricostruita e lascia che la città ratifichi il patto. A tavola Vittorio racconta la leggenda. Ben interrompe il racconto appena il formaggio rotola. Non ricorda più la domanda.
 
@@ -165,7 +167,7 @@ Se adottiamo il mondo parallelo specchiato nel Chienti, sul ponte Ben cammina da
 
 ## 8 · Decisioni per la prossima revisione
 
-- Confermare la colpa di Vittorio. La seconda interruzione, quando sente Ada e stacca il cavo, è la più difficile da perdonare.
+- In prova verificare che si capisca la colpa di Vittorio. La seconda interruzione, quando sente Ada e stacca il cavo, è la più difficile da perdonare.
 - Verificare che il giocatore possa dedurre l’obbligo della diretta integrale prima di leggere il contratto. Seminare nella prima metà una liberazione minore ottenuta con una rettifica pubblica.
 - Stabilire il prezzo materiale delle promesse revocate. Eviterei di togliere di nuovo la casa a chi l’ha riavuta. Le case possono restare e tornano i conti, le responsabilità e il lavoro necessario per finirle.
 - Verificare con fonti locali gli scorci del ponte, la visuale dell’edicola e il lessico prima di bloccare enigmi e dialoghi. La radio, la società, le elezioni e i contratti sono finzione.
