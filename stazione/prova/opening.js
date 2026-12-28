@@ -3,7 +3,7 @@
  if(freeMap||trial)return
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
- const home='./?v=74'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
+ const home='./?v=75'+carry, prefs='ben.options69', progress=landing+'.opening', archive=landing+'.previous', checkpoint=landing+'.last'
  const options=read(prefs)||{}
  function settings(){
   soundOn=options.sound!==false;soundIcon()
@@ -152,7 +152,7 @@
    return b
   })
   buttons[0].className='sel';if(saved()||resume)el('div','lastSave',resume?'Prologo   ·   '+lines[Math.min(resume.step,lines.length-1)][1]:describe(read(checkpoint)))
-  el('div','brand','TOLENTINO   /   2026     ·     V.74')
+  el('div','brand','TOLENTINO   /   2026     ·     V.75')
  }
  function panel(title,body,items){
   show('panelOpen');const p=el('div','panel','')
@@ -248,7 +248,7 @@
   if(n>=lines.length)return travel()
   show('story');step=n;
   root.dataset.beat=n
-  hold=({0:.85,1:1,2:2.84,3:1.55,4:1.06,5:1.08,6:1.68,8:.84,9:1.3,11:.9,12:1.8,13:2.61,15:1.43,16:2.45,17:1.82,19:3.26,20:1.67,21:3.18})[n]||.48
+  hold=({0:.85,1:1,2:2.84,3:1.55,4:1.06,5:1.08,6:2.1,8:.84,9:1.3,11:.9,12:1.8,13:2.61,15:1.43,16:2.45,17:1.82,19:3.26,20:1.67,21:3.18})[n]||.48
   sequence='';taps=0
   if(!replay)put(progress,{step})
   const [,where,who,text,next]=lines[n]

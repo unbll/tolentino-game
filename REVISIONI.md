@@ -2,6 +2,12 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v75, Ben originale nel prologo
+
+Andrea ha confermato il disegno a otto pose di ben71.webp. In prologo.js la camminata e le pose di attesa tornano a passi.webp e gesti.webp. Matita, foto e registratore usano la tavola v71 con rotazioni locali di gomito, polso e testa. Ben ascolta il nastro in primo piano nel vagone. Restano gli ambienti della v74 e il sindaco senza panchina. Aggiornati opening.js, index.html e le istruzioni per le revisioni successive. Nessuna modifica ai dati salvati.
+
+Chromium locale · tests/apertura.cjs superato nel corso della revisione con salto, arrivo, ripristino e isolamento delle partite. Dopo la rifinitura del contorno della testa, controllo visivo della consegna e del viaggio e tests/prologo74.cjs superato sulle 22 scene. Il test esclude i tre fogli di Ben della v74. Da valutare il ritmo percepito e la fluidità su telefono fisico.
+
 ## 28 dicembre 2026 · v74, nuova animazione del prologo
 
 Rifatti i quattro ambienti e il cast del prologo. Il sindaco ha un foglio indipendente dalla panchina di Gino. Nuove pose per la camminata, la matita, la foto, la reazione della madre, il Notaio e Ben seduto in viaggio. La penna traccia la firma, il carillon risponde ai tasti e la cassetta gira. La consegna della foto usa una sequenza comune ai due personaggi.

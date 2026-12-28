@@ -1,18 +1,16 @@
-// Prologo v74. Coordinate di scena 640×360. Fotogrammi con ancoraggi
+// Prologo v75. Coordinate di scena 640×360. Fotogrammi con ancoraggi
 // anatomici indipendenti dai bordi delle celle trasparenti.
 function montaPrologo({c,box,img,label,shade,ink}){
  const sets=img('scene74.webp'),wood=img('registro74.webp')
+ const actions=img('ben71.webp')
  const frames={
-  passaggio74:[[112,14,301,309],[615,13,310,310],[1118,14,319,309],[93,353,321,311],[606,354,320,310],[1118,354,320,310],[96,696,319,310],[607,696,320,310],[1119,696,317,310]],
-  ben74:[[76,14,120,298],[328,14,142,296],[563,17,175,292],[826,19,153,291],[1090,21,128,290],[1327,19,181,293],[69,355,121,299],[321,363,130,291],[579,369,126,285],[833,358,126,296],[1082,353,169,301],[1320,413,194,241],[43,758,183,242],[298,745,169,256],[559,709,153,292],[827,699,122,303],[1080,688,118,314],[1325,684,188,318]],
-  viaggio74:[[39,14,211,295],[334,14,142,295],[625,15,132,295],[911,16,141,294],[1228,15,212,294],[38,354,213,302],[356,355,150,297],[659,356,118,297],[943,355,143,298],[1229,354,211,301],[59,697,196,313],[364,697,190,313],[662,696,191,314],[963,697,192,313],[1266,693,194,317]],
   sindaco74:[[32,15,313,301],[416,15,314,301],[801,15,313,301],[1185,15,313,301],[31,360,310,289],[416,352,316,297],[794,365,323,291],[1178,377,331,279],[25,712,334,280],[409,708,337,284],[800,703,331,289],[1178,688,336,299]],
   cast74:[[78,59,121,359],[263,60,219,358],[524,61,215,357],[846,64,144,354],[1094,58,137,360],[1337,65,159,353],[38,474,164,482],[282,502,214,454],[498,474,225,482],[750,474,234,483],[1053,475,215,481],[1325,472,163,484]],
   oggetti74:[[40,18,687,450],[975,22,428,451],[104,539,558,468],[836,539,629,461]],
   mani74:[[52,13,676,485],[826,50,675,449],[98,548,630,459],[804,520,697,487]],
  }
  const sheets=Object.fromEntries(Object.keys(frames).map(k=>[k,img(k+'.webp')]))
- const ready=Promise.all([sets,wood,...Object.values(sheets)].map(i=>i.decode())).then(()=>{
+ const ready=Promise.all([sets,wood,actions,gesti,passi,...Object.values(sheets)].map(i=>i.decode())).then(()=>{
   // Light only the silhouette. No dark halo on the room or windows.
   const layer=document.createElement('canvas'),p=layer.getContext('2d')
   layer.width=1536;layer.height=1024
@@ -53,20 +51,93 @@ function montaPrologo({c,box,img,label,shade,ink}){
  function hand(i,x,y,s,r=0){
   local(x,y,r,()=>paint('mani74',i,0,0,s,0,[300,263,18,0][i]))
  }
- const benFeet=[55,56,52,65,58,77,59,64,60,54,55,61,62,64,65,52,53,56]
  const castFeet=[54,136,135,67,61,79,97,128,144,139,92,98]
  function pose(key,i,x,y,s,foot){
   const h=frames[key][i][3]
   shade(x,y,29)
   paint(key,i,x,y,s,foot,h)
  }
- function ben(i,x=226,y=290){pose('ben74',i,x,y,.68,benFeet[i])}
+ // Unica tavola di Ben per le azioni. Ancoraggi in pixel originali della v71.
+ const feet=[[194,478],[174,478],[128,474],[126,476],[138,486],[124,486],[170,486],[144,486]]
+ function townBen(i,x=226,y=290,walking=false){
+  const [l,t,r,b,p,k]=(walking?steps:still)[i],f=k*2.15*640/1672
+  shade(x,y,28)
+  c.drawImage(walking?passi:gesti,l,t,r-l,b-t,x+(l-p)*f,y-(b-t)*f,(r-l)*f,(b-t)*f)
+ }
+ function pivot(x,y,angle,fn){
+  local(x,y,angle,()=>{c.translate(-x,-y);fn()})
+ }
+ function cel(i,angle=0,forearm=0,listen=false){
+  const sx=i%4*384,sy=i>3?512:0
+  const part=(x,y,w,h)=>c.drawImage(actions,sx+x,sy+y,w,h,x,y,w,h)
+  const split=(x,y,w,h,px,py,a)=>{
+   part(0,0,384,y);part(0,y,x,h);part(0,y+h,384,512-y-h)
+   pivot(px,py,a,()=>part(x-2,y,w+2,h))
+  }
+  if(i===1)split(202,92,182,132,205,202,angle)
+  else if(i===2)split(233,152,151,82,236,207,angle)
+  else if(i===3){
+   part(0,0,384,204);part(0,204,234,308)
+   pivot(234,219,angle,()=>{
+    part(231,205,58,39)
+    pivot(286,233,forearm,()=>part(285,216,54,102))
+   })
+  }else if(i===4)split(277,222,107,149,280,265,angle)
+  else if(i===5)split(206,139,178,116,209,211,angle)
+  else if(i===7)split(222,85,162,100,225,164,angle)
+  else if(i===6){
+   // La testa ruota sul collo, mani e busto restano ancorati.
+   const contour=()=>{
+    c.moveTo(100,0);c.lineTo(260,0);c.lineTo(260,107);c.lineTo(207,112)
+    c.lineTo(205,136);c.lineTo(184,137);c.lineTo(157,111);c.lineTo(100,107);c.closePath()
+   }
+   c.save();c.beginPath();c.rect(0,0,384,512);contour();c.clip('evenodd')
+   part(0,0,384,512);c.restore()
+   pivot(168,111,angle,()=>{
+    c.save();c.beginPath();contour();c.clip();part(100,0,160,139)
+    if(!quiet){
+     const dt=(clock+1.12)%3.68
+     const shut=Math.sin(Math.PI*clamp(dt/.155))
+     if(shut>0){
+      c.fillStyle='#edaf7d';c.beginPath();c.ellipse(202,77+6*shut,6.1,8.2*shut,.28,0,Math.PI*2);c.fill()
+      stroke([[196,78+6*shut],[201,80+7*shut],[208,80+5*shut]],'#6b3627',1.8)
+     }
+    }
+    c.restore()
+   })
+   if(listen){
+    local(218,110,.31,()=>recorder(0,0,.137,true))
+    // Le dita rimangono davanti al registratore.
+    c.save();c.beginPath()
+    for(const [x,y] of [[169,192],[200,160],[219,157],[233,163],[226,186],[245,188],[250,161],[264,162],[266,184],[242,208],[201,206]])c.lineTo(x,y)
+    c.closePath();c.clip();part(160,150,115,66);c.restore()
+   }
+  }else part(0,0,384,512)
+ }
+ function action(i,x=226,y=290,lean=0,arm=0,wrist=0){
+  shade(x,y,29)
+  local(x,y,lean,()=>{
+   c.scale(.45,.45);c.translate(-feet[i][0],-feet[i][1]);cel(i,arm,wrist)
+  })
+ }
+ function readPhoto(u){
+  const lift=ramp(u,.05,.52)
+  action(6,226,290,.017*(1-lift),.095*(1-lift)-.10*ramp(u,.76,1.35)+breath())
+ }
+ const breath=()=>quiet?0:.012*Math.sin(clock*2.8)
+ function pencil(u){
+  if(u<.28)return action(0,226,290,.027*Math.sin(u*11))
+  if(u<.84)return action(1,226,290,0,.38*(1-ramp(u,.28,.66))+breath())
+  if(u<1.17)return action(2,226,290,-.048*(1-ramp(u,.84,1.15)),-.36+.63*ramp(u,.84,1.17))
+  const lower=ramp(u,1.17,1.64),twist=ramp(u,1.64,2.1)
+  action(3,226,290,0,-.96+.9*lower+.07*twist,.72*(1-lower)-.15*twist)
+ }
  function mum(i,x=352){pose('cast74',i,x,290,.518,castFeet[i])}
  function walk(x0,x1,u,d){
-  if(u>=d)return ben(0,x1)
+  if(u>=d)return townBen(5,x1)
   const a=clamp(u/d),q=a<.15?a*a/.255:a>.85?1-(1-a)**2/.255:(a-.075)/.85
-  const dx=(x1-x0)*q,j=Math.floor(dx/18)%8,i=[0,1,2,3,5,6,7,8][j]
-  pose('viaggio74',i,x0+dx,290-2*Math.sin(dx/72*Math.PI)**2,.68,[104,61,56,55,104,104,59,58,60][i])
+  const dx=(x1-x0)*q,j=Math.floor(dx/20)%8
+  townBen(j,x0+dx,290,true)
  }
  function lightDesk(){
   prop(0,100,140,.44)
@@ -176,10 +247,13 @@ function montaPrologo({c,box,img,label,shade,ink}){
   }
  }
  function exchange(u,surprise){
-  // One shared frame at contact: the card never changes hands off camera.
-  const i=phase(u,[.22,1],[.39,2],[.5,3],[.61,4],[.8,5],[.98,6],[1.35,7],[1.87,6],[2.24,surprise?8:7])
-  shade(226,290,27);shade(360,290,23)
-  paint('passaggio74',i,226,290,.66,[55,58,62,68,67,67,66,66,66][i],frames.passaggio74[i][3])
+  // La foto compare su un solo sprite alla volta.
+  const offer=ramp(u,.31,.89),release=ramp(u,.94,1.32)
+  if(u<.32)readPhoto(u)
+  else if(u<.94)action(7,226+2*offer,290,.024*offer,-.28+.72*offer)
+  else townBen(u<1.38?7:5,228-2*release)
+  const i=phase(u,[.49,1],[.94,2],[1.28,3],[1.9,4],[2.23,surprise?5:3])
+  mum(i,360-4*(offer-release))
  }
  function attic(n,u,seq,taps){
   if([7,8,9,11,15].includes(n))return detail(n,u,seq,taps)
@@ -191,26 +265,35 @@ function montaPrologo({c,box,img,label,shade,ink}){
    c.drawImage(wood,10,wood.height*.76,wood.width-20,wood.height*.23,284,213,171,15)
    box(284,227,171,3,'#2d161b');box(284,214,171,1,'#f3a05e')
    if(n<7)prop(1,289,166,.112)
-   else recorder(307,186,.07,true)
+   else{
+    recorder(320,186,.07,true)
+    if(n===12&&u<.64)prop(3,289,203,.04,-.1)
+   }
   }
   switch(n){
    case 3:walk(-46,126,u,1.52);break
    case 4:walk(126,226,u,1.02);break
-   case 5:ben(phase(u,[.19,6],[.76,7],[1.03,8]));break
-   case 6:ben(phase(u,[0,8],[.31,7],[.49,9],[.95,10],[1.23,11]));break
-   case 10:ben(phase(u,[0,6],[.58,0],[1.83,6]));break
+   case 5:
+    if(u<.37)townBen(5)
+    else action(0,226,290,.025*Math.sin(u*10)*Math.exp(.37-u)+breath())
+    break
+   case 6:pencil(u);break
+   case 10:townBen(u<.52?5:4);break
    case 12:
-    ben(phase(u,[0,6],[.25,12],[.48,13],[.72,14],[1.02,15],[1.48,16]))
+    if(u<.23)townBen(4)
+    else if(u<.64)action(4,226,290,-.04*(1-ramp(u,.23,.55)),-.37*ramp(u,.42,.64))
+    else if(u<1.01)action(5,226,290,.066*(1-ramp(u,.64,1)),.53*(1-ramp(u,.64,1)))
+    else readPhoto(u-1)
     mum(0,361);break
    case 13:exchange(u,false);break
-   case 14:ben(6);mum(u<.55?3:5,358);break
+   case 14:townBen(5);mum(u<.55?3:5,358);break
   }
  }
  function kitchen(n,u){
   if(n===17){walk(22,226,u,1.78);mum(0,361)}
-  if(n===18){ben(u<.57?6:15);mum(0,361)}
+  if(n===18){if(u<.36)townBen(5);else readPhoto(u-.36);mum(0,361)}
   if(n===19)exchange(u,true)
-  if(n===20){ben(phase(u,[0,6],[.34,7],[.56,8],[1,14],[1.31,15]));mum(5,358)}
+  if(n===20){if(u<.32)townBen(5);else if(u<1)action(0,226,290,.025*Math.sin(u*7));else readPhoto(u-1);mum(5,358)}
   if(!quiet)for(let i=0;i<16;i++){
    const k=(i/16+clock*.45)%1
    glow(519+Math.sin(k*7+clock*2)*4,123-k*45,2+5*k,'#ffefe114')
@@ -231,8 +314,12 @@ function montaPrologo({c,box,img,label,shade,ink}){
    box(pole,62,5,120,'#43292b');box(pole-10,81,24,4,'#43292b')
   }
   c.restore()
-  const i=phase(u,[0,10],[.55,11],[.82,12],[1.46,13],[2.37,12],[2.65,11],[2.93,14])
-  paint('viaggio74',i,92,244+(quiet?0:.65*Math.sin(clock*8)),.78,54,220)
+  // Primo piano sul regionale. La stessa posa di lettura regge il registratore.
+  const listen=ramp(u,.24,1.18),look=ramp(u,1.82,2.92)
+  local(140,193+(quiet?0:.48*Math.sin(clock*8)),.035*listen-.08*look,()=>{
+   c.scale(.83,.83);c.translate(-166,-150)
+   cel(6,.038*listen-.151*look+breath(),0,true)
+  })
   if(!quiet)glow(216,86,170,'#ffba453d')
  }
  // Lens moves are in world coordinates. Repeated shots share their framing.

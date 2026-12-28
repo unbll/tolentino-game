@@ -34,8 +34,9 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8000/stazione/prova/'
    return {assets,changes}
   })
   console.log(result)
-  assert(result.assets.every(path=>path.endsWith('74.webp')))
-  assert.equal(result.assets.length,9)
+  assert(result.assets.includes('ben71.webp'))
+  assert(!result.assets.some(path=>/^(ben|passaggio|viaggio)74\.webp$/.test(path)))
+  assert.equal(result.assets.length,7)
   assert(result.changes.every(n=>n>1))
   assert.deepEqual(errors,[])
  }finally{await b.close()}
