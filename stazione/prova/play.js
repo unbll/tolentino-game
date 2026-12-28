@@ -779,7 +779,7 @@ function air(time){
 }
 
 function tick(ms){
- if(window.opening69||window.Diario?.dialog.open||window.Scena76?.history.open){last=0;requestAnimationFrame(tick);return}
+ if(window.opening69||window.Diario?.dialog.open||window.Scena76?.history.open||window.Documenti?.dlg.open){last=0;requestAnimationFrame(tick);return}
  window.Diario?.visit()
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}

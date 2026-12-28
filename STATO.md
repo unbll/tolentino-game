@@ -1,6 +1,6 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v76 · M2 in corso**  
+**28 dicembre 2026 · Gioco v77 · M2 in corso**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
 
 [Prologo v75](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=75) · [Regionale v73](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=75) · Il [prologo](stazione/prova/prologo.js) ha quattro fondali. **Ben conserva il character design originale** della tavola [ben71.webp](stazione/prova/ben71.webp) indicata da Andrea e degli sprite gesti.webp e passi.webp. Le tre varianti di Ben della v74 sono scartate. Il sindaco ha pose proprie senza panchina. Evitare di reintrodurre ritagli della piazza. La consegna usa ben71.webp e cast74.webp. Per le mani nei primi piani usare mani74.webp. Collaudi con [tests/prologo74.cjs](tests/prologo74.cjs) e tests/apertura.cjs. Da valutare il ritmo con Andrea e la fluidità su telefono fisico. Le carrozze sono disegnate da regionale.js con regionale71.webp. Nella v73 l’ombra segue gli assi in prospettiva. La luce sul muso è più calda della fiancata. Preservare il bordo sinistro coperto fino all’uscita della coda e la banchina opposta libera all’arrivo. Controllare con tests/provaTreno.cjs. Preservare i design esistenti a ogni revisione.
@@ -11,9 +11,11 @@
 
 **M2 · v76** · [Viale Benadduci · test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test&luogo=viale&v=76). Dialoghi con ritratti originali e tasto L per le ultime 60 battute della visita. Registratore a due tracce, pausa, riascolto e scelta a fine ascolto. Etichette permanenti nello zaino. Codice in scena76.js e scena76.css, test in tests/scena76.cjs. Andrea vuole riprendere il prologo più avanti. Mantenere Ben della v75.
 
+**v77 · Documenti di Ben** · Apri lo zaino con I e seleziona la foto di Ada. G gira il documento, + e − regolano lo zoom fino al 300%, 0 lo ripristina. Trascina il foglio ingrandito. Dopo lo scambio con Ivo premi C per affiancare la locandina. Esc torna allo zaino. I comandi per usare il documento richiamano le azioni locali. Controllare [documenti.js](stazione/prova/documenti.js) e [tests/documenti.cjs](tests/documenti.cjs) quando si aggiunge una destinazione.
+
 ## Prossima attività
 
-M2 · Estendere il linguaggio visivo di Unbe Pictures al gioco. Prossimo punto della [roadmap](ROADMAP.md) · ispezione e confronto dei documenti nello zaino, iniziando da foto e locandina. Poi adattare i dialoghi agli altri luoghi e rivedere i pannelli locali. Verificare su telefono fisico. Mantenere luce avorio, occhio e H. Evitare regressioni nel passaggio tra scene.
+M2 · Estendere il linguaggio visivo di Unbe Pictures al gioco. Prossimo punto della [roadmap](ROADMAP.md) · estendere i dialoghi del Viale a stazione, San Catervo e piazza. Rivedere poi i pannelli locali. Verificare anche la consegna della foto nei capitoli avanzati e il confronto con la prova di stampa di Vera. Verificare su telefono fisico. Mantenere luce avorio, occhio e H. Evitare regressioni nel passaggio tra scene.
 
 [Sigla e menu](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&sigla=1) · [Codice M1](stazione/prova/opening.js) · [Stili](stazione/prova/opening.css) · [Test](tests/apertura.cjs). M1 include 22 passaggi, due interazioni ritmiche, l’arrivo animato, la discesa di Ben e il primo controllo. Modalità storia e test separate. Il prologo rigiocato dal menu torna al menu. La copia precedente è locale e viene sostituita solo dopo conferma.
 

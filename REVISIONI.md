@@ -2,6 +2,14 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v77, foto e locandina nello zaino
+
+**v77 · Documenti di Ben** · Apri lo zaino con I e seleziona la foto di Ada. G gira il documento, + e − regolano lo zoom fino al 300%, 0 lo ripristina. Trascina il foglio ingrandito. Dopo lo scambio con Ivo premi C per affiancare la locandina. Esc torna allo zaino.
+
+In stazione/prova aggiunti ada77.webp, documenti.js e documenti.css. Aggiornati index.html, play.js, viale.js e la versione in opening.js. Il tempo di gioco si ferma durante l’ispezione. Girare la foto salva verso72. Leggere il retro della locandina salva sites. Affiancare i fogli non risolve il confronto della vetrina. Manteniamo il prologo v75 e i modelli originali.
+
+Chromium locale · tests/documenti.cjs e tests/scena76.cjs superati. Verificati uso col pensionato, destinazione di Mariuccio, pausa, zoom, confronto, mappa, persistenza, separazione storia/test e regressione del registratore. Controllo visivo desktop e orizzontale simulato con testi grandi. Da provare su telefono fisico, in piazza con lo scarto di Vera e nei capitoli avanzati.
+
 ## 28 dicembre 2026 · v76, dialoghi del Viale e registratore
 
 M2 · In stazione/prova, scena76.js e scena76.css aggiungono il pannello dei dialoghi con ritratti originali, selezione da tastiera, risposte già scelte e storico delle ultime 60 battute della visita. Il diario resta separato. Inventario con etichette sempre visibili. Il registratore confronta la fonte d’archivio o la copia con il nastro di nonno. Forme d’onda illustrative sincronizzate con trascrizioni e rumori, senza doppiaggio. La scelta di conservare la pausa resta necessaria per ottenere la copia. Collegamenti in play.js e index.html, versione aggiornata in opening.js. Il prologo resta alla v75 per scelta di Andrea.

@@ -169,7 +169,7 @@ function trade(){
  if(!evidence.trade)return tell('trade',[[ben,'Una copia del pezzo con la tazzina, in cambio della locandina?'],[ivo,'Purché si sentano tutti e due i colpi. Sennò pare che l’ho fatto apposta.']],()=>choices([['Dagli una copia del nastro',deliverTape],bye]))
  menu(ivo,'Sentiamo un po’.', [['Dagli una copia del nastro',deliverTape],bye])
 }
-function deliverTape(){clink();tell('poster',[[ivo,'Eccolo. Quello è il mio disastro.'],[ben,'Conservato per i posteri.'],[ivo,'Tieni la locandina. E grazie.']],()=>choices([['Gira la locandina',readFlyer],['Mettila nello zaino',closeTalk]]))
+function deliverTape(){clink();tell('poster',[[ivo,'Eccolo. Quello è il mio disastro.'],[ben,'Conservato per i posteri.'],[ivo,'Tieni la locandina. E grazie.']],()=>choices([['Gira la locandina',()=>{closeTalk();Documenti.open('flyer',true)}],['Mettila nello zaino',closeTalk]]))
 }
 function readFlyer(){
  if(!evidence.poster)return

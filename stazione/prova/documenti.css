@@ -1,0 +1,45 @@
+dialog#documenti{position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,155dvh);max-width:none;max-height:96dvh;overflow:auto;background:#102234;color:#fff0d0;border:1px solid #d7a866;border-radius:1cqw;box-shadow:0 2cqw 6cqw #080d17a1;container-type:inline-size;font:600 max(12px,1.35cqw)/1.23 system-ui;scrollbar-color:#b79663 #152638}
+#documenti::backdrop{background:#050d1bc7;backdrop-filter:blur(3px)}
+#documenti header,#documenti footer,#documenti nav{display:flex;align-items:center;gap:.65em}
+#documenti header{padding:.75cqw 2cqw;border-bottom:1px solid #ffdc975c}
+#documenti header strong{margin-right:auto;font:bold 2.45cqw Georgia;color:#ffda90}
+#documenti header button,#documenti nav button,#documenti .use77{border:1px solid #dca76596;border-radius:.38em;background:#14283b;color:#ffdd9c;padding:.38em .8em;min-height:max(29px,3.55cqw)}
+#documenti #exit77{font:3.3cqw/1 Georgia;min-width:32px;padding:0 .22em}
+#documenti>section{display:flex;align-items:center;justify-content:center;gap:3.6cqw;padding:1.55cqw 2cqw;background:linear-gradient(#120e19bb,#1d131bb0),url(registro74.webp) center bottom/100% 203% no-repeat}
+#documenti article{width:53cqw;display:grid;justify-items:center;gap:1.12cqw;min-width:0}
+#documenti.paired77 article{width:44.5cqw}
+#documenti h3{margin:0;font:700 1.64cqw monospace;text-shadow:1px 2px 3px #24100a;letter-spacing:.1em;text-transform:uppercase}
+#documenti .view77{width:100%;aspect-ratio:1.55;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bd925e #3c231a;box-shadow:.25cqw .65cqw 1cqw #1209169c;cursor:grab;background:#e8c99a}
+#documenti .view77:active{cursor:grabbing}
+#documenti .sheet77{aspect-ratio:1.55;container-type:inline-size;position:relative;color:#433125}
+#documenti .sheet77>div,#documenti .sheet77>div>div{position:absolute;inset:0}
+#documenti .sheet77>div{background:radial-gradient(ellipse,#fcf0ceaa,#ba804b44),repeating-linear-gradient(3deg,#8640200a 0 1px,transparent 1px 4px),#f6dfb4}
+#documenti .print77 img{display:block;width:94%;height:84%;margin:2.4% auto 0;object-fit:cover}
+#documenti .print77 span{display:block;font:italic 4.2cqw/1.26 Georgia;text-align:center}
+#documenti .note77{padding:7cqw 10cqw;color:#343546;transform:rotate(-1deg);font:italic 6.7cqw Georgia}
+#documenti .note77 em{display:block;margin:7cqw 0 2cqw;line-height:1.24}
+#documenti .note77 small,#documenti .venues77 small,#documenti .poster77 small{font:bold 3.2cqw monospace;letter-spacing:.17em}
+#documenti .note77 b{float:right;font-size:4cqw;font-weight:400}
+#documenti .poster77{display:flex;align-items:center;gap:5cqw;inset:2.4cqw!important;box-shadow:inset 0 0 0 .45cqw #702918,0 0 0 .5cqw #f4d296;justify-content:center}
+#documenti .poster77>div{width:30cqw;height:43cqw;background:url(radio.webp) center 2% / 175% auto no-repeat;clip-path:polygon(2% 7%,98% 0,95% 100%,6% 100%);transform:rotate(3deg)}
+#documenti .poster77 section{color:#8f2f1e}
+#documenti .poster77 b{display:block;font:900 10cqw/.96 Georgia;letter-spacing:-.05em;margin:3.3cqw 0}
+#documenti .poster77 span{font:italic 4.3cqw Georgia;color:#433125}
+#documenti .venues77{padding:7cqw 10cqw;font:italic 4cqw Georgia}
+#documenti .venues77 div{margin-top:4cqw;border-top:.25cqw solid #6b3027;padding-top:2cqw}
+#documenti .venues77 b{display:block;font:700 6.3cqw Georgia;color:#772717}
+#documenti nav{gap:.47em}
+#documenti nav button{min-width:max(30px,4cqw);padding:.32em .7em}
+#documenti .use77,#documenti button[aria-pressed=true]{background:#ffd28a;color:#13253a}
+#documenti button:hover:not(:disabled){filter:brightness(1.23)}
+#documenti button:disabled{opacity:.52}
+#documenti footer{justify-content:center;padding:.88cqw 2cqw;min-height:4.7cqw;border-top:1px solid #e8ad675c;text-align:center;font:italic 1.85cqw Georgia}
+.larger #documenti{font-size:max(14px,1.65cqw)}
+.larger #documenti footer{font-size:2.25cqw}
+@media(max-height:500px){
+ #documenti article{width:48cqw;gap:.78cqw}
+ #documenti header strong{font-size:3cqw}
+ #documenti nav button,#documenti .use77{padding:.22em .55em}
+ #documenti footer{font-size:2.25cqw}
+ #documenti h3{font-size:2cqw}
+}

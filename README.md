@@ -4,6 +4,8 @@
 
 [Gioca la storia](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia) · [Mappa di test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test) · [Sorgenti del gioco in sviluppo](stazione/prova/)
 
+**v77 · Documenti di Ben** · Apri lo zaino con I e seleziona la foto di Ada. G gira il documento, + e − regolano lo zoom fino al 300%, 0 lo ripristina. Trascina il foglio ingrandito. Dopo lo scambio con Ivo premi C per affiancare la locandina. Esc torna allo zaino.
+
 **v76 · [Viale Benadduci · test](https://unbll.github.io/tolentino-game/stazione/prova/?modo=test&luogo=viale&v=76)** · Parla con Gino. Premi L per lo storico della visita e I per lo zaino. Nell’archivio della radio puoi confrontare le due tracce dopo aver trovato l’orario giusto.
 
 **v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.

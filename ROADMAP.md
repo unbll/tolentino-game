@@ -67,7 +67,8 @@ Direzione proposta da provare su tre schermate prima di estenderla. Blu inchiost
 | Registratore e rompicapi | Trasporto a nastro, forme d’onda leggibili, marcatori e trascrizioni sincronizzate. Unificare controlli di foto, manifesto, orologi, pozzo e montaggio. Riprova senza perdere indizi. |
 
 - [x] V76 · Dialogo al Viale e confronto di due nastri. Prova locale Chromium su desktop e telefono orizzontale simulato, inclusi testi grandi, tastiera, mouse e tocco. Etichette nello zaino.
-- [ ] Ispezione e confronto dei documenti. Estendere i dialoghi agli altri livelli. Verificare su telefono fisico anche il menu principale e sostituire i pannelli locali, compresi quelli del ponte e della torre. Rivedere il prologo in seguito, mantenendo il disegno originale di Ben.
+- [x] V77 · Foto di Ada e locandina di Ivo nello zaino. Fronte e retro, zoom indipendente, confronto e azioni nel luogo corrente.
+- [ ] Estendere i dialoghi agli altri livelli. Verificare su telefono fisico anche il menu principale e sostituire i pannelli locali, compresi quelli del ponte e della torre. Rivedere il prologo in seguito, mantenendo il disegno originale di Ben.
 
 ## 3 · Livelli e ritorni fino ai titoli di coda
 
