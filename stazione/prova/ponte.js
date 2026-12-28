@@ -1,10 +1,11 @@
 'use strict'
 const Ponte=bridge?(()=>{
- const s=evidence.ponte??={},devil={stop:0},dog=img('cane61'),props=img('props64'),kneel=img('ginocchio65')
+ const preview=freeMap&&query.get('scena')==='notaio'
+ const s=preview?{united:true,pup:true,waiting:true,saw:true,dogX:710}:evidence.ponte??={},devil={stop:0},dog=img('cane61'),props=img('props64'),kneel=img('ginocchio65')
  const scenes={0:img('deck64'),2:img('shore64'),3:img('water64'),4:img('vicolo65')}
  const mask=document.createElement('canvas'),mc=mask.getContext('2d'),mirror=document.createElement('canvas'),m=mirror.getContext('2d')
  mask.width=mask.height=512;mirror.width=1440;mirror.height=810
- let lift=0,room=0,shadowX=280,step=0,change=-5,meeting=-10,fade=-10,ring=-10,bind=-20,extra=-5,oldSpeed=0,river,offset=0
+ let delivered=true,lift=0,room=0,shadowX=280,step=0,change=-5,meeting=-10,fade=-10,ring=-10,bind=-20,extra=-5,oldSpeed=0,river,offset=0
  const line=str=>say(ben,str,5),see=fn=>['see','Guarda',fn]
  const obj=(n,v,at,actions)=>({n,v,get x(){return at?at/143:x},get actions(){return actions()}})
  const mark=k=>{s[k]=true;saveStation();refresh();inventory()}
@@ -29,7 +30,7 @@ const Ponte=bridge?(()=>{
  }
  function tag(){
   move(x)
-  sequence([[ben,'«Maria de Pio IX. Merce in deposito.»'],[ben,'Ho trovato un posto in cui neanche il Diavolo riesce a recuperare un documento.'],[ben,'Pensavo fosse il catasto.']],()=>{if(!s.deposito){mark('deposito');if(freeMap)stationAlert('Luogo scoperto','Vicolo di Maria de Pio IX')}})
+  sequence([[ben,'«Maria de Pio IX. Merce in deposito.»'],[ben,'Sul retro c’è la firma di nonno. Riconoscerei quella D anche al buio.'],[ben,'E infatti.']],()=>{if(!s.deposito){mark('deposito');if(freeMap)stationAlert('Luogo scoperto','Vicolo di Maria de Pio IX')}})
  }
  function inventory(){
   const tray=$('#tray')
@@ -64,9 +65,23 @@ const Ponte=bridge?(()=>{
  }
  function questions(){
   const rows=[]
-  if(!s.exile)rows.push(['Che cosa gli hai fatto?',()=>sequence([[devil,'Io? Ho mantenuto ogni promessa.'],[ben,'Allora perché non è più tornato?'],[devil,'Perché è esattamente quello che mi aveva promesso.'],[ben,'In cambio dovevi cancellare il mio nome.'],[devil,'Dal registro. Non dal contratto.']],()=>{mark('exile');questions()})])
+  if(!s.exile)rows.push(['Che cosa gli hai fatto?',()=>sequence([
+   [devil,'Tuo nonno era un uomo di parola. Una qualità piuttosto rara da queste parti.'],
+   [ben,'Per questo l’avete mandato via? Per incompatibilità ambientale?'],
+   [devil,'Nessuno lo ha mandato via. Ha scelto.'],
+   [ben,'Stai mentendo.'],
+   [devil,'Non posso. È uno degli inconvenienti del mestiere.'],
+   [ben,'Fra Mario dice che l’ha fatto per me.'],
+   [devil,'Curioso. Ricordi le parole di tutti, tranne quelle che ha firmato tuo nonno.']
+  ],()=>{mark('exile');questions()})])
   if(!s.politics)rows.push(['E Promessamesi?',()=>sequence([[devil,'Voleva che nessuno fosse scontento.'],[ben,'Quindi gli hai tolto le ragioni per lamentarsi?'],[devil,'Le parole. Costava meno.']],()=>{mark('politics');questions()})])
-  if(s.exile)rows.push(['Voglio leggere quel contratto.',()=>sequence([[devil,'La mia copia è riservata. Chiedi a tuo nonno la sua.'],[ben,'Come faccio a chiedergliela se non può tornare?'],[devil,'Prima di partire la affidò a una donna. Non le affiderei nemmeno un cappotto.'],[ben,'Perché?'],[devil,'Perché da quarant’anni sto cercando di recuperarlo.'],[devil,'E io so dove finiscono tutte le cose perdute.']],()=>{fade=t;mark('returned');line('Aspetta… hai lasciato qualcosa sulla ghiaia.')})])
+  if(s.exile)rows.push(['Che cosa c’è scritto nel contratto?',()=>sequence([
+   [ben,'Dimmi esattamente cosa ha firmato.'],
+   [devil,'Se te lo dicessi, ti fideresti di me?'],
+   [ben,'Mi fido di quello che ha scritto lui.'],
+   [devil,'Allora chiedilo a lui. O leggi la sua copia.'],
+   [ben,'Quale copia?']
+  ],()=>{fade=t;delivered=false;mark('returned');line('Aspetta…')})])
   rows.push(['Un momento.',()=>line('Respira, Ben. È solo il Diavolo.')]);menu(devil,'Hai una domanda, Ben?',rows)
  }
  const bell=['bell','Dai la campanella',give]
@@ -83,13 +98,13 @@ const Ponte=bridge?(()=>{
     obj('Il mio riflesso',[745,622,62,85],0,()=>[see(()=>line(s.united?'Siamo in due. Come le impronte sotto l’arco centrale.':'«Se ti vedi da solo, torna indietro.» Da piccolo a questo punto nonno fischiava.')),['volume','Fischia',call]])]
    if(s.pup&&!s.returned)items.push(obj('Cane nel riflesso',[s.dogX,585,62,47],0,()=>[see(()=>line(s.united?'Sotto l’arco centrale, insieme.':s.waiting?'Sta fermo. Posso tornare a prenderlo.':'Mi segue, ma resta sempre secondo.')),...(s.united?[]:[bell])]))
    if(s.notary&&!s.returned)items.push(obj('Il Notaio',[540,620,66,79],780,()=>[['speak','Parla',questions]]))
-   if(s.returned&&!s.deposito)items.push(obj('Cartellino',[905,504,49,32],839,()=>[['take','Prendi',tag],see(()=>line('Uno spago ancora bagnato. E una grafia da farmacista.'))]))
-   if(s.returned)items.push(obj('Cane',[1040,477,57,38],950,()=>[['heart','Accarezza',()=>line('Per una volta sei arrivato insieme a me.')]]))
+   if(s.returned&&delivered&&!s.deposito)items.push(obj('Cartellino',[905,504,49,32],839,()=>[['take','Prendi',tag],see(()=>line('Uno spago ancora bagnato. E una grafia da farmacista.'))]))
+   if(s.returned&&delivered)items.push(obj('Cane',[979,472,47,37],1050,()=>[['heart','Accarezza',()=>line('Per una volta sei arrivato insieme a me.')]]))
   }
   if(room===4)items=[obj('Bottega di Maria',[1160,405,180,158],980,()=>[see(()=>line('Se sposto quel ferro da stiro viene giù tutto il Novecento.')),['touch','Bussa',()=>line('«Torno subito». Il cartello è scritto in lire.')]])]
  }
  function note(){
-  line(s.deposito?'La copia di nonno è da Maria de Pio IX.':s.returned?'C’è qualcosa sulla ghiaia.':s.notary?'Il Notaio mi aspetta nell’acqua.':s.united?'Due tracce si incontrano sotto l’arcata centrale.':s.waiting?'È fermo. Posso raggiungerlo e ridargli la campanella.':s.pup?'Nonno ha detto di tornare indietro.':room===2?'Quando ci perdeva di vista, nonno fischiava.':'Nonno mi ha detto di guardare il Chienti. Il sentiero è in fondo al ponte.')
+  line(s.deposito?'Nonno ha lasciato qualcosa da Maria de Pio IX. Sarà la sua copia?':s.returned?'Il cane ha portato qualcosa a riva.':s.notary?'Il Notaio mi aspetta nell’acqua.':s.united?'Due tracce si incontrano sotto l’arcata centrale.':s.waiting?'È fermo. Posso raggiungerlo e ridargli la campanella.':s.pup?'Nonno ha detto di tornare indietro.':room===2?'Quando ci perdeva di vista, nonno fischiava.':'Nonno mi ha detto di guardare il Chienti. Il sentiero è in fondo al ponte.')
  }
  function canine(cx,cy,j,scale,side,shade){
   const sx=j%3*512,sy=j>=3?512:0
@@ -180,10 +195,15 @@ const Ponte=bridge?(()=>{
   g.restore()
   if(s.returned){
    const q=clamp((t-fade-1)*.92)
-   g.save();g.globalAlpha=q;g.translate(936+104*q,517+22*(1-q));g.scale(1,-1)
-   canine(0,0,q<1?Math.floor(q*9)%4:5,.25,1,false);g.restore()
+   const drop=clamp((t-fade-2.05)*3.3),cx=1100-125*q
+   if(!delivered&&drop>=1){
+    delivered=true;refresh()
+    if(!nextLine)line('Bravo… Che cos’hai portato?')
+   }
+   g.save();g.globalAlpha=q;g.translate(cx,517+22*(1-q));g.scale(1,-1)
+   canine(0,0,q<1?Math.floor(q*9)%4:5,.25,-1,false);g.restore()
    if(!s.deposito){
-    g.save();g.translate(908,509);g.rotate(-.27)
+    g.save();g.globalAlpha=q;g.translate(cx-47-20*drop,469+40*drop*drop);g.rotate(-.27+1.6*(1-drop))
     g.lineWidth=2;g.strokeStyle='#ddba86';g.beginPath();g.ellipse(-23,0,12,5,0,0,pi*2);g.stroke()
     g.fillStyle='#f8d999';g.fillRect(-14,-10,40,20);g.fillStyle='#62351e';g.font='bold 10px Georgia';g.fillText('Pio IX',-9,3);g.restore()
    }
@@ -227,7 +247,8 @@ const Ponte=bridge?(()=>{
   canvas.width=1440;canvas.height=810;stage.style.backgroundImage='none'
   const requested=query.get('vista')
   const j=requested==='maria'&&(s.deposito||freeMap)?4:requested==='ponte'?0:freeMap&&requested==='spiaggetta'||s.room===2||s.room===3?2:0
-  visit(j);inventory();requestAnimationFrame(tick)
+  if(preview){visit(2,782);encounter()}else visit(j)
+  inventory();requestAnimationFrame(tick)
  }
  start().catch(e=>{console.error(e);$('#tip').hidden=false;$('#tip').textContent='Ricarica il ponte.'})
  return {frame,travel}
