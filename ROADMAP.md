@@ -1,6 +1,8 @@
 # Ben Detto · Il Diavolo nei dettagli
 ## Roadmap di produzione e revisione della storia
 
+**v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati. Restano da verificare la leggibilità su telefono fisico, gli altri menu di M2 e le pagine dei livelli futuri.
+
 28 dicembre 2026 · [Sorgenti esaminati, v67](https://github.com/unbll/tolentino-game/tree/a6453358c7ee7e43a3b5bca3bf69b912db42b75c/stazione/prova) · **Spoiler per gli autori, finali inclusi**
 
 Lettura dei sorgenti e confronto con i documenti narrativi. Le caselle indicano lavoro da fare o da collaudare. Le soluzioni di raccordo sono proposte da validare prima di cambiare il canone. La numerazione dei livelli qui sotto indica visite di gioco, anche in luoghi già costruiti.

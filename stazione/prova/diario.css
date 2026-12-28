@@ -1,0 +1,41 @@
+#diaryKey svg{width:63%}
+#noteBook svg{width:75%;height:75%}
+#diario{padding:0;border:0;background:transparent;color:#25364a;width:min(97vw,164dvh);height:min(57vw,95dvh);max-height:none;max-width:none;overflow:visible;container-type:inline-size}
+#diario::backdrop{background:#090f1bc9;backdrop-filter:blur(4px)}
+#diario .binding{position:absolute;inset:3% 3% 12%;background:linear-gradient(90deg,#653828,#9f5134 46%,#432429 50%,#884128 54%,#653526);border-radius:1.6cqw;padding:1.2cqw 1.65cqw 1.8cqw;box-shadow:0 .35cqw #351e1c,0 1.5cqw 3cqw #0009,inset 0 0 0 .2cqw #ba7750}
+#diario .binding:before{content:'';position:absolute;inset:.58cqw;border:1px dashed #e2a56b;border-radius:1cqw}
+#diario .spread{position:relative;height:100%;perspective:130cqw}
+#diario .leaf{position:absolute;inset:0 50% 0 0;padding:2.4cqw 3.3cqw;background:linear-gradient(var(--shade),#ac75332b,transparent 11%,transparent 84%,#9f6b3830 95%,#5f371a66),repeating-linear-gradient(3deg,#87572806 0 1px,transparent 1px 4px),#f6e8c6;box-shadow:0 .22cqw #c3ac88,0 .39cqw #fceac4,0 .6cqw #b29876,0 .85cqw #321a1b66;--shade:90deg;transform-origin:right;border-radius:.6cqw 0 0 .6cqw}
+#diario .right{--shade:270deg;inset:0 0 0 50%;transform-origin:left;border-radius:0 .6cqw .6cqw 0}
+#diario .turn{z-index:5;pointer-events:none}
+#diario .diary-name,#diario h2{font:bold italic 3.1cqw Georgia,serif;color:#273347;text-align:center;margin:0}
+#diario figure{background:#fff9e6;transform:rotate(-3deg);margin:2cqw auto;width:78%;padding:.68cqw;box-shadow:.2cqw .25cqw .55cqw #44261166}
+#diario figure:before{content:'';position:absolute;top:-.8cqw;left:34%;width:32%;height:2.1cqw;background:#dbbf82b8;transform:rotate(6deg);z-index:1}
+#diario figure div{height:12cqw;background:center/cover;filter:sepia(.4) saturate(.8);image-rendering:pixelated}
+#diario figcaption{text-align:center;font:italic 1.6cqw/1.5 Georgia,serif}
+#diario nav{display:grid;grid-template-columns:repeat(2,1fr);column-gap:.7cqw;max-height:17.2cqw;overflow:auto}
+#diario nav button{text-align:left;font:600 1.32cqw/2.6cqw Georgia,serif;border-bottom:1px dotted #91552866;white-space:nowrap}
+#diario nav button:before{content:attr(data-num);color:#943e29;margin:0 .55cqw;font:700 1.1cqw monospace}
+#diario nav button:is(:hover,[aria-current]){background:#e2bb79;color:#672b20}
+#diario header{display:flex;justify-content:space-between;font:700 1.23cqw monospace;text-transform:uppercase;letter-spacing:.18em;color:#8f412d}
+#diario small{font:inherit}
+#diario h2{text-align:left;margin:1cqw 0 1.4cqw;font-size:3.3cqw}
+#diario article{height:calc(100% - 8.2cqw);padding:0 1.2cqw 0 2.4cqw;overflow:auto;scrollbar-color:#ad704a #a9733925;scrollbar-width:thin;background:linear-gradient(90deg,transparent 1.45cqw,#bf565674 1.45cqw 1.57cqw,transparent 1.57cqw),repeating-linear-gradient(transparent 0 calc(3cqw - 1px),#5578984a calc(3cqw - 1px) 3cqw) local}
+#diario p{font:italic 1.95cqw/3cqw Georgia,serif;margin:0 0 3cqw;position:relative}
+#diario p:last-child{margin:0}
+#diario p:before{content:'◆';position:absolute;left:-2.3cqw;color:#a54730;font-size:1cqw}
+#diario p span:nth-child(even){color:#9e3426;text-decoration:underline;text-underline-offset:.2em}
+#diario .more:after{content:'Scorri ↓';position:absolute;bottom:.4cqw;right:4cqw;font:bold 1.25cqw monospace;color:#963c23}
+#diario .corner{position:absolute;bottom:0;right:0;border:1.6cqw solid #d3b88a;border-right-color:#fff1d2;border-bottom-color:#fff1d2;box-shadow:-.15cqw -.15cqw .35cqw #68341944}
+#diario .ribbon{position:absolute;inset:auto 8% 0;display:flex;justify-content:space-between}
+#diario .ribbon button,#chiudiDiario{font:bold 1.65cqw/4.5cqw system-ui;background:#1a2938;color:#ffe1a3;border:1px solid #c89759;border-radius:.7cqw;padding:0 2cqw}
+#diario button:disabled{opacity:.42;cursor:default}
+#diario #chiudiDiario{position:absolute;top:0;right:0;border-radius:50%;width:5cqw;padding:0;font:3.5cqw/4.8cqw Georgia;background:#843d29}
+#diario :focus-visible{outline:2px solid #bc7520;outline-offset:-2px}
+.map #diaryKey{display:none}
+.larger #diario p{font-size:2.24cqw}
+@media(max-height:500px){
+ #diario nav button{font-size:1.55cqw;line-height:3.8cqw}
+ #diario .ribbon button{font-size:1.95cqw;line-height:5.2cqw}
+ #diario p{font-size:2.18cqw}
+}

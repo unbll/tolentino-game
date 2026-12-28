@@ -1,9 +1,13 @@
 # Ben Detto · Da dove ripartire
 
-**28 dicembre 2026 · Gioco v71 · M1 realizzata · Prossima fase M2**  
+**28 dicembre 2026 · Gioco v72 · M2 in corso**  
 [Roadmap operativa](ROADMAP.md) · [Ultime revisioni](REVISIONI.md) · [Metodo di lavoro](AGENTS.md)
 
 [Prologo v71](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&prologo=1&v=71) · [Solo il treno](https://unbll.github.io/tolentino-game/stazione/prova/?modo=storia&treno=1&v=71) · Il prologo usa [prologo.js](stazione/prova/prologo.js) e i fondali interni70.webp. Ben è quello della stazione. Il sindaco è ritagliato dalla coppia con Gino in troupe.webp. Il Notaio è quello del ponte. La madre ha un foglio di pose dedicato. Ben usa anche ben71.webp per matita e fotografia. Le carrozze sono disegnate da regionale.js con regionale71.webp. Andrea chiede che la fiancata copra il bordo sinistro finché la coda esce di campo. Controllare con tests/provaTreno.cjs. Preservare i design esistenti a ogni revisione.
+
+**v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.
+
+[diario.js](stazione/prova/diario.js) e [diario.css](stazione/prova/diario.css) gestiscono le pagine. Per ogni nuovo livello aggiornare places, current, entries e recupero dei vecchi salvataggi. Conservare evidence.diario, elenco ordinato delle visite. Verificare con [tests/diario.cjs](tests/diario.cjs) e riprovare l’indice su dispositivo touch reale.
 
 ## Prossima attività
 

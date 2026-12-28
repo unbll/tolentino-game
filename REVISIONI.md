@@ -2,6 +2,14 @@
 
 [Stato corrente](STATO.md) · [Roadmap](ROADMAP.md) · [Cronologia Git](https://github.com/unbll/tolentino-game/commits/main/)
 
+## 28 dicembre 2026 · v72, il diario di Ben
+
+**v72 · Diario di Ben** · Premi D, usa il libro nella barra o apri lo zaino. Il diario si apre sul livello attuale. Per sfogliare usa l’indice, le frecce o un gesto orizzontale. Scorri verticalmente gli appunti più lunghi. Gli aiuti sono separati.
+
+Durante la lettura la scena si ferma. Dodici pagine previste da Montréal alla soglia della Rancia, con foto del luogo e note in prima persona legate alle prove. La sala d’attesa resta nella pagina della stazione. Ora vengono salvate anche la lettura del retro della foto e l’osservazione del vetro. I vecchi salvataggi consentono di ricostruire solo le visite deducibili dalle prove, in ordine narrativo. Le nuove visite vengono registrate nell’ordine effettivo, senza duplicati.
+
+Test locali Chromium con Playwright, apertura.cjs, provaTreno.cjs e diario.cjs. Per il diario verificati stazione, viale, ritorno, pausa, indice, aiuto, tastiera, gesto touch simulato e isolamento storia/test. Da completare il percorso integrale sui dispositivi reali.
+
 ## 28 dicembre 2026 · v71, regia del prologo e regionale
 
 Rivisti prologo.js, opening.js e index.html. Nuove pose ben71.webp per la matita e la foto, movimenti di avambraccio e polso, tagli tra campi e primi piani. La madre appare sulla soglia, senza attraversare la stanza su una posa fissa. Il sindaco mantiene le pose originali.

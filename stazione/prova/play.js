@@ -188,6 +188,7 @@ function photo(){
   evidence.bar=true;saveStation()
   if(fresh&&!evidence.cartina)stationAlert('Indirizzo scoperto','Viale Benadduci · Chinatown')
   choices([['Gira la foto',()=>{
+   evidence.verso72=true;saveStation()
    greet=0
    say(ben,'«Dove tutti parlano e nessuno ascolta.» La scrittura di nonno.',5)
    choices([['Il Consiglio comunale?',()=>answer('Il Consiglio comunale?','No, lì ogni tanto uno prende appunti.',reflection)],['Osserva il vetro',inspect,true]])
@@ -195,7 +196,7 @@ function photo(){
  }
 }
 function reflection(){choices([['Guarda il riflesso',inspect,true]])}
-function inspect(){say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6)}
+function inspect(){evidence.vetro72=true;saveStation();say(ben,'Un’insegna al contrario. Ecco perché nonno leggeva le foto allo specchio.',6)}
 const platform=[
  {v:[1247,625,61,73],n:'Pensionato',x:7.50,fn:converse},
  {v:[1236,731,54,30],n:'Cane',x:8.03,fn:()=>{awake=t;say(ben,'Dormendo corre più di me da sveglio.')}},
@@ -791,7 +792,8 @@ function air(time){
 }
 
 function tick(ms){
- if(window.opening69){last=0;requestAnimationFrame(tick);return}
+ if(window.opening69||window.Diario?.dialog.open){last=0;requestAnimationFrame(tick);return}
+ window.Diario?.visit()
  let dt=last?min(avenue?.11:.065,(ms-last)/1000):0;last=ms;t+=dt
  if(!$("#world").hidden){t-=dt;requestAnimationFrame(tick);return}
  if(t>=talkUntil&&nextLine)advance()
